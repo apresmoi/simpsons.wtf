@@ -1,0 +1,425 @@
+{
+  "format": "simpsons-story",
+  "version": 1,
+  "mode": "real",
+  "synthetic": false,
+  "title": "Bart y Milhouse · el alma",
+  "exportedAt": null,
+  "note": "Historia editable: guion, tomas, recortes y fragmentos de fuentes reales. No incluye video: se reproduce desde YouTube.",
+  "videos": [
+    "JCt2T4Tzlms"
+  ],
+  "steps": [
+    {
+      "id": "church-0",
+      "type": "dialogue",
+      "character": "Bart",
+      "text": "¡Chismoso!",
+      "take": "youtube|bart|JCt2T4Tzlms-asr-13@0-1"
+    },
+    {
+      "id": "church-1",
+      "type": "dialogue",
+      "character": "Bart",
+      "text": "¿Cómo pudiste delatarme?",
+      "take": "youtube|bart|JCt2T4Tzlms-asr-14@0-3"
+    },
+    {
+      "id": "church-2",
+      "type": "dialogue",
+      "character": "Milhouse",
+      "text": "No quiero que un cuervo me pique el alma para siempre",
+      "take": "youtube|milhouse|JCt2T4Tzlms-asr-15@0-11"
+    },
+    {
+      "id": "church-3",
+      "type": "dialogue",
+      "character": "Bart",
+      "text": "El alma, por favor",
+      "take": "youtube|bart|JCt2T4Tzlms-asr-16@0-4"
+    },
+    {
+      "id": "church-4",
+      "type": "dialogue",
+      "character": "Bart",
+      "text": "Eso del alma no existe",
+      "take": "youtube|bart|JCt2T4Tzlms-asr-17@0-5"
+    },
+    {
+      "id": "church-5",
+      "type": "dialogue",
+      "character": "Bart",
+      "text": "Lo inventaron para asustar niños",
+      "take": "youtube|bart|JCt2T4Tzlms-asr-18@0-5"
+    },
+    {
+      "id": "church-6",
+      "type": "dialogue",
+      "character": "Milhouse",
+      "text": "Pero todas las religiones dicen que hay un alma",
+      "take": "youtube|milhouse|JCt2T4Tzlms-asr-20@0-9"
+    },
+    {
+      "id": "church-7",
+      "type": "dialogue",
+      "character": "Milhouse",
+      "text": "¿Por qué mentirían?",
+      "take": "youtube|milhouse|JCt2T4Tzlms-asr-21@0-3"
+    },
+    {
+      "id": "church-8",
+      "type": "dialogue",
+      "character": "Milhouse",
+      "text": "¿Qué ganarían con eso?",
+      "take": "youtube|milhouse|JCt2T4Tzlms-asr-22@0-4"
+    }
+  ],
+  "segments": [
+    {
+      "id": "JCt2T4Tzlms-asr-13",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "JCt2T4Tzlms",
+      "character": "Bart",
+      "label": "Temporada 7 · atribución visual · tiempos automáticos",
+      "atomic": false,
+      "start": 49.5902,
+      "end": 50.3713,
+      "words": [
+        {
+          "word": "¡Chismoso!",
+          "start": 49.5902,
+          "end": 50.3713
+        }
+      ]
+    },
+    {
+      "id": "JCt2T4Tzlms-asr-14",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "JCt2T4Tzlms",
+      "character": "Bart",
+      "label": "Temporada 7 · atribución visual · tiempos automáticos",
+      "atomic": false,
+      "start": 50.5716,
+      "end": 51.8534,
+      "words": [
+        {
+          "word": "¿Cómo",
+          "start": 50.5716,
+          "end": 50.7518
+        },
+        {
+          "word": "pudiste",
+          "start": 50.852,
+          "end": 51.2325
+        },
+        {
+          "word": "delatarme?",
+          "start": 51.2926,
+          "end": 51.8534
+        }
+      ]
+    },
+    {
+      "id": "JCt2T4Tzlms-asr-15",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "JCt2T4Tzlms",
+      "character": "Milhouse",
+      "label": "Temporada 7 · atribución visual · tiempos automáticos",
+      "atomic": false,
+      "start": 52.0336,
+      "end": 55.0179,
+      "words": [
+        {
+          "word": "No",
+          "start": 52.0336,
+          "end": 52.1138
+        },
+        {
+          "word": "quiero",
+          "start": 52.274,
+          "end": 52.5744
+        },
+        {
+          "word": "que",
+          "start": 52.6545,
+          "end": 52.7346
+        },
+        {
+          "word": "un",
+          "start": 52.7747,
+          "end": 52.8348
+        },
+        {
+          "word": "cuervo",
+          "start": 52.9349,
+          "end": 53.2554
+        },
+        {
+          "word": "me",
+          "start": 53.3355,
+          "end": 53.3956
+        },
+        {
+          "word": "pique",
+          "start": 53.4957,
+          "end": 53.7561
+        },
+        {
+          "word": "el",
+          "start": 53.7761,
+          "end": 53.8763
+        },
+        {
+          "word": "alma",
+          "start": 53.9163,
+          "end": 54.1366
+        },
+        {
+          "word": "para",
+          "start": 54.2168,
+          "end": 54.417
+        },
+        {
+          "word": "siempre",
+          "start": 54.5372,
+          "end": 55.0179
+        }
+      ]
+    },
+    {
+      "id": "JCt2T4Tzlms-asr-16",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "JCt2T4Tzlms",
+      "character": "Bart",
+      "label": "Temporada 7 · atribución visual · tiempos automáticos",
+      "atomic": false,
+      "start": 54.74,
+      "end": 57.4213,
+      "words": [
+        {
+          "word": "El",
+          "start": 54.74,
+          "end": 55.46
+        },
+        {
+          "word": "alma,",
+          "start": 55.8791,
+          "end": 56.2597
+        },
+        {
+          "word": "por",
+          "start": 56.4199,
+          "end": 56.6602
+        },
+        {
+          "word": "favor",
+          "start": 56.7804,
+          "end": 57.4213
+        }
+      ]
+    },
+    {
+      "id": "JCt2T4Tzlms-asr-17",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "JCt2T4Tzlms",
+      "character": "Bart",
+      "label": "Temporada 7 · atribución visual · tiempos automáticos",
+      "atomic": false,
+      "start": 57.4614,
+      "end": 59.0837,
+      "words": [
+        {
+          "word": "Eso",
+          "start": 57.4614,
+          "end": 57.6416
+        },
+        {
+          "word": "del",
+          "start": 57.7017,
+          "end": 57.8619
+        },
+        {
+          "word": "alma",
+          "start": 57.922,
+          "end": 58.1423
+        },
+        {
+          "word": "no",
+          "start": 58.2425,
+          "end": 58.3226
+        },
+        {
+          "word": "existe",
+          "start": 58.4027,
+          "end": 59.0837
+        }
+      ]
+    },
+    {
+      "id": "JCt2T4Tzlms-asr-18",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "JCt2T4Tzlms",
+      "character": "Bart",
+      "label": "Temporada 7 · atribución visual · tiempos automáticos",
+      "atomic": false,
+      "start": 58.64,
+      "end": 61.5071,
+      "words": [
+        {
+          "word": "Lo",
+          "start": 58.64,
+          "end": 59.42
+        },
+        {
+          "word": "inventaron",
+          "start": 59.5644,
+          "end": 60.1452
+        },
+        {
+          "word": "para",
+          "start": 60.1852,
+          "end": 60.3455
+        },
+        {
+          "word": "asustar",
+          "start": 60.3655,
+          "end": 60.7861
+        },
+        {
+          "word": "niños",
+          "start": 60.8862,
+          "end": 61.5071
+        }
+      ]
+    },
+    {
+      "id": "JCt2T4Tzlms-asr-20",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "JCt2T4Tzlms",
+      "character": "Milhouse",
+      "label": "Temporada 7 · atribución visual · tiempos automáticos",
+      "atomic": false,
+      "start": 63.8321,
+      "end": 66.2003,
+      "words": [
+        {
+          "word": "Pero",
+          "start": 63.8321,
+          "end": 63.9926
+        },
+        {
+          "word": "todas",
+          "start": 64.093,
+          "end": 64.374
+        },
+        {
+          "word": "las",
+          "start": 64.4342,
+          "end": 64.5345
+        },
+        {
+          "word": "religiones",
+          "start": 64.5747,
+          "end": 65.1567
+        },
+        {
+          "word": "dicen",
+          "start": 65.1767,
+          "end": 65.4376
+        },
+        {
+          "word": "que",
+          "start": 65.4577,
+          "end": 65.538
+        },
+        {
+          "word": "hay",
+          "start": 65.538,
+          "end": 65.6383
+        },
+        {
+          "word": "un",
+          "start": 65.6985,
+          "end": 65.7989
+        },
+        {
+          "word": "alma",
+          "start": 65.9193,
+          "end": 66.2003
+        }
+      ]
+    },
+    {
+      "id": "JCt2T4Tzlms-asr-21",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "JCt2T4Tzlms",
+      "character": "Milhouse",
+      "label": "Temporada 7 · atribución visual · tiempos automáticos",
+      "atomic": false,
+      "start": 66.5615,
+      "end": 67.5851,
+      "words": [
+        {
+          "word": "¿Por",
+          "start": 66.5615,
+          "end": 66.6619
+        },
+        {
+          "word": "qué",
+          "start": 66.702,
+          "end": 66.8024
+        },
+        {
+          "word": "mentirían?",
+          "start": 66.8626,
+          "end": 67.5851
+        }
+      ]
+    },
+    {
+      "id": "JCt2T4Tzlms-asr-22",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "JCt2T4Tzlms",
+      "character": "Milhouse",
+      "label": "Temporada 7 · atribución visual · tiempos automáticos",
+      "atomic": false,
+      "start": 67.6653,
+      "end": 68.9699,
+      "words": [
+        {
+          "word": "¿Qué",
+          "start": 67.6653,
+          "end": 67.7456
+        },
+        {
+          "word": "ganarían",
+          "start": 67.8058,
+          "end": 68.3878
+        },
+        {
+          "word": "con",
+          "start": 68.4481,
+          "end": 68.6086
+        },
+        {
+          "word": "eso?",
+          "start": 68.709,
+          "end": 68.9699
+        }
+      ]
+    }
+  ],
+  "visuals": [],
+  "trims": {},
+  "duration": 16.914,
+  "playable": true
+}

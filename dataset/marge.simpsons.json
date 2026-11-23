@@ -1,0 +1,542 @@
+{
+  "format": "simpsons-story",
+  "version": 1,
+  "mode": "real",
+  "synthetic": false,
+  "title": "Marge y Homero",
+  "exportedAt": null,
+  "note": "Historia editable: guion, tomas, recortes y fragmentos de fuentes reales. No incluye video: se reproduce desde YouTube.",
+  "videos": [
+    "GyHdttZ_rIQ",
+    "Rza5kk9RuLk"
+  ],
+  "steps": [
+    {
+      "id": "smwth0s9j3ol8",
+      "type": "dialogue",
+      "character": "Marge",
+      "text": "homero te ofreciste para conocer gente y quiero que te olvides de eso ",
+      "take": "youtube|marge|Rza5kk9RuLk-inferred-121-0-9@1-2|inferred-GyHdttZ_rIQ-191-3-25@10-12|inferred-GyHdttZ_rIQ-186-0-20@17-20|GyHdttZ_rIQ-inferred-248-13-17@0-1|inferred-GyHdttZ_rIQ-111-0-5@0-3|inferred-GyHdttZ_rIQ-196-6-16@2-3|GyHdttZ_rIQ-inferred-248-13-17@1-2|inferred-GyHdttZ_rIQ-109-0-5@4-5"
+    },
+    {
+      "id": "smwth2cko5dfj",
+      "type": "pause",
+      "duration": 1,
+      "visualId": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "inferred-GyHdttZ_rIQ-109-0-5",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "GyHdttZ_rIQ",
+      "character": "Marge",
+      "label": "Personaje inferido por diálogo · tiempos automáticos",
+      "atomic": false,
+      "start": 718.79,
+      "end": 720.628,
+      "words": [
+        {
+          "word": "No",
+          "start": 718.79,
+          "end": 719.47
+        },
+        {
+          "word": "se",
+          "start": 719.7267,
+          "end": 719.8269
+        },
+        {
+          "word": "debe",
+          "start": 719.887,
+          "end": 720.0672
+        },
+        {
+          "word": "hacer",
+          "start": 720.1073,
+          "end": 720.3476
+        },
+        {
+          "word": "eso",
+          "start": 720.4277,
+          "end": 720.628
+        }
+      ],
+      "attribution": {
+        "method": "dialogue_inference",
+        "confidence": "medium",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "inferred-GyHdttZ_rIQ-111-0-5",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "GyHdttZ_rIQ",
+      "character": "Marge",
+      "label": "Personaje inferido por diálogo · tiempos automáticos",
+      "atomic": false,
+      "start": 727.5174,
+      "end": 728.9593,
+      "words": [
+        {
+          "word": "quiero",
+          "start": 727.5174,
+          "end": 727.7377
+        },
+        {
+          "word": "que",
+          "start": 727.7978,
+          "end": 727.8779
+        },
+        {
+          "word": "te",
+          "start": 727.938,
+          "end": 728.0181
+        },
+        {
+          "word": "bañes,",
+          "start": 728.0781,
+          "end": 728.5388
+        },
+        {
+          "word": "Bart",
+          "start": 728.5989,
+          "end": 728.9593
+        }
+      ],
+      "attribution": {
+        "method": "dialogue_inference",
+        "confidence": "medium",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "inferred-GyHdttZ_rIQ-186-0-20",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "GyHdttZ_rIQ",
+      "character": "Marge",
+      "label": "Personaje inferido por diálogo · tiempos automáticos",
+      "atomic": false,
+      "start": 1199,
+      "end": 1205.6397,
+      "words": [
+        {
+          "word": "No",
+          "start": 1199,
+          "end": 1199.3
+        },
+        {
+          "word": "soy",
+          "start": 1199.3,
+          "end": 1199.54
+        },
+        {
+          "word": "analfabeto",
+          "start": 1199.54,
+          "end": 1200.42
+        },
+        {
+          "word": "He",
+          "start": 1200.42,
+          "end": 1200.54
+        },
+        {
+          "word": "estado",
+          "start": 1200.54,
+          "end": 1200.9
+        },
+        {
+          "word": "en",
+          "start": 1200.9,
+          "end": 1201.18
+        },
+        {
+          "word": "una",
+          "start": 1201.18,
+          "end": 1201.38
+        },
+        {
+          "word": "obra",
+          "start": 1201.38,
+          "end": 1201.66
+        },
+        {
+          "word": "desde",
+          "start": 1201.66,
+          "end": 1201.92
+        },
+        {
+          "word": "la",
+          "start": 1201.92,
+          "end": 1202.12
+        },
+        {
+          "word": "secundaria",
+          "start": 1202.12,
+          "end": 1202.7
+        },
+        {
+          "word": "Y",
+          "start": 1202.7,
+          "end": 1202.84
+        },
+        {
+          "word": "pensé",
+          "start": 1202.9962,
+          "end": 1203.3367
+        },
+        {
+          "word": "que",
+          "start": 1203.4568,
+          "end": 1203.5369
+        },
+        {
+          "word": "es",
+          "start": 1203.577,
+          "end": 1203.6571
+        },
+        {
+          "word": "buena",
+          "start": 1203.6972,
+          "end": 1203.8974
+        },
+        {
+          "word": "oportunidad",
+          "start": 1203.9375,
+          "end": 1204.5182
+        },
+        {
+          "word": "para",
+          "start": 1204.5783,
+          "end": 1204.7385
+        },
+        {
+          "word": "conocer",
+          "start": 1204.7986,
+          "end": 1205.1791
+        },
+        {
+          "word": "gente",
+          "start": 1205.2592,
+          "end": 1205.6397
+        }
+      ],
+      "attribution": {
+        "method": "dialogue_inference",
+        "confidence": "medium",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "inferred-GyHdttZ_rIQ-191-3-25",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "GyHdttZ_rIQ",
+      "character": "Marge",
+      "label": "Personaje inferido por diálogo · tiempos automáticos",
+      "atomic": false,
+      "start": 1226.66,
+      "end": 1234.461,
+      "words": [
+        {
+          "word": "Ay,",
+          "start": 1226.66,
+          "end": 1227.28
+        },
+        {
+          "word": "no",
+          "start": 1227.28,
+          "end": 1227.58
+        },
+        {
+          "word": "Me",
+          "start": 1227.58,
+          "end": 1228.22
+        },
+        {
+          "word": "lo",
+          "start": 1228.4333,
+          "end": 1228.5334
+        },
+        {
+          "word": "prometiste",
+          "start": 1228.5935,
+          "end": 1229.2944
+        },
+        {
+          "word": "No",
+          "start": 1229.3745,
+          "end": 1229.4546
+        },
+        {
+          "word": "te",
+          "start": 1229.5347,
+          "end": 1229.6148
+        },
+        {
+          "word": "retractes",
+          "start": 1229.7149,
+          "end": 1230.2356
+        },
+        {
+          "word": "como",
+          "start": 1230.2957,
+          "end": 1230.4559
+        },
+        {
+          "word": "cuando",
+          "start": 1230.516,
+          "end": 1230.7362
+        },
+        {
+          "word": "te",
+          "start": 1230.7963,
+          "end": 1230.8564
+        },
+        {
+          "word": "ofreciste",
+          "start": 1230.8764,
+          "end": 1231.3771
+        },
+        {
+          "word": "al",
+          "start": 1231.4171,
+          "end": 1231.4772
+        },
+        {
+          "word": "experimento",
+          "start": 1231.5373,
+          "end": 1232.118
+        },
+        {
+          "word": "del",
+          "start": 1232.1581,
+          "end": 1232.2582
+        },
+        {
+          "word": "ejército",
+          "start": 1232.3183,
+          "end": 1232.7388
+        },
+        {
+          "word": "Para",
+          "start": 1232.7789,
+          "end": 1232.9391
+        },
+        {
+          "word": "evitar",
+          "start": 1232.9791,
+          "end": 1233.3196
+        },
+        {
+          "word": "cenar",
+          "start": 1233.3596,
+          "end": 1233.68
+        },
+        {
+          "word": "con",
+          "start": 1233.7401,
+          "end": 1233.8402
+        },
+        {
+          "word": "mis",
+          "start": 1233.8603,
+          "end": 1233.9804
+        },
+        {
+          "word": "hermanas",
+          "start": 1234.0005,
+          "end": 1234.461
+        }
+      ],
+      "attribution": {
+        "method": "dialogue_inference",
+        "confidence": "medium",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "inferred-GyHdttZ_rIQ-196-6-16",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "GyHdttZ_rIQ",
+      "character": "Marge",
+      "label": "Personaje inferido por diálogo · tiempos automáticos",
+      "atomic": false,
+      "start": 1256.5159,
+      "end": 1260.7215,
+      "words": [
+        {
+          "word": "Quiero",
+          "start": 1256.5159,
+          "end": 1256.7762
+        },
+        {
+          "word": "que",
+          "start": 1256.8564,
+          "end": 1256.9365
+        },
+        {
+          "word": "olvides",
+          "start": 1256.9965,
+          "end": 1257.377
+        },
+        {
+          "word": "esta",
+          "start": 1257.4371,
+          "end": 1257.6174
+        },
+        {
+          "word": "tontería",
+          "start": 1257.6774,
+          "end": 1258.1981
+        },
+        {
+          "word": "del",
+          "start": 1258.2582,
+          "end": 1258.3984
+        },
+        {
+          "word": "azúcar",
+          "start": 1258.4184,
+          "end": 1258.819
+        },
+        {
+          "word": "Estás",
+          "start": 1258.8791,
+          "end": 1259.1194
+        },
+        {
+          "word": "totalmente",
+          "start": 1259.1795,
+          "end": 1259.9204
+        },
+        {
+          "word": "paranoico",
+          "start": 1260.0005,
+          "end": 1260.7215
+        }
+      ],
+      "attribution": {
+        "method": "dialogue_inference",
+        "confidence": "medium",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "GyHdttZ_rIQ-inferred-248-13-17",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "GyHdttZ_rIQ",
+      "character": "Marge",
+      "label": "Compilación · personaje inferido · tiempos automáticos",
+      "atomic": false,
+      "start": 1567.2212,
+      "end": 1568.3773,
+      "words": [
+        {
+          "word": "Y",
+          "start": 1567.2212,
+          "end": 1567.2413
+        },
+        {
+          "word": "de",
+          "start": 1567.3159,
+          "end": 1567.396
+        },
+        {
+          "word": "mal",
+          "start": 1567.4961,
+          "end": 1567.6964
+        },
+        {
+          "word": "carácter",
+          "start": 1567.7565,
+          "end": 1568.3773
+        }
+      ],
+      "attribution": {
+        "method": "dialogue_inference",
+        "confidence": "medium",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "Rza5kk9RuLk-inferred-121-0-9",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "Rza5kk9RuLk",
+      "character": "Marge",
+      "label": "Temporada 10 · personaje inferido · tiempos automáticos",
+      "atomic": false,
+      "start": 618.71,
+      "end": 623.07,
+      "words": [
+        {
+          "word": "Ay,",
+          "start": 618.71,
+          "end": 619.35
+        },
+        {
+          "word": "Homero,",
+          "start": 619.35,
+          "end": 619.99
+        },
+        {
+          "word": "no",
+          "start": 620.05,
+          "end": 620.17
+        },
+        {
+          "word": "volverás",
+          "start": 620.17,
+          "end": 620.63
+        },
+        {
+          "word": "a",
+          "start": 620.63,
+          "end": 620.75
+        },
+        {
+          "word": "salir",
+          "start": 620.75,
+          "end": 621.01
+        },
+        {
+          "word": "como",
+          "start": 621.01,
+          "end": 621.25
+        },
+        {
+          "word": "vagabundo",
+          "start": 621.25,
+          "end": 622.03
+        },
+        {
+          "word": "¿A",
+          "start": 622.03,
+          "end": 623.07
+        }
+      ],
+      "attribution": {
+        "method": "dialogue_inference",
+        "confidence": "high",
+        "reviewed": false
+      }
+    }
+  ],
+  "visuals": [],
+  "trims": {
+    "smwth0s9j3ol8|youtube|marge|Rza5kk9RuLk-inferred-121-0-9@1-2|inferred-GyHdttZ_rIQ-191-3-25@10-12|inferred-GyHdttZ_rIQ-186-0-20@17-20|GyHdttZ_rIQ-inferred-248-13-17@0-1|inferred-GyHdttZ_rIQ-111-0-5@0-3|inferred-GyHdttZ_rIQ-196-6-16@2-3|GyHdttZ_rIQ-inferred-248-13-17@1-2|inferred-GyHdttZ_rIQ-109-0-5@4-5|3": {
+      "start": 1567.1535,
+      "end": 1567.2866,
+      "srcStart": 1567.2212,
+      "srcEnd": 1567.2413
+    }
+  },
+  "duration": 4.904,
+  "playable": true
+}

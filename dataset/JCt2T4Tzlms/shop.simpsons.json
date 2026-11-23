@@ -1,0 +1,285 @@
+{
+  "format": "simpsons-story",
+  "version": 1,
+  "mode": "real",
+  "synthetic": false,
+  "title": "Homero y Bart · televisores",
+  "exportedAt": null,
+  "note": "Historia editable: guion, tomas, recortes y fragmentos de fuentes reales. No incluye video: se reproduce desde YouTube.",
+  "videos": [
+    "JCt2T4Tzlms"
+  ],
+  "steps": [
+    {
+      "id": "shop-0",
+      "type": "dialogue",
+      "character": "Homero",
+      "text": "¡Oh, mira qué precios tan bajos en electrónica de marcas famosas!",
+      "take": "youtube|homero|JCt2T4Tzlms-asr-41@0-11"
+    },
+    {
+      "id": "shop-1",
+      "type": "dialogue",
+      "character": "Bart",
+      "text": "No seas sopenco, papá",
+      "take": "youtube|bart|JCt2T4Tzlms-asr-42@0-4"
+    },
+    {
+      "id": "shop-2",
+      "type": "dialogue",
+      "character": "Bart",
+      "text": "Son imitaciones",
+      "take": "youtube|bart|JCt2T4Tzlms-asr-43@0-2"
+    },
+    {
+      "id": "shop-3",
+      "type": "dialogue",
+      "character": "Homero",
+      "text": "Yo sé distinguir un Panaphonics auténtico",
+      "take": "youtube|homero|JCt2T4Tzlms-asr-44@0-6"
+    },
+    {
+      "id": "shop-4",
+      "type": "dialogue",
+      "character": "Homero",
+      "text": "Y mira, aquí hay un Magnet Box y un Zorni",
+      "take": "youtube|homero|JCt2T4Tzlms-asr-45@0-10"
+    }
+  ],
+  "segments": [
+    {
+      "id": "JCt2T4Tzlms-asr-41",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "JCt2T4Tzlms",
+      "character": "Homero",
+      "label": "Temporada 7 · atribución visual · tiempos automáticos",
+      "atomic": false,
+      "start": 123.22,
+      "end": 127.857,
+      "words": [
+        {
+          "word": "¡Oh,",
+          "start": 123.22,
+          "end": 123.82
+        },
+        {
+          "word": "mira",
+          "start": 124.1916,
+          "end": 124.5121
+        },
+        {
+          "word": "qué",
+          "start": 124.6123,
+          "end": 124.7124
+        },
+        {
+          "word": "precios",
+          "start": 124.7725,
+          "end": 125.113
+        },
+        {
+          "word": "tan",
+          "start": 125.133,
+          "end": 125.2732
+        },
+        {
+          "word": "bajos",
+          "start": 125.3133,
+          "end": 125.6137
+        },
+        {
+          "word": "en",
+          "start": 125.6538,
+          "end": 125.7139
+        },
+        {
+          "word": "electrónica",
+          "start": 125.774,
+          "end": 126.3548
+        },
+        {
+          "word": "de",
+          "start": 126.4149,
+          "end": 126.475
+        },
+        {
+          "word": "marcas",
+          "start": 126.495,
+          "end": 126.7955
+        },
+        {
+          "word": "famosas!",
+          "start": 126.8556,
+          "end": 127.857
+        }
+      ]
+    },
+    {
+      "id": "JCt2T4Tzlms-asr-42",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "JCt2T4Tzlms",
+      "character": "Bart",
+      "label": "Temporada 7 · atribución visual · tiempos automáticos",
+      "atomic": false,
+      "start": 127.88,
+      "end": 129.239,
+      "words": [
+        {
+          "word": "No",
+          "start": 127.88,
+          "end": 127.98
+        },
+        {
+          "word": "seas",
+          "start": 127.98,
+          "end": 128.14
+        },
+        {
+          "word": "sopenco,",
+          "start": 128.2977,
+          "end": 128.8585
+        },
+        {
+          "word": "papá",
+          "start": 128.9386,
+          "end": 129.239
+        }
+      ]
+    },
+    {
+      "id": "JCt2T4Tzlms-asr-43",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "JCt2T4Tzlms",
+      "character": "Bart",
+      "label": "Temporada 7 · atribución visual · tiempos automáticos",
+      "atomic": false,
+      "start": 129.3592,
+      "end": 130.4809,
+      "words": [
+        {
+          "word": "Son",
+          "start": 129.3592,
+          "end": 129.5395
+        },
+        {
+          "word": "imitaciones",
+          "start": 129.5795,
+          "end": 130.4809
+        }
+      ]
+    },
+    {
+      "id": "JCt2T4Tzlms-asr-44",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "JCt2T4Tzlms",
+      "character": "Homero",
+      "label": "Temporada 7 · atribución visual · tiempos automáticos",
+      "atomic": false,
+      "start": 130.14,
+      "end": 133.8458,
+      "words": [
+        {
+          "word": "Yo",
+          "start": 130.14,
+          "end": 131.28
+        },
+        {
+          "word": "sé",
+          "start": 131.5024,
+          "end": 131.6025
+        },
+        {
+          "word": "distinguir",
+          "start": 131.6626,
+          "end": 132.2034
+        },
+        {
+          "word": "un",
+          "start": 132.2435,
+          "end": 132.3236
+        },
+        {
+          "word": "Panaphonics",
+          "start": 132.3837,
+          "end": 133.1247
+        },
+        {
+          "word": "auténtico",
+          "start": 133.2049,
+          "end": 133.8458
+        }
+      ]
+    },
+    {
+      "id": "JCt2T4Tzlms-asr-45",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "JCt2T4Tzlms",
+      "character": "Homero",
+      "label": "Temporada 7 · atribución visual · tiempos automáticos",
+      "atomic": false,
+      "start": 133.74,
+      "end": 136.6099,
+      "words": [
+        {
+          "word": "Y",
+          "start": 133.74,
+          "end": 133.96
+        },
+        {
+          "word": "mira,",
+          "start": 133.96,
+          "end": 134.24
+        },
+        {
+          "word": "aquí",
+          "start": 134.24,
+          "end": 134.34
+        },
+        {
+          "word": "hay",
+          "start": 134.34,
+          "end": 134.52
+        },
+        {
+          "word": "un",
+          "start": 134.52,
+          "end": 134.66
+        },
+        {
+          "word": "Magnet",
+          "start": 134.66,
+          "end": 135.34
+        },
+        {
+          "word": "Box",
+          "start": 135.34,
+          "end": 135.54
+        },
+        {
+          "word": "y",
+          "start": 135.54,
+          "end": 135.82
+        },
+        {
+          "word": "un",
+          "start": 135.9289,
+          "end": 136.009
+        },
+        {
+          "word": "Zorni",
+          "start": 136.1291,
+          "end": 136.6099
+        }
+      ]
+    }
+  ],
+  "visuals": [],
+  "trims": {},
+  "duration": 13.693,
+  "playable": true
+}

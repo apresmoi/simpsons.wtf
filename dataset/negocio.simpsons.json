@@ -1,0 +1,1179 @@
+{
+  "format": "simpsons-story",
+  "version": 1,
+  "mode": "real",
+  "synthetic": false,
+  "title": "El negocio del desayuno",
+  "exportedAt": null,
+  "note": "Historia editable: guion, tomas, recortes y fragmentos de fuentes reales. No incluye video: se reproduce desde YouTube.",
+  "videos": [
+    "JCt2T4Tzlms",
+    "GyHdttZ_rIQ",
+    "JUnc7onjqYI",
+    "9H84VjihqSQ",
+    "Rza5kk9RuLk"
+  ],
+  "steps": [
+    {
+      "id": "negocio0",
+      "type": "dialogue",
+      "character": "Homero",
+      "text": "Mi trabajo es hacer un millón de dólares. ¡Con ahorro y buenas inversiones!",
+      "take": "youtube|homero|inferred-JCt2T4Tzlms-99-0-19@0-4|GyHdttZ_rIQ-inferred-263-0-7@0-4|Rza5kk9RuLk-inferred-35-0-11@1-6"
+    },
+    {
+      "id": "negociop0",
+      "type": "pause",
+      "duration": 0.35,
+      "visualId": null
+    },
+    {
+      "id": "negocio1",
+      "type": "dialogue",
+      "character": "Marge",
+      "text": "¿Tenemos 5200 dólares para pagar las deudas?",
+      "take": "youtube|marge|inferred-JUnc7onjqYI-34-0-5@1-2|inferred-GyHdttZ_rIQ-93-0-5@1-3|inferred-GyHdttZ_rIQ-86-0-16@12-16"
+    },
+    {
+      "id": "negociop1",
+      "type": "pause",
+      "duration": 0.35,
+      "visualId": null
+    },
+    {
+      "id": "negocio2",
+      "type": "dialogue",
+      "character": "Bart",
+      "text": "Cuando crezca, quiero ser un buen hombre. Y no distingo entre el bien y el mal.",
+      "take": "youtube|bart|inferred-JCt2T4Tzlms-89-0-14@4-8|inferred-9H84VjihqSQ-0-7-20@4-7|inferred-JCt2T4Tzlms-156-0-23@14-23"
+    },
+    {
+      "id": "negociop2",
+      "type": "pause",
+      "duration": 0.35,
+      "visualId": null
+    },
+    {
+      "id": "negocio3",
+      "type": "dialogue",
+      "character": "Marge",
+      "text": "No estoy de acuerdo. Estás totalmente paranoico.",
+      "take": "youtube|marge|inferred-JCt2T4Tzlms-124-1-10@0-4|inferred-GyHdttZ_rIQ-196-6-16@7-10"
+    },
+    {
+      "id": "negociop3",
+      "type": "pause",
+      "duration": 0.5,
+      "visualId": null
+    },
+    {
+      "id": "negocio4",
+      "type": "dialogue",
+      "character": "Homero",
+      "text": "¿Paranoico? Necesito un taladro más grande.",
+      "take": "youtube|homero|inferred-GyHdttZ_rIQ-197-0-4@0-1|inferred-GyHdttZ_rIQ-179-0-5@0-5"
+    },
+    {
+      "id": "negociop4",
+      "type": "pause",
+      "duration": 0.35,
+      "visualId": null
+    },
+    {
+      "id": "negocio5",
+      "type": "dialogue",
+      "character": "Homero",
+      "text": "Y voy a hacer el mejor desayuno que haya probado en su vida. ¡Por supuesto que con grasa!",
+      "take": "youtube|homero|inferred-JCt2T4Tzlms-99-0-19@6-19|Rza5kk9RuLk-inferred-35-0-11@6-11"
+    },
+    {
+      "id": "negociop5",
+      "type": "pause",
+      "duration": 0.35,
+      "visualId": null
+    },
+    {
+      "id": "negocio6",
+      "type": "dialogue",
+      "character": "Bart",
+      "text": "No es correcto, pero esto no es culpa de nadie. ¿Verdad?",
+      "take": "youtube|bart|inferred-GyHdttZ_rIQ-97-0-7@0-4|inferred-JCt2T4Tzlms-152-0-12@5-12"
+    }
+  ],
+  "segments": [
+    {
+      "id": "inferred-JCt2T4Tzlms-89-0-14",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "JCt2T4Tzlms",
+      "character": "Bart",
+      "label": "Personaje inferido por diálogo · tiempos automáticos",
+      "atomic": false,
+      "start": 576.98,
+      "end": 583.1096,
+      "words": [
+        {
+          "word": "Ay,",
+          "start": 576.98,
+          "end": 577.32
+        },
+        {
+          "word": "yo",
+          "start": 577.5565,
+          "end": 577.6567
+        },
+        {
+          "word": "para",
+          "start": 577.8973,
+          "end": 578.1378
+        },
+        {
+          "word": "nada.",
+          "start": 578.2381,
+          "end": 578.5187
+        },
+        {
+          "word": "Cuando",
+          "start": 578.6591,
+          "end": 578.9798
+        },
+        {
+          "word": "crezca,",
+          "start": 579.1001,
+          "end": 579.5211
+        },
+        {
+          "word": "quiero",
+          "start": 579.6815,
+          "end": 579.9421
+        },
+        {
+          "word": "ser",
+          "start": 580.0423,
+          "end": 580.2228
+        },
+        {
+          "word": "un",
+          "start": 580.2829,
+          "end": 580.3831
+        },
+        {
+          "word": "gordo",
+          "start": 580.4834,
+          "end": 580.8643
+        },
+        {
+          "word": "incapacitado",
+          "start": 580.9044,
+          "end": 581.8666
+        },
+        {
+          "word": "como",
+          "start": 582.0671,
+          "end": 582.3678
+        },
+        {
+          "word": "mi",
+          "start": 582.4881,
+          "end": 582.5883
+        },
+        {
+          "word": "papá.",
+          "start": 582.7487,
+          "end": 583.1096
+        }
+      ],
+      "attribution": {
+        "method": "dialogue_inference",
+        "confidence": "high",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "inferred-JCt2T4Tzlms-99-0-19",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "JCt2T4Tzlms",
+      "character": "Homero",
+      "label": "Personaje inferido por diálogo · tiempos automáticos",
+      "atomic": false,
+      "start": 625.34,
+      "end": 630.67,
+      "words": [
+        {
+          "word": "Mi",
+          "start": 625.34,
+          "end": 625.54
+        },
+        {
+          "word": "trabajo",
+          "start": 625.54,
+          "end": 625.92
+        },
+        {
+          "word": "es",
+          "start": 625.92,
+          "end": 626.1
+        },
+        {
+          "word": "hacer",
+          "start": 626.1,
+          "end": 626.3
+        },
+        {
+          "word": "el",
+          "start": 626.3,
+          "end": 626.48
+        },
+        {
+          "word": "desayuno.",
+          "start": 626.48,
+          "end": 626.98
+        },
+        {
+          "word": "Y",
+          "start": 627.08,
+          "end": 627.52
+        },
+        {
+          "word": "voy",
+          "start": 627.52,
+          "end": 627.7
+        },
+        {
+          "word": "a",
+          "start": 627.7,
+          "end": 627.8
+        },
+        {
+          "word": "hacer",
+          "start": 627.8058,
+          "end": 628.0061
+        },
+        {
+          "word": "el",
+          "start": 628.0662,
+          "end": 628.1463
+        },
+        {
+          "word": "mejor",
+          "start": 628.2264,
+          "end": 628.647
+        },
+        {
+          "word": "desayuno",
+          "start": 628.7071,
+          "end": 629.2279
+        },
+        {
+          "word": "que",
+          "start": 629.308,
+          "end": 629.3881
+        },
+        {
+          "word": "haya",
+          "start": 629.4081,
+          "end": 629.5884
+        },
+        {
+          "word": "probado",
+          "start": 629.6685,
+          "end": 630.0691
+        },
+        {
+          "word": "en",
+          "start": 630.1292,
+          "end": 630.1893
+        },
+        {
+          "word": "su",
+          "start": 630.2293,
+          "end": 630.3495
+        },
+        {
+          "word": "vida.",
+          "start": 630.4296,
+          "end": 630.67
+        }
+      ],
+      "attribution": {
+        "method": "dialogue_inference",
+        "confidence": "medium",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "inferred-JCt2T4Tzlms-124-1-10",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "JCt2T4Tzlms",
+      "character": "Marge",
+      "label": "Personaje inferido por diálogo · tiempos automáticos",
+      "atomic": false,
+      "start": 801.2167,
+      "end": 803.5698,
+      "words": [
+        {
+          "word": "No",
+          "start": 801.2167,
+          "end": 801.2972
+        },
+        {
+          "word": "estoy",
+          "start": 801.3977,
+          "end": 801.6189
+        },
+        {
+          "word": "de",
+          "start": 801.6391,
+          "end": 801.6994
+        },
+        {
+          "word": "acuerdo,",
+          "start": 801.7195,
+          "end": 802.0614
+        },
+        {
+          "word": "pero",
+          "start": 802.1016,
+          "end": 802.2625
+        },
+        {
+          "word": "la",
+          "start": 802.3228,
+          "end": 802.3832
+        },
+        {
+          "word": "tonada",
+          "start": 802.4435,
+          "end": 802.7854
+        },
+        {
+          "word": "es",
+          "start": 802.8256,
+          "end": 802.886
+        },
+        {
+          "word": "pegajosa.",
+          "start": 802.9262,
+          "end": 803.5698
+        }
+      ],
+      "attribution": {
+        "method": "dialogue_inference",
+        "confidence": "high",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "inferred-JCt2T4Tzlms-152-0-12",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "JCt2T4Tzlms",
+      "character": "Bart",
+      "label": "Personaje inferido por diálogo · tiempos automáticos",
+      "atomic": false,
+      "start": 990.1414,
+      "end": 995.3899,
+      "words": [
+        {
+          "word": "¡El",
+          "start": 990.1414,
+          "end": 990.2216
+        },
+        {
+          "word": "destino",
+          "start": 990.2616,
+          "end": 990.7023
+        },
+        {
+          "word": "está",
+          "start": 990.7424,
+          "end": 990.9227
+        },
+        {
+          "word": "contra",
+          "start": 991.0028,
+          "end": 991.2432
+        },
+        {
+          "word": "nosotros!",
+          "start": 991.3233,
+          "end": 992.1447
+        },
+        {
+          "word": "¡Esto",
+          "start": 993.0061,
+          "end": 993.2464
+        },
+        {
+          "word": "no",
+          "start": 993.3065,
+          "end": 993.3867
+        },
+        {
+          "word": "es",
+          "start": 993.4468,
+          "end": 993.5469
+        },
+        {
+          "word": "culpa",
+          "start": 993.607,
+          "end": 993.8674
+        },
+        {
+          "word": "de",
+          "start": 993.9476,
+          "end": 994.0077
+        },
+        {
+          "word": "nadie!",
+          "start": 994.0878,
+          "end": 994.5285
+        },
+        {
+          "word": "¿Verdad?",
+          "start": 995.0093,
+          "end": 995.3899
+        }
+      ],
+      "attribution": {
+        "method": "dialogue_inference",
+        "confidence": "medium",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "inferred-JCt2T4Tzlms-156-0-23",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "JCt2T4Tzlms",
+      "character": "Bart",
+      "label": "Personaje inferido por diálogo · tiempos automáticos",
+      "atomic": false,
+      "start": 1016.4507,
+      "end": 1022.339,
+      "words": [
+        {
+          "word": "Oiga,",
+          "start": 1016.4507,
+          "end": 1016.671
+        },
+        {
+          "word": "señor",
+          "start": 1016.68,
+          "end": 1016.94
+        },
+        {
+          "word": "Burns.",
+          "start": 1017.1517,
+          "end": 1017.5322
+        },
+        {
+          "word": "¿Puedo",
+          "start": 1017.64,
+          "end": 1018.16
+        },
+        {
+          "word": "ir",
+          "start": 1018.16,
+          "end": 1018.28
+        },
+        {
+          "word": "con",
+          "start": 1018.28,
+          "end": 1018.42
+        },
+        {
+          "word": "usted",
+          "start": 1018.42,
+          "end": 1018.7
+        },
+        {
+          "word": "a",
+          "start": 1018.7,
+          "end": 1018.84
+        },
+        {
+          "word": "ver",
+          "start": 1018.9142,
+          "end": 1019.0343
+        },
+        {
+          "word": "el",
+          "start": 1019.0544,
+          "end": 1019.1345
+        },
+        {
+          "word": "tesoro?",
+          "start": 1019.1946,
+          "end": 1019.6352
+        },
+        {
+          "word": "No",
+          "start": 1019.66,
+          "end": 1020
+        },
+        {
+          "word": "como",
+          "start": 1020,
+          "end": 1020.18
+        },
+        {
+          "word": "mucho",
+          "start": 1020.18,
+          "end": 1020.58
+        },
+        {
+          "word": "y",
+          "start": 1020.58,
+          "end": 1020.76
+        },
+        {
+          "word": "no",
+          "start": 1020.76,
+          "end": 1020.84
+        },
+        {
+          "word": "distingo",
+          "start": 1020.84,
+          "end": 1021.18
+        },
+        {
+          "word": "entre",
+          "start": 1021.18,
+          "end": 1021.38
+        },
+        {
+          "word": "el",
+          "start": 1021.38,
+          "end": 1021.52
+        },
+        {
+          "word": "bien",
+          "start": 1021.52,
+          "end": 1021.68
+        },
+        {
+          "word": "y",
+          "start": 1021.68,
+          "end": 1021.86
+        },
+        {
+          "word": "el",
+          "start": 1021.9384,
+          "end": 1022.0385
+        },
+        {
+          "word": "mal.",
+          "start": 1022.0986,
+          "end": 1022.339
+        }
+      ],
+      "attribution": {
+        "method": "dialogue_inference",
+        "confidence": "high",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "inferred-GyHdttZ_rIQ-86-0-16",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "GyHdttZ_rIQ",
+      "character": "Marge",
+      "label": "Personaje inferido por diálogo · tiempos automáticos",
+      "atomic": false,
+      "start": 582.8611,
+      "end": 588.8288,
+      "words": [
+        {
+          "word": "Seamos",
+          "start": 582.8611,
+          "end": 583.2616
+        },
+        {
+          "word": "realistas",
+          "start": 583.29,
+          "end": 583.81
+        },
+        {
+          "word": "Un",
+          "start": 583.81,
+          "end": 584.19
+        },
+        {
+          "word": "pony",
+          "start": 584.19,
+          "end": 584.67
+        },
+        {
+          "word": "es",
+          "start": 584.67,
+          "end": 584.87
+        },
+        {
+          "word": "muy",
+          "start": 584.87,
+          "end": 585.05
+        },
+        {
+          "word": "costoso",
+          "start": 585.05,
+          "end": 585.27
+        },
+        {
+          "word": "Y",
+          "start": 585.29,
+          "end": 585.93
+        },
+        {
+          "word": "ya",
+          "start": 586.2455,
+          "end": 586.3256
+        },
+        {
+          "word": "tenemos",
+          "start": 586.3856,
+          "end": 586.7661
+        },
+        {
+          "word": "muchos",
+          "start": 586.8462,
+          "end": 587.1466
+        },
+        {
+          "word": "problemas",
+          "start": 587.2067,
+          "end": 587.6273
+        },
+        {
+          "word": "para",
+          "start": 587.6673,
+          "end": 587.8075
+        },
+        {
+          "word": "pagar",
+          "start": 587.8475,
+          "end": 588.0678
+        },
+        {
+          "word": "las",
+          "start": 588.1279,
+          "end": 588.2481
+        },
+        {
+          "word": "deudas",
+          "start": 588.3682,
+          "end": 588.8288
+        }
+      ],
+      "attribution": {
+        "method": "dialogue_inference",
+        "confidence": "medium",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "inferred-GyHdttZ_rIQ-93-0-5",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "GyHdttZ_rIQ",
+      "character": "Marge",
+      "label": "Personaje inferido por diálogo · tiempos automáticos",
+      "atomic": false,
+      "start": 630.5911,
+      "end": 634.3811,
+      "words": [
+        {
+          "word": "Gastaste",
+          "start": 630.5911,
+          "end": 631.1526
+        },
+        {
+          "word": "5200",
+          "start": 631.44,
+          "end": 631.94
+        },
+        {
+          "word": "dólares",
+          "start": 631.94,
+          "end": 632.96
+        },
+        {
+          "word": "¿En",
+          "start": 633.6392,
+          "end": 633.7194
+        },
+        {
+          "word": "cerveza?",
+          "start": 633.7795,
+          "end": 634.3811
+        }
+      ],
+      "attribution": {
+        "method": "dialogue_inference",
+        "confidence": "medium",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "inferred-GyHdttZ_rIQ-97-0-7",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "GyHdttZ_rIQ",
+      "character": "Bart",
+      "label": "Personaje inferido por diálogo · tiempos automáticos",
+      "atomic": false,
+      "start": 647.51,
+      "end": 649.63,
+      "words": [
+        {
+          "word": "No",
+          "start": 647.51,
+          "end": 648.01
+        },
+        {
+          "word": "es",
+          "start": 648.01,
+          "end": 648.09
+        },
+        {
+          "word": "correcto,",
+          "start": 648.09,
+          "end": 648.65
+        },
+        {
+          "word": "pero",
+          "start": 648.65,
+          "end": 648.83
+        },
+        {
+          "word": "descansa",
+          "start": 648.83,
+          "end": 649.29
+        },
+        {
+          "word": "el",
+          "start": 649.29,
+          "end": 649.39
+        },
+        {
+          "word": "alma",
+          "start": 649.39,
+          "end": 649.63
+        }
+      ],
+      "attribution": {
+        "method": "dialogue_inference",
+        "confidence": "medium",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "inferred-GyHdttZ_rIQ-179-0-5",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "GyHdttZ_rIQ",
+      "character": "Homero",
+      "label": "Personaje inferido por diálogo · tiempos automáticos",
+      "atomic": false,
+      "start": 1163.1535,
+      "end": 1165.3028,
+      "words": [
+        {
+          "word": "Necesito",
+          "start": 1163.1535,
+          "end": 1163.7159
+        },
+        {
+          "word": "un",
+          "start": 1163.7762,
+          "end": 1163.8365
+        },
+        {
+          "word": "taladro",
+          "start": 1163.8967,
+          "end": 1164.3989
+        },
+        {
+          "word": "más",
+          "start": 1164.4592,
+          "end": 1164.7002
+        },
+        {
+          "word": "grande",
+          "start": 1164.7605,
+          "end": 1165.3028
+        }
+      ],
+      "attribution": {
+        "method": "dialogue_inference",
+        "confidence": "medium",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "inferred-GyHdttZ_rIQ-196-6-16",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "GyHdttZ_rIQ",
+      "character": "Marge",
+      "label": "Personaje inferido por diálogo · tiempos automáticos",
+      "atomic": false,
+      "start": 1256.5159,
+      "end": 1260.7215,
+      "words": [
+        {
+          "word": "Quiero",
+          "start": 1256.5159,
+          "end": 1256.7762
+        },
+        {
+          "word": "que",
+          "start": 1256.8564,
+          "end": 1256.9365
+        },
+        {
+          "word": "olvides",
+          "start": 1256.9965,
+          "end": 1257.377
+        },
+        {
+          "word": "esta",
+          "start": 1257.4371,
+          "end": 1257.6174
+        },
+        {
+          "word": "tontería",
+          "start": 1257.6774,
+          "end": 1258.1981
+        },
+        {
+          "word": "del",
+          "start": 1258.2582,
+          "end": 1258.3984
+        },
+        {
+          "word": "azúcar",
+          "start": 1258.4184,
+          "end": 1258.819
+        },
+        {
+          "word": "Estás",
+          "start": 1258.8791,
+          "end": 1259.1194
+        },
+        {
+          "word": "totalmente",
+          "start": 1259.1795,
+          "end": 1259.9204
+        },
+        {
+          "word": "paranoico",
+          "start": 1260.0005,
+          "end": 1260.7215
+        }
+      ],
+      "attribution": {
+        "method": "dialogue_inference",
+        "confidence": "medium",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "inferred-GyHdttZ_rIQ-197-0-4",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "GyHdttZ_rIQ",
+      "character": "Homero",
+      "label": "Personaje inferido por diálogo · tiempos automáticos",
+      "atomic": false,
+      "start": 1261.32,
+      "end": 1263.78,
+      "words": [
+        {
+          "word": "¿Paranoico?",
+          "start": 1261.32,
+          "end": 1261.88
+        },
+        {
+          "word": "¿Paranoico?",
+          "start": 1262.3,
+          "end": 1262.86
+        },
+        {
+          "word": "¿Yo?",
+          "start": 1262.98,
+          "end": 1263.28
+        },
+        {
+          "word": "¿Qué?",
+          "start": 1263.42,
+          "end": 1263.78
+        }
+      ],
+      "attribution": {
+        "method": "dialogue_inference",
+        "confidence": "medium",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "GyHdttZ_rIQ-inferred-263-0-7",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "GyHdttZ_rIQ",
+      "character": "Homero",
+      "label": "Compilación · personaje inferido · tiempos automáticos",
+      "atomic": false,
+      "start": 1696.2441,
+      "end": 1699.3973,
+      "words": [
+        {
+          "word": "Un",
+          "start": 1696.2441,
+          "end": 1696.3646
+        },
+        {
+          "word": "millón",
+          "start": 1696.5052,
+          "end": 1697.0274
+        },
+        {
+          "word": "de",
+          "start": 1697.1077,
+          "end": 1697.2082
+        },
+        {
+          "word": "dólares",
+          "start": 1697.409,
+          "end": 1697.9914
+        },
+        {
+          "word": "Ay,",
+          "start": 1698.13,
+          "end": 1698.61
+        },
+        {
+          "word": "soy",
+          "start": 1698.71,
+          "end": 1698.87
+        },
+        {
+          "word": "rico",
+          "start": 1699.076,
+          "end": 1699.3973
+        }
+      ],
+      "attribution": {
+        "method": "dialogue_inference",
+        "confidence": "medium",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "inferred-JUnc7onjqYI-34-0-5",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "JUnc7onjqYI",
+      "character": "Marge",
+      "label": "Personaje inferido por diálogo · tiempos automáticos",
+      "atomic": false,
+      "start": 186.3,
+      "end": 189.1286,
+      "words": [
+        {
+          "word": "¿Problemas?",
+          "start": 186.3,
+          "end": 186.68
+        },
+        {
+          "word": "¿Tenemos",
+          "start": 187.0651,
+          "end": 187.4057
+        },
+        {
+          "word": "alguna",
+          "start": 187.4658,
+          "end": 187.7663
+        },
+        {
+          "word": "dificultad",
+          "start": 187.8063,
+          "end": 188.4674
+        },
+        {
+          "word": "económica?",
+          "start": 188.5275,
+          "end": 189.1286
+        }
+      ],
+      "attribution": {
+        "method": "dialogue_inference",
+        "confidence": "medium",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "inferred-9H84VjihqSQ-0-7-20",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "9H84VjihqSQ",
+      "character": "Bart",
+      "label": "Personaje inferido por diálogo · tiempos automáticos",
+      "atomic": false,
+      "start": 3.48,
+      "end": 7.9499,
+      "words": [
+        {
+          "word": "Sé",
+          "start": 3.48,
+          "end": 4.08
+        },
+        {
+          "word": "que",
+          "start": 4.08,
+          "end": 4.28
+        },
+        {
+          "word": "usted",
+          "start": 4.28,
+          "end": 4.56
+        },
+        {
+          "word": "es",
+          "start": 4.56,
+          "end": 4.74
+        },
+        {
+          "word": "un",
+          "start": 4.74,
+          "end": 4.9
+        },
+        {
+          "word": "buen",
+          "start": 4.9,
+          "end": 5.08
+        },
+        {
+          "word": "hombre",
+          "start": 5.08,
+          "end": 5.38
+        },
+        {
+          "word": "y",
+          "start": 5.38,
+          "end": 5.64
+        },
+        {
+          "word": "tengo",
+          "start": 5.64,
+          "end": 6.02
+        },
+        {
+          "word": "un",
+          "start": 6.02,
+          "end": 6.18
+        },
+        {
+          "word": "perro",
+          "start": 6.3279,
+          "end": 6.6082
+        },
+        {
+          "word": "muy",
+          "start": 6.7284,
+          "end": 7.0488
+        },
+        {
+          "word": "enfermo.",
+          "start": 7.1689,
+          "end": 7.9499
+        }
+      ],
+      "attribution": {
+        "method": "dialogue_inference",
+        "confidence": "medium",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "Rza5kk9RuLk-inferred-35-0-11",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "Rza5kk9RuLk",
+      "character": "Homero",
+      "label": "Temporada 10 · personaje inferido · tiempos automáticos",
+      "atomic": false,
+      "start": 155.14,
+      "end": 160.0751,
+      "words": [
+        {
+          "word": "¡No!",
+          "start": 155.14,
+          "end": 155.62
+        },
+        {
+          "word": "¡Con",
+          "start": 155.68,
+          "end": 156.2
+        },
+        {
+          "word": "ahorro",
+          "start": 156.2,
+          "end": 156.66
+        },
+        {
+          "word": "y",
+          "start": 156.66,
+          "end": 156.74
+        },
+        {
+          "word": "buenas",
+          "start": 156.7903,
+          "end": 157.0707
+        },
+        {
+          "word": "inversiones!",
+          "start": 157.1308,
+          "end": 158.3125
+        },
+        {
+          "word": "¡Por",
+          "start": 158.5529,
+          "end": 158.7131
+        },
+        {
+          "word": "supuesto",
+          "start": 158.7532,
+          "end": 159.2339
+        },
+        {
+          "word": "que",
+          "start": 159.314,
+          "end": 159.3941
+        },
+        {
+          "word": "con",
+          "start": 159.4542,
+          "end": 159.6144
+        },
+        {
+          "word": "grasa!",
+          "start": 159.6945,
+          "end": 160.0751
+        }
+      ],
+      "attribution": {
+        "method": "dialogue_inference",
+        "confidence": "high",
+        "reviewed": false
+      }
+    }
+  ],
+  "visuals": [],
+  "trims": {},
+  "duration": 29.897,
+  "playable": true
+}

@@ -1,0 +1,16 @@
+{
+  "name": "simpsons-opus-pilot",
+  "private": true,
+  "type": "module",
+  "description": "Piloto local estático: compositor de diálogos con biblioteca de transcripciones por palabra.",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "serve": "python3 -m http.server 8873 --bind 127.0.0.1",
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "devDependencies": {
+    "vite": "8.3.8"
+  }
+}

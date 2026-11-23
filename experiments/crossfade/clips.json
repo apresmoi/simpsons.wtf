@@ -1,0 +1,27 @@
+{
+  "text": "Yo sé distinguir un Magnet Box",
+  "padding": 0.08,
+  "alignment": "candidate_not_audio_reviewed",
+  "clips": [
+    {
+      "file": "clip-1.wav",
+      "text": "Yo sé distinguir",
+      "videoId": "JCt2T4Tzlms",
+      "start": 131.12779999999998,
+      "end": 132.2699,
+      "duration": 1.1420625,
+      "wordStart": 131.2078,
+      "wordEnd": 132.1899
+    },
+    {
+      "file": "clip-2.wav",
+      "text": "un Magnet Box",
+      "videoId": "JCt2T4Tzlms",
+      "start": 134.6352,
+      "end": 135.81730000000002,
+      "duration": 1.182125,
+      "wordStart": 134.7152,
+      "wordEnd": 135.7373
+    }
+  ]
+}

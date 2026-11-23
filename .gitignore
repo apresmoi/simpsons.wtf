@@ -1,0 +1,27 @@
+node_modules/
+dist/
+.DS_Store
+.env
+.env.*
+WORKLOG.md
+# Local processing data is excluded by default; publish only browser inputs.
+dataset/**
+!dataset/catalog.json
+!dataset/*.simpsons.json
+!dataset/JCt2T4Tzlms/
+dataset/JCt2T4Tzlms/**
+!dataset/JCt2T4Tzlms/*.simpsons.json
+!dataset/alignment-full/
+dataset/alignment-full/**
+!dataset/alignment-full/catalog-before-gy.json
+!dataset/alignment-full/catalog-original.json
+!dataset/waveforms/
+!dataset/waveforms/*.bin
+__pycache__/
+*.pyc
+# Keep downloaded and experimental media local.
+*.wav
+*.mp3
+*.mp4
+*.webm
+*.m4a

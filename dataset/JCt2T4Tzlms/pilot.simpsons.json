@@ -1,0 +1,160 @@
+{
+  "format": "simpsons-story",
+  "version": 1,
+  "mode": "real",
+  "synthetic": false,
+  "title": "Prueba real · Bart y Homero",
+  "exportedAt": null,
+  "note": "Historia editable: guion, tomas, recortes y fragmentos de fuentes reales. No incluye video: se reproduce desde YouTube.",
+  "videos": [
+    "JCt2T4Tzlms"
+  ],
+  "steps": [
+    {
+      "id": "pilot-0",
+      "type": "dialogue",
+      "character": "Bart",
+      "text": "El sol va a estallar otra vez",
+      "take": "youtube|bart|pilot-JCt2T4Tzlms-0@0-7"
+    },
+    {
+      "id": "pilot-1",
+      "type": "dialogue",
+      "character": "Homero",
+      "text": "Sí, ¿y con quién demonios hablas?",
+      "take": "youtube|homero|pilot-JCt2T4Tzlms-1@0-6"
+    },
+    {
+      "id": "pilot-2",
+      "type": "dialogue",
+      "character": "Homero",
+      "text": "¿Un hombre radiactivo?",
+      "take": "youtube|homero|pilot-JCt2T4Tzlms-2@0-3"
+    }
+  ],
+  "segments": [
+    {
+      "id": "pilot-JCt2T4Tzlms-0",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "JCt2T4Tzlms",
+      "character": "Bart",
+      "label": "Temporada 7 · muestra · tiempos automáticos",
+      "atomic": false,
+      "start": 36.51,
+      "end": 38.4455,
+      "words": [
+        {
+          "word": "El",
+          "start": 36.51,
+          "end": 36.81
+        },
+        {
+          "word": "sol",
+          "start": 36.81,
+          "end": 37.05
+        },
+        {
+          "word": "va",
+          "start": 37.05,
+          "end": 37.19
+        },
+        {
+          "word": "a",
+          "start": 37.19,
+          "end": 37.27
+        },
+        {
+          "word": "estallar",
+          "start": 37.2836,
+          "end": 37.8044
+        },
+        {
+          "word": "otra",
+          "start": 37.8846,
+          "end": 38.1049
+        },
+        {
+          "word": "vez",
+          "start": 38.165,
+          "end": 38.4455
+        }
+      ]
+    },
+    {
+      "id": "pilot-JCt2T4Tzlms-1",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "JCt2T4Tzlms",
+      "character": "Homero",
+      "label": "Temporada 7 · muestra · tiempos automáticos",
+      "atomic": false,
+      "start": 41.55,
+      "end": 43.3335,
+      "words": [
+        {
+          "word": "Sí,",
+          "start": 41.55,
+          "end": 41.79
+        },
+        {
+          "word": "¿y",
+          "start": 41.83,
+          "end": 42.05
+        },
+        {
+          "word": "con",
+          "start": 42.05,
+          "end": 42.19
+        },
+        {
+          "word": "quién",
+          "start": 42.2918,
+          "end": 42.452
+        },
+        {
+          "word": "demonios",
+          "start": 42.4921,
+          "end": 42.8326
+        },
+        {
+          "word": "hablas?",
+          "start": 42.8727,
+          "end": 43.3335
+        }
+      ]
+    },
+    {
+      "id": "pilot-JCt2T4Tzlms-2",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "JCt2T4Tzlms",
+      "character": "Homero",
+      "label": "Temporada 7 · muestra · tiempos automáticos",
+      "atomic": false,
+      "start": 46.1781,
+      "end": 47.2599,
+      "words": [
+        {
+          "word": "¿Un",
+          "start": 46.1781,
+          "end": 46.2582
+        },
+        {
+          "word": "hombre",
+          "start": 46.2983,
+          "end": 46.5387
+        },
+        {
+          "word": "radiactivo?",
+          "start": 46.5988,
+          "end": 47.2599
+        }
+      ]
+    }
+  ],
+  "visuals": [],
+  "trims": {},
+  "duration": 4.801,
+  "playable": true
+}

@@ -1,0 +1,425 @@
+{
+  "format": "simpsons-story",
+  "version": 1,
+  "mode": "real",
+  "synthetic": false,
+  "title": "Homero y Moe",
+  "exportedAt": null,
+  "note": "Historia editable: guion, tomas, recortes y fragmentos de fuentes reales. No incluye video: se reproduce desde YouTube.",
+  "videos": [
+    "GyHdttZ_rIQ",
+    "JUnc7onjqYI"
+  ],
+  "steps": [
+    {
+      "id": "smws91q8833fw",
+      "type": "dialogue",
+      "character": "Homero",
+      "text": "hola moe, buenos dias",
+      "take": "youtube|homero|GyHdttZ_rIQ-inferred-285-16-18@0-1|inferred-JUnc7onjqYI-193-21-33@1-2|inferred-GyHdttZ_rIQ-164-0-15@10-11|inferred-JUnc7onjqYI-193-21-33@6-7"
+    },
+    {
+      "id": "smws95pv23g6r",
+      "type": "dialogue",
+      "character": "Moe",
+      "text": "No entiendes que no te quieras homero ",
+      "take": "youtube|moe|inferred-JUnc7onjqYI-193-33-43@5-7|inferred-JUnc7onjqYI-193-0-21@4-5|inferred-JUnc7onjqYI-193-0-21@10-11|inferred-JUnc7onjqYI-193-0-21@13-14|inferred-JUnc7onjqYI-193-0-21@5-7"
+    }
+  ],
+  "segments": [
+    {
+      "id": "inferred-GyHdttZ_rIQ-164-0-15",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "GyHdttZ_rIQ",
+      "character": "Homero",
+      "label": "Personaje inferido por diálogo · tiempos automáticos",
+      "atomic": false,
+      "start": 1092.66,
+      "end": 1097.8474,
+      "words": [
+        {
+          "word": "Pues",
+          "start": 1092.66,
+          "end": 1093.08
+        },
+        {
+          "word": "depende",
+          "start": 1093.08,
+          "end": 1093.48
+        },
+        {
+          "word": "de",
+          "start": 1093.48,
+          "end": 1093.88
+        },
+        {
+          "word": "lo",
+          "start": 1093.88,
+          "end": 1094
+        },
+        {
+          "word": "que",
+          "start": 1094,
+          "end": 1094.12
+        },
+        {
+          "word": "digan",
+          "start": 1094.12,
+          "end": 1094.4
+        },
+        {
+          "word": "los",
+          "start": 1094.4,
+          "end": 1094.54
+        },
+        {
+          "word": "maestros",
+          "start": 1094.54,
+          "end": 1094.98
+        },
+        {
+          "word": "Si",
+          "start": 1094.98,
+          "end": 1095.16
+        },
+        {
+          "word": "fueron",
+          "start": 1095.2987,
+          "end": 1095.5998
+        },
+        {
+          "word": "buenos,",
+          "start": 1095.68,
+          "end": 1096.0613
+        },
+        {
+          "word": "pizza",
+          "start": 1096.1215,
+          "end": 1096.4627
+        },
+        {
+          "word": "Si",
+          "start": 1096.6032,
+          "end": 1096.7236
+        },
+        {
+          "word": "fueron",
+          "start": 1096.9243,
+          "end": 1097.2855
+        },
+        {
+          "word": "malos...",
+          "start": 1097.3858,
+          "end": 1097.8474
+        }
+      ],
+      "attribution": {
+        "method": "dialogue_inference",
+        "confidence": "medium",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "GyHdttZ_rIQ-inferred-285-16-18",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "GyHdttZ_rIQ",
+      "character": "Homero",
+      "label": "Compilación · personaje inferido · tiempos automáticos",
+      "atomic": false,
+      "start": 1833.48,
+      "end": 1833.98,
+      "words": [
+        {
+          "word": "Hola,",
+          "start": 1833.48,
+          "end": 1833.68
+        },
+        {
+          "word": "jefe",
+          "start": 1833.74,
+          "end": 1833.98
+        }
+      ],
+      "attribution": {
+        "method": "dialogue_inference",
+        "confidence": "high",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "inferred-JUnc7onjqYI-193-0-21",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "JUnc7onjqYI",
+      "character": "Moe",
+      "label": "Personaje inferido por diálogo · tiempos automáticos",
+      "atomic": false,
+      "start": 1097.2727,
+      "end": 1105.2251,
+      "words": [
+        {
+          "word": "Claro,",
+          "start": 1097.2727,
+          "end": 1097.6733
+        },
+        {
+          "word": "puedo",
+          "start": 1097.7534,
+          "end": 1097.9737
+        },
+        {
+          "word": "prestarte",
+          "start": 1098.0338,
+          "end": 1098.5346
+        },
+        {
+          "word": "lo",
+          "start": 1098.5746,
+          "end": 1098.6347
+        },
+        {
+          "word": "que",
+          "start": 1098.6748,
+          "end": 1098.7549
+        },
+        {
+          "word": "quieras,",
+          "start": 1098.855,
+          "end": 1099.2556
+        },
+        {
+          "word": "Homero.",
+          "start": 1099.2756,
+          "end": 1099.5961
+        },
+        {
+          "word": "Sin",
+          "start": 1099.7964,
+          "end": 1099.9766
+        },
+        {
+          "word": "embargo,",
+          "start": 1100.0167,
+          "end": 1100.4974
+        },
+        {
+          "word": "como",
+          "start": 1101.0181,
+          "end": 1101.1984
+        },
+        {
+          "word": "no",
+          "start": 1101.2585,
+          "end": 1101.3386
+        },
+        {
+          "word": "tienes",
+          "start": 1101.3987,
+          "end": 1101.6791
+        },
+        {
+          "word": "garantía,",
+          "start": 1101.7191,
+          "end": 1102.2199
+        },
+        {
+          "word": "te",
+          "start": 1103.0014,
+          "end": 1103.0816
+        },
+        {
+          "word": "voy",
+          "start": 1103.1417,
+          "end": 1103.342
+        },
+        {
+          "word": "a",
+          "start": 1103.4021,
+          "end": 1103.4421
+        },
+        {
+          "word": "romper",
+          "start": 1103.5423,
+          "end": 1103.8428
+        },
+        {
+          "word": "las",
+          "start": 1103.8829,
+          "end": 1104.0031
+        },
+        {
+          "word": "piernas",
+          "start": 1104.0431,
+          "end": 1104.3637
+        },
+        {
+          "word": "por",
+          "start": 1104.4037,
+          "end": 1104.5239
+        },
+        {
+          "word": "adelantado.",
+          "start": 1104.584,
+          "end": 1105.2251
+        }
+      ],
+      "attribution": {
+        "method": "dialogue_inference",
+        "confidence": "medium",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "inferred-JUnc7onjqYI-193-21-33",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "JUnc7onjqYI",
+      "character": "Homero",
+      "label": "Personaje inferido por diálogo · tiempos automáticos",
+      "atomic": false,
+      "start": 1105.8461,
+      "end": 1109.3318,
+      "words": [
+        {
+          "word": "Oye,",
+          "start": 1105.8461,
+          "end": 1106.0865
+        },
+        {
+          "word": "Moe,",
+          "start": 1106.1666,
+          "end": 1106.6074
+        },
+        {
+          "word": "las",
+          "start": 1106.7676,
+          "end": 1106.9079
+        },
+        {
+          "word": "uso",
+          "start": 1106.9279,
+          "end": 1107.0681
+        },
+        {
+          "word": "todos",
+          "start": 1107.1082,
+          "end": 1107.3285
+        },
+        {
+          "word": "los",
+          "start": 1107.3686,
+          "end": 1107.4688
+        },
+        {
+          "word": "días.",
+          "start": 1107.4888,
+          "end": 1107.8294
+        },
+        {
+          "word": "¿No",
+          "start": 1108.0898,
+          "end": 1108.1699
+        },
+        {
+          "word": "puedes",
+          "start": 1108.21,
+          "end": 1108.4103
+        },
+        {
+          "word": "golpearme",
+          "start": 1108.4504,
+          "end": 1108.791
+        },
+        {
+          "word": "la",
+          "start": 1108.831,
+          "end": 1108.8711
+        },
+        {
+          "word": "cabeza?",
+          "start": 1108.9112,
+          "end": 1109.3318
+        }
+      ],
+      "attribution": {
+        "method": "dialogue_inference",
+        "confidence": "medium",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "inferred-JUnc7onjqYI-193-33-43",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "JUnc7onjqYI",
+      "character": "Moe",
+      "label": "Personaje inferido por diálogo · tiempos automáticos",
+      "atomic": false,
+      "start": 1109.6524,
+      "end": 1112.6573,
+      "words": [
+        {
+          "word": "Oye,",
+          "start": 1109.6524,
+          "end": 1109.8527
+        },
+        {
+          "word": "tú",
+          "start": 1109.9328,
+          "end": 1110.013
+        },
+        {
+          "word": "no",
+          "start": 1110.0731,
+          "end": 1110.1532
+        },
+        {
+          "word": "eres",
+          "start": 1110.2534,
+          "end": 1110.4737
+        },
+        {
+          "word": "susurrero.",
+          "start": 1110.4938,
+          "end": 1111.0547
+        },
+        {
+          "word": "No",
+          "start": 1111.1148,
+          "end": 1111.1749
+        },
+        {
+          "word": "entiendes",
+          "start": 1111.235,
+          "end": 1111.6156
+        },
+        {
+          "word": "cómo",
+          "start": 1111.6356,
+          "end": 1111.7959
+        },
+        {
+          "word": "funciona",
+          "start": 1111.856,
+          "end": 1112.2767
+        },
+        {
+          "word": "esto.",
+          "start": 1112.437,
+          "end": 1112.6573
+        }
+      ],
+      "attribution": {
+        "method": "dialogue_inference",
+        "confidence": "medium",
+        "reviewed": false
+      }
+    }
+  ],
+  "visuals": [],
+  "trims": {},
+  "duration": 3.646,
+  "playable": true
+}
