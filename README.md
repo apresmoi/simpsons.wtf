@@ -49,12 +49,12 @@ La versión publicada reproduce únicamente YouTube y comparte el guion mediante
 Desde un terminal nuevo, con Node.js 22 instalado:
 
 ```sh
-git clone https://github.com/apresmoi/simpsonswtf.git
-cd simpsonswtf
+git clone https://github.com/apresmoi/simpsons.wtf.git
+cd simpsons.wtf
 npm ci
 npm test
 npm run build
 npm run preview
 ```
 
-Cada push a main ejecuta los tests, compila con Vite y publica dist en GitHub Pages mediante Actions. Las pull requests solo verifican el build. El catálogo y las formas de onda se incluyen mediante una lista explícita en vite.config.mjs; audios, videos descargados y resultados de procesamiento quedan fuera. Los enlaces existentes v1/v2 siguen siendo compatibles. El destino inicial es https://apresmoi.github.io/simpsonswtf/; el dominio personalizado no está configurado.
+Cada push a main ejecuta los tests, compila con Vite y publica dist en GitHub Pages mediante Actions. Las pull requests solo verifican el build. El catálogo y las formas de onda se incluyen mediante una lista explícita en vite.config.mjs; audios, videos descargados y resultados de procesamiento quedan fuera. Los enlaces existentes v1/v2 siguen siendo compatibles. El destino inicial es https://apresmoi.github.io/simpsons.wtf/; el dominio personalizado no está configurado.
