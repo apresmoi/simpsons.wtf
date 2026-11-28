@@ -1,16 +1,17 @@
 {
-  "name": "simpsons-opus-pilot",
+  "name": "simpsons-wtf",
   "private": true,
   "type": "module",
-  "description": "Piloto local estático: compositor de diálogos con biblioteca de transcripciones por palabra.",
+  "workspaces": [
+    "website"
+  ],
   "scripts": {
-    "test": "node --test test/*.test.mjs",
-    "serve": "python3 -m http.server 8873 --bind 127.0.0.1",
-    "dev": "vite --host 127.0.0.1",
-    "build": "vite build",
-    "preview": "vite preview --host 127.0.0.1"
-  },
-  "devDependencies": {
-    "vite": "8.3.8"
+    "dev": "npm run dev --workspace website --",
+    "serve": "npm run serve --workspace website --",
+    "build": "npm run build --workspace website --",
+    "preview": "npm run preview --workspace website --",
+    "typecheck": "npm run typecheck --workspace website --",
+    "test": "npm run test --workspace website && node --test pipeline/tests/*.test.mjs",
+    "test:pipeline": "python3 -m unittest discover -s pipeline/tests -p \"test_*.py\""
   }
 }

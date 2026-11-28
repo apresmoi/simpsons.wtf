@@ -1,0 +1,10 @@
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright'); const assert=require('node:assert/strict');
+(async()=>{const b=await chromium.launch({headless:true,...(process.env.CHROME_BIN ? {executablePath:process.env.CHROME_BIN} : {})});try{const p=await b.newPage();await p.addInitScript(()=>{window.YT={Player:class{constructor(host,opts){this.t=0;this.s=2;this.at=performance.now();setTimeout(()=>opts.events.onReady(),0);}getCurrentTime(){return this.t+(this.s===1?(performance.now()-this.at)/1000:0);}getPlayerState(){return this.s;}seekTo(t){this.t=t;this.at=performance.now();}playVideo(){this.t=this.getCurrentTime();this.at=performance.now();this.s=1;}pauseVideo(){this.t=this.getCurrentTime();this.s=2;}mute(){}unMute(){}setVolume(){}loadVideoById({startSeconds}){this.seekTo(startSeconds);this.playVideo();}destroy(){}}};});await p.goto('http://127.0.0.1:8873/?story=marge');await p.waitForFunction(()=>window.__builder?.comp?.playable);await p.click('#advancedBtn');await p.waitForTimeout(500);const ruler=p.locator('.adv-ruler');await ruler.scrollIntoViewIfNeeded();const box=await ruler.boundingBox();
+await p.mouse.move(box.x+80,box.y+15);await p.mouse.down();await p.mouse.move(box.x+224,box.y+15);await p.mouse.up();
+const range=await p.evaluate(()=>__builder.selection);assert.ok(Math.abs(range.start-.5)<.01);assert.ok(Math.abs(range.end-1.4)<.01);
+assert.equal(await p.evaluate(()=>getSelection().toString()),'');
+assert.equal(await p.locator('.adv-words').first().evaluate(n=>getComputedStyle(n).userSelect),'none');
+await p.click('#playBtn');await p.waitForFunction(()=>!__builder.playing&&__builder.t>1.39);assert.ok(Math.abs(await p.evaluate(()=>__builder.t)-1.4)<.01);
+await p.click('#playBtn');await p.waitForFunction(()=>!__builder.playing&&__builder.cuts.length>=6);assert.ok(Math.abs(await p.evaluate(()=>__builder.t)-1.4)<.01);
+await p.getByRole('button',{name:'Clear selection'}).click();assert.equal(await p.evaluate(()=>__builder.selection),null);
+console.log(JSON.stringify({range,replay:true,stoppedAtEnd:true,textSelection:false,clear:true}));}finally{await b.close();}})().catch(e=>{console.error(e);process.exit(1)});

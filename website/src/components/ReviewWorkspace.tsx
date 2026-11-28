@@ -1,0 +1,120 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { PairReview } from './PairReview';
+import { createTransport } from '../playback/transport.mjs';
+import { loadReviews, saveReview } from '../review/pairs.mjs';
+import type { Clip } from '../types';
+import '../review/workspace.css';
+
+type Mode = 'audio' | 'audiovisual';
+type Part = 'pair' | 'left' | 'middle' | 'right';
+const sequence = (item:any) => item.middle ? [item.left,item.middle,item.right] : [item.left,item.right];
+
+export function ReviewWorkspace({ mode = 'audio', onClose }: { mode?: Mode; onClose: () => void }) {
+  const [dataset,setDataset] = useState<any>(null);
+  const [error,setError] = useState('');
+  useEffect(()=>{
+    const controller = new AbortController();
+    fetch('/reviews/coverage.json',{signal:controller.signal}).then(r=>{if(!r.ok)throw Error('Could not load the review queue.');return r.json();}).then(setDataset).catch(e=>{if(e.name!=='AbortError')setError(e.message);});
+    return()=>controller.abort();
+  },[]);
+  if(!dataset)return <main className="review-workspace"><p role="status">{error||'Loading review queue…'}</p><button className="btn" onClick={onClose}>Back to editor</button></main>;
+  return <ReviewQueues dataset={dataset} mode={mode} onClose={onClose}/>;
+}
+function ReviewQueues({dataset,mode,onClose}: {dataset:any;mode:Mode;onClose:()=>void}) {
+  const [wordTrials,setWordTrials] = useState(false);
+  const active = mode === 'audio' && wordTrials;
+  return <LoadedReview key={`${dataset.id}:${mode}:${active}`} dataset={dataset} mode={mode} onClose={onClose}
+    wordTrials={active} onToggle={() => setWordTrials(value=>!value)}/>;
+
+}
+function LoadedReview({dataset,mode,onClose,wordTrials,onToggle}: {dataset:any;mode:Mode;onClose:()=>void;wordTrials:boolean;onToggle:()=>void}) {
+  const queue = useMemo(() => wordTrials ? dataset.wordTrials ?? [] : dataset.pairs, [dataset,wordTrials]);
+  const host = useRef<HTMLDivElement>(null);
+  const transport = useRef<ReturnType<typeof createTransport> | null>(null);
+  const state = useMemo(() => ({ mode: 'real', gen: 0, playing: false, loading: false,
+    t: 0, cuts: [], selection: null, real: { segments: [] },
+    comp: { clips: [] as Clip[], duration: 0, playable: false, kind: 'youtube', steps: [] } }), []);
+  const [playing, setPlaying] = useState(false);
+  const [error, setError] = useState('');
+  const [status, setStatus] = useState('Ready when you are.');
+  const [reviews, setReviews] = useState<any[]>(() => {try {return loadReviews(localStorage);} catch {return [];}});
+  const audition = useRef<any>(null);
+  const mounted = useRef(false);
+  useEffect(() => {
+    mounted.current = true;
+    try { setReviews(loadReviews(localStorage)); } catch (e) { setError((e as Error).message); }
+    transport.current = createTransport({host: host.current, state,
+      changed: () => {
+        if (!mounted.current) return;
+        setPlaying(state.playing);
+        if (audition.current && !state.playing && state.t >= state.comp.duration - .02) {
+          audition.current.completed = true;
+          audition.current.cuts = structuredClone(state.cuts);
+          setStatus('Ready to label.');
+        }
+      },
+      message: (text: string, level?: string) => {
+        if (!mounted.current) return;
+        if (level === 'err' || level === 'warn') {
+          setError(text);
+          if (audition.current) audition.current.failed = true;
+        } else if (text) setStatus(text);
+      }, flush: () => {} });
+    return () => { mounted.current = false; transport.current?.destroy(); transport.current = null; };
+  }, [state]);
+
+  function play(pair: any, part: Part, nextMode: Mode) {
+    transport.current?.pause();
+    setError(''); setStatus('Preparing YouTube clips…');
+    const selected = part === 'pair' ? sequence(pair) : [pair[part]];
+    const cuts = selected.map((clip: any, i: number) => {
+      const start = clip.proposedStart ?? clip.start, end = clip.proposedEnd ?? clip.end;
+      if (!Number.isFinite(start) || !Number.isFinite(end) || start < 0 || end <= start)
+        throw new Error('Each proposed cut needs a valid start and end.');
+      return {...clip, start, end, key: `review-${i}`, stepId: 'review', type: 'dialogue'};
+    });
+    state.t = 0; state.cuts = [];
+    state.comp = {clips: cuts, duration: cuts.reduce((n: number, c: Clip) => n+c.end-c.start, 0),
+      playable: true, kind: 'youtube', steps: []};
+    audition.current = {pairId: pair.id, mode: nextMode, part, completed: false, failed: false,
+      requested: cuts.map((c: Clip) => ({videoId:c.videoId,start:c.start,end:c.end})),
+      startedAt: new Date().toISOString()};
+    void transport.current?.play();
+  }
+  function save(record: any) {
+    const heard = audition.current;
+    const requested = sequence(record).map(c => ({videoId:c.videoId,
+      start:c.proposedStart ?? c.start,end:c.proposedEnd ?? c.end}));
+    if (!heard || heard.pairId !== record.pairId || heard.mode !== record.mode ||
+        heard.part !== 'pair' ||
+        ((!heard.completed || heard.failed) && !(record.verdict === 'unsure' && record.issues.includes('buffering'))) ||
+        JSON.stringify(heard.requested) !== JSON.stringify(requested))
+      throw new Error('Play the audio to the end before saving.');
+    if (record.issues.includes('buffering') && record.verdict !== 'unsure')
+      throw new Error('Use Not sure for buffering so a playback problem is not learned as a bad join.');
+    saveReview(localStorage, {...record, audition: structuredClone(heard)});
+    setReviews(loadReviews(localStorage));
+    transport.current?.pause(); audition.current = null;
+  }
+  function download() {
+    const blob = new Blob([JSON.stringify({format:'simpsons-pair-reviews',version:1,reviews},null,2)],{type:'application/json'});
+    const url = URL.createObjectURL(blob), link = document.createElement('a');
+    link.href = url; link.download = 'simpsons-pair-reviews.json'; link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 0);
+  }
+  return <main className="review-workspace">
+    <div className="review-workspace-inner">
+      {mode === 'audio' && <button className="btn" onClick={onToggle}>{wordTrials?'Back to audio pairs':'Build a word'}</button>}
+      <PairReview wordTrials={wordTrials} queueKey={wordTrials ? 'word-trials-v1' : dataset.id} queue={queue} reviews={reviews.filter(r => r.mode === mode)} playing={playing} error={error} mode={mode}
+        preview={<><div className="review-preview" data-mode={mode}>
+          <div className="yt-stack" ref={host} />
+          {mode === 'audio' && <div className="review-audio-cover" aria-hidden="true">♪</div>}
+        </div><p className="review-status" role="status">{status}</p></>}
+        onPlay={(pair,part,m) => { try { play(pair,part,m); } catch(e) {setError((e as Error).message);} }}
+        onStop={() => {transport.current?.pause();setError('');setStatus('Ready when you are.');}} onSave={save} onClose={onClose} />
+      <footer><span>Saved on this device.</span>
+        <button className="btn" disabled={!reviews.length} onClick={download}>Export labels ({reviews.length})</button>
+      </footer>
+    </div>
+  </main>;
+}

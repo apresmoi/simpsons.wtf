@@ -1,0 +1,11 @@
+import {buildWordTrials} from '../src/review/word-trials.mjs';
+import {readFile,mkdir,writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {buildTextQueue} from '../src/review/text-queue.mjs';
+const catalog=JSON.parse(await readFile(new URL('../public/catalog/catalog.json',import.meta.url)));
+const targets=JSON.parse(await readFile(new URL('../review/targets.json',import.meta.url)));
+const result=buildTextQueue(catalog,targets);
+const id=createHash('sha256').update(JSON.stringify(result.pairs)).digest('hex').slice(0,16);
+await mkdir(new URL('../public/reviews/',import.meta.url),{recursive:true});
+await writeFile(new URL('../public/reviews/coverage.json',import.meta.url),JSON.stringify({id,...result,wordTrials:buildWordTrials(catalog)}));
+console.log(JSON.stringify({id,...result.coverage}));

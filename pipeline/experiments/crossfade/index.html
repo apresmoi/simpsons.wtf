@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>simpsonwtf · Mezcla de audio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111214;color:#fafafa;font:16px system-ui;min-height:100svh;display:grid;place-items:center;padding:24px}main{width:min(100%,600px)}header{color:#f8cd32;font-weight:800;letter-spacing:-1px;font-size:24px;margin-bottom:48px}h1{font-size:clamp(28px,6vw,40px);letter-spacing:-1.4px;margin:0 0 12px}p{color:#a5a5ac;line-height:1.6}section{background:#1b1c20;border:1px solid #303137;border-radius:18px;padding:24px;margin:28px 0}.phrase{font-size:24px;line-height:1.7;margin:0;color:#fff}.phrase span:first-child{border-bottom:3px solid #f8cd32}.phrase span:last-child{border-bottom:3px solid #9c8bff}label{display:flex;justify-content:space-between;margin:28px 0 12px}input{width:100%;accent-color:#f8cd32}button{font:inherit;border:1px solid #414249;border-radius:10px;padding:14px 18px;background:#25262c;color:#fff;cursor:pointer}button:hover{border-color:#f8cd32}button:disabled{opacity:.5;cursor:wait}.primary{background:#f8cd32;color:#171717;border-color:#f8cd32;font-weight:650}.buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}#status{min-height:26px;font-size:14px}.bars{display:flex;height:34px;margin:24px 0 8px}.bars span{display:grid;place-items:center;font-size:12px;color:#151515;border-radius:6px;background:#f8cd32}.bars span+span{background:#9c8bff;opacity:.85}a{color:#c9c9d1;text-underline-offset:4px}
+</style>
+<main><header>simpsonwtf</header><h1>Un empalme, dos versiones.</h1><p>La misma frase con corte directo o con los audios superpuestos.</p>
+<section><p class="phrase"><span>Yo sé distinguir</span> <span>un Magnet Box</span></p>
+<div class="bars" aria-hidden="true"><span id="barA">Clip 1</span><span id="barB">Clip 2</span></div>
+<label for="overlap">Mezcla entre clips <output id="value">40 ms</output></label><input id="overlap" type="range" min="20" max="80" step="5" value="40">
+<div class="buttons"><button id="dry" disabled>▶ Corte directo</button><button id="wet" class="primary" disabled>▶ Con mezcla</button><button id="stop" disabled aria-label="Detener reproducción">■</button></div><p id="status" role="status">Cargando audio…</p></section>
+<p>Prueba de audio local. Ambos recortes conservan 80 ms de margen; la mezcla afecta esos bordes.</p><a href="../../">Volver al editor</a>
+</main><script type="module">
+import {scheduleMix,crossfadePlan} from './mix.mjs';
+const $=id=>document.getElementById(id);let context,buffers,active,run=0;
+function update(){ $('value').textContent=$('overlap').value+' ms';if(!buffers)return;const plan=crossfadePlan(buffers.map(b=>b.duration),+$('overlap').value);$('barA').style.width=buffers[0].duration/plan.duration*100+'%';$('barB').style.width=buffers[1].duration/plan.duration*100+'%';$('barB').style.marginLeft=-plan.overlap/plan.duration*100+'%'; }
+function stop(){run++;active?.stop();active=null;$('stop').disabled=true;$('status').textContent='';}
+async function play(ms){stop();const token=run;await context.resume();if(token!==run)return;active=scheduleMix(context,buffers,ms);$('stop').disabled=false;$('status').textContent=ms?'Reproduciendo con mezcla de '+ms+' ms':'Reproduciendo con corte directo';setTimeout(()=>{if(run===token){$('stop').disabled=true;$('status').textContent='';}},(active.duration+.1)*1000);}
+$('overlap').oninput=update;$('dry').onclick=()=>play(0);$('wet').onclick=()=>play(+$('overlap').value);$('stop').onclick=stop;window.addEventListener('pagehide',stop);
+try{context=new AudioContext();const manifest=await(await fetch('./clips.json')).json();buffers=await Promise.all(manifest.clips.map(async c=>context.decodeAudioData(await(await fetch(c.file)).arrayBuffer())));$('dry').disabled=$('wet').disabled=false;$('status').textContent='';update();window.__crossfade={buffers,context,plan:ms=>crossfadePlan(buffers.map(b=>b.duration),ms),render:async ms=>{const p=crossfadePlan(buffers.map(b=>b.duration),ms);const offline=new OfflineAudioContext(1,Math.ceil(p.duration*context.sampleRate),context.sampleRate);scheduleMix(offline,buffers,ms,0);return offline.startRendering();}};}catch(e){$('status').textContent='No se pudo cargar el audio: '+e.message;}
+</script></html>

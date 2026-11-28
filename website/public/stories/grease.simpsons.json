@@ -1,0 +1,1106 @@
+{
+  "format": "simpsons-story",
+  "version": 1,
+  "mode": "real",
+  "synthetic": false,
+  "title": "The Grease Business",
+  "exportedAt": null,
+  "note": "Editable story: script, takes, trims and source excerpts. Video plays directly from YouTube.",
+  "videos": [
+    "GyHdttZ_rIQ",
+    "9H84VjihqSQ",
+    "Rza5kk9RuLk",
+    "kyIDbgCbYJo"
+  ],
+  "steps": [
+    {
+      "id": "grease0",
+      "type": "dialogue",
+      "character": "Homero",
+      "text": "Señor Burns, tengo un negocio. Soy rico.",
+      "take": "youtube|homero|inferred-GyHdttZ_rIQ-167-0-16@9-11|GyHdttZ_rIQ-inferred-291-0-8@5-6|inferred-GyHdttZ_rIQ-100-0-24@21-22|Rza5kk9RuLk-inferred-102-0-21@4-5|GyHdttZ_rIQ-inferred-263-0-7@5-7"
+    },
+    {
+      "id": "gap0",
+      "type": "pause",
+      "duration": 0.3,
+      "visualId": null
+    },
+    {
+      "id": "grease1",
+      "type": "dialogue",
+      "character": "Burns",
+      "text": "Excelente. El dinero es un estúpido.",
+      "take": "youtube|burns|inferred-kyIDbgCbYJo-15-3-16@1-2|inferred-9H84VjihqSQ-3-0-26@20-22|inferred-9H84VjihqSQ-3-0-26@13-14|inferred-9H84VjihqSQ-24-0-10@5-7"
+    },
+    {
+      "id": "gap1",
+      "type": "pause",
+      "duration": 0.3,
+      "visualId": null
+    },
+    {
+      "id": "grease2",
+      "type": "dialogue",
+      "character": "Marge",
+      "text": "Homero, tenemos muchos problemas para pagar las deudas.",
+      "take": "youtube|marge|inferred-kyIDbgCbYJo-1-0-10@1-2|inferred-GyHdttZ_rIQ-86-0-16@9-16"
+    },
+    {
+      "id": "gap2",
+      "type": "pause",
+      "duration": 0.3,
+      "visualId": null
+    },
+    {
+      "id": "grease3",
+      "type": "dialogue",
+      "character": "Homero",
+      "text": "No necesitamos su dinero. Necesitamos grasa.",
+      "take": "youtube|homero|inferred-GyHdttZ_rIQ-168-0-9@3-7|inferred-GyHdttZ_rIQ-168-0-9@4-5|Rza5kk9RuLk-inferred-102-0-21@13-14"
+    },
+    {
+      "id": "gap3",
+      "type": "pause",
+      "duration": 0.3,
+      "visualId": null
+    },
+    {
+      "id": "grease4",
+      "type": "dialogue",
+      "character": "Burns",
+      "text": "Yo digo que gastemos el dinero en un estúpido.",
+      "take": "youtube|burns|inferred-9H84VjihqSQ-3-0-26@16-23|inferred-9H84VjihqSQ-24-0-10@5-7"
+    },
+    {
+      "id": "gap4",
+      "type": "pause",
+      "duration": 0.3,
+      "visualId": null
+    },
+    {
+      "id": "grease5",
+      "type": "dialogue",
+      "character": "Marge",
+      "text": "Un pony es muy costoso. Homero, seamos realistas.",
+      "take": "youtube|marge|inferred-GyHdttZ_rIQ-86-0-16@2-7|inferred-kyIDbgCbYJo-1-0-10@1-2|inferred-GyHdttZ_rIQ-86-0-16@0-2"
+    },
+    {
+      "id": "gap5",
+      "type": "pause",
+      "duration": 0.3,
+      "visualId": null
+    },
+    {
+      "id": "grease6",
+      "type": "dialogue",
+      "character": "Homero",
+      "text": "Este es el negocio que siempre hemos soñado. Un millón de dólares de grasa.",
+      "take": "youtube|homero|Rza5kk9RuLk-inferred-102-0-21@1-9|GyHdttZ_rIQ-inferred-263-0-7@0-4|Rza5kk9RuLk-inferred-102-0-21@12-14"
+    }
+  ],
+  "segments": [
+    {
+      "id": "inferred-GyHdttZ_rIQ-86-0-16",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "GyHdttZ_rIQ",
+      "character": "Marge",
+      "label": "Personaje inferido por diálogo · tiempos automáticos",
+      "atomic": false,
+      "start": 582.8611,
+      "end": 588.8288,
+      "words": [
+        {
+          "word": "Seamos",
+          "start": 582.8611,
+          "end": 583.2616
+        },
+        {
+          "word": "realistas",
+          "start": 583.29,
+          "end": 583.81
+        },
+        {
+          "word": "Un",
+          "start": 583.81,
+          "end": 584.19
+        },
+        {
+          "word": "pony",
+          "start": 584.19,
+          "end": 584.67
+        },
+        {
+          "word": "es",
+          "start": 584.67,
+          "end": 584.87
+        },
+        {
+          "word": "muy",
+          "start": 584.87,
+          "end": 585.05
+        },
+        {
+          "word": "costoso",
+          "start": 585.05,
+          "end": 585.27
+        },
+        {
+          "word": "Y",
+          "start": 585.29,
+          "end": 585.93
+        },
+        {
+          "word": "ya",
+          "start": 586.2455,
+          "end": 586.3256
+        },
+        {
+          "word": "tenemos",
+          "start": 586.3856,
+          "end": 586.7661
+        },
+        {
+          "word": "muchos",
+          "start": 586.8462,
+          "end": 587.1466
+        },
+        {
+          "word": "problemas",
+          "start": 587.2067,
+          "end": 587.6273
+        },
+        {
+          "word": "para",
+          "start": 587.6673,
+          "end": 587.8075
+        },
+        {
+          "word": "pagar",
+          "start": 587.8475,
+          "end": 588.0678
+        },
+        {
+          "word": "las",
+          "start": 588.1279,
+          "end": 588.2481
+        },
+        {
+          "word": "deudas",
+          "start": 588.3682,
+          "end": 588.8288
+        }
+      ],
+      "attribution": {
+        "method": "dialogue_inference",
+        "confidence": "medium",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "inferred-GyHdttZ_rIQ-100-0-24",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "GyHdttZ_rIQ",
+      "character": "Homero",
+      "label": "Personaje inferido por diálogo · tiempos automáticos",
+      "atomic": false,
+      "start": 661.7819,
+      "end": 669.7766,
+      "words": [
+        {
+          "word": "Niño,",
+          "start": 661.7819,
+          "end": 662.0825
+        },
+        {
+          "word": "no",
+          "start": 662.09,
+          "end": 662.65
+        },
+        {
+          "word": "te",
+          "start": 662.65,
+          "end": 662.77
+        },
+        {
+          "word": "voy",
+          "start": 662.77,
+          "end": 662.99
+        },
+        {
+          "word": "a",
+          "start": 662.99,
+          "end": 663.19
+        },
+        {
+          "word": "defraudar,",
+          "start": 663.2847,
+          "end": 663.8657
+        },
+        {
+          "word": "te",
+          "start": 663.9459,
+          "end": 664.0461
+        },
+        {
+          "word": "lo",
+          "start": 664.1262,
+          "end": 664.2264
+        },
+        {
+          "word": "juro",
+          "start": 664.3867,
+          "end": 664.8275
+        },
+        {
+          "word": "Cuando",
+          "start": 665.4086,
+          "end": 665.629
+        },
+        {
+          "word": "salgas",
+          "start": 665.7091,
+          "end": 666.0497
+        },
+        {
+          "word": "de",
+          "start": 666.0698,
+          "end": 666.1499
+        },
+        {
+          "word": "allí,",
+          "start": 666.19,
+          "end": 666.3703
+        },
+        {
+          "word": "lo",
+          "start": 666.5707,
+          "end": 666.6508
+        },
+        {
+          "word": "primero",
+          "start": 666.751,
+          "end": 667.0916
+        },
+        {
+          "word": "que",
+          "start": 667.1517,
+          "end": 667.2319
+        },
+        {
+          "word": "verás",
+          "start": 667.272,
+          "end": 667.5124
+        },
+        {
+          "word": "será",
+          "start": 667.5525,
+          "end": 667.813
+        },
+        {
+          "word": "un",
+          "start": 667.8931,
+          "end": 667.9732
+        },
+        {
+          "word": "hombre",
+          "start": 667.9933,
+          "end": 668.2337
+        },
+        {
+          "word": "con",
+          "start": 668.3139,
+          "end": 668.4942
+        },
+        {
+          "word": "un",
+          "start": 668.5944,
+          "end": 668.7146
+        },
+        {
+          "word": "buen",
+          "start": 668.8148,
+          "end": 669.0352
+        },
+        {
+          "word": "empleo",
+          "start": 669.1354,
+          "end": 669.7766
+        }
+      ],
+      "attribution": {
+        "method": "dialogue_inference",
+        "confidence": "medium",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "inferred-GyHdttZ_rIQ-167-0-16",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "GyHdttZ_rIQ",
+      "character": "Homero",
+      "label": "Personaje inferido por diálogo · tiempos automáticos",
+      "atomic": false,
+      "start": 1105,
+      "end": 1111.2642,
+      "words": [
+        {
+          "word": "no",
+          "start": 1105,
+          "end": 1105.26
+        },
+        {
+          "word": "vamos",
+          "start": 1105.26,
+          "end": 1105.44
+        },
+        {
+          "word": "a",
+          "start": 1105.44,
+          "end": 1105.72
+        },
+        {
+          "word": "parar",
+          "start": 1105.72,
+          "end": 1105.9
+        },
+        {
+          "word": "dos",
+          "start": 1105.9,
+          "end": 1106.2
+        },
+        {
+          "word": "veces",
+          "start": 1106.2,
+          "end": 1106.68
+        },
+        {
+          "word": "No",
+          "start": 1106.68,
+          "end": 1107.7
+        },
+        {
+          "word": "hay",
+          "start": 1107.8387,
+          "end": 1107.9388
+        },
+        {
+          "word": "trato,",
+          "start": 1108.019,
+          "end": 1108.4196
+        },
+        {
+          "word": "señor",
+          "start": 1108.4997,
+          "end": 1108.8002
+        },
+        {
+          "word": "Burns",
+          "start": 1108.9204,
+          "end": 1109.4613
+        },
+        {
+          "word": "El",
+          "start": 1109.8018,
+          "end": 1109.9821
+        },
+        {
+          "word": "oso",
+          "start": 1110.0622,
+          "end": 1110.3627
+        },
+        {
+          "word": "se",
+          "start": 1110.4829,
+          "end": 1110.5831
+        },
+        {
+          "word": "queda",
+          "start": 1110.6832,
+          "end": 1110.9236
+        },
+        {
+          "word": "aquí",
+          "start": 1110.9436,
+          "end": 1111.2642
+        }
+      ],
+      "attribution": {
+        "method": "dialogue_inference",
+        "confidence": "medium",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "inferred-GyHdttZ_rIQ-168-0-9",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "GyHdttZ_rIQ",
+      "character": "Homero",
+      "label": "Personaje inferido por diálogo · tiempos automáticos",
+      "atomic": false,
+      "start": 1116.9938,
+      "end": 1120.3278,
+      "words": [
+        {
+          "word": "sí,",
+          "start": 1116.9938,
+          "end": 1117.1143
+        },
+        {
+          "word": "mucho",
+          "start": 1117.2348,
+          "end": 1117.4959
+        },
+        {
+          "word": "miedo",
+          "start": 1117.5762,
+          "end": 1117.8775
+        },
+        {
+          "word": "No",
+          "start": 1117.9578,
+          "end": 1118.0382
+        },
+        {
+          "word": "necesitamos",
+          "start": 1118.0984,
+          "end": 1118.7211
+        },
+        {
+          "word": "su",
+          "start": 1118.7612,
+          "end": 1118.8215
+        },
+        {
+          "word": "dinero",
+          "start": 1118.8817,
+          "end": 1119.2432
+        },
+        {
+          "word": "Estamos",
+          "start": 1119.3035,
+          "end": 1119.8056
+        },
+        {
+          "word": "bien",
+          "start": 1119.9864,
+          "end": 1120.3278
+        }
+      ],
+      "attribution": {
+        "method": "dialogue_inference",
+        "confidence": "medium",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "GyHdttZ_rIQ-inferred-263-0-7",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "GyHdttZ_rIQ",
+      "character": "Homero",
+      "label": "Compilación · personaje inferido · tiempos automáticos",
+      "atomic": false,
+      "start": 1696.2441,
+      "end": 1699.3973,
+      "words": [
+        {
+          "word": "Un",
+          "start": 1696.2441,
+          "end": 1696.3646
+        },
+        {
+          "word": "millón",
+          "start": 1696.5052,
+          "end": 1697.0274
+        },
+        {
+          "word": "de",
+          "start": 1697.1077,
+          "end": 1697.2082
+        },
+        {
+          "word": "dólares",
+          "start": 1697.409,
+          "end": 1697.9914
+        },
+        {
+          "word": "Ay,",
+          "start": 1698.13,
+          "end": 1698.61
+        },
+        {
+          "word": "soy",
+          "start": 1698.71,
+          "end": 1698.87
+        },
+        {
+          "word": "rico",
+          "start": 1699.076,
+          "end": 1699.3973
+        }
+      ],
+      "attribution": {
+        "method": "dialogue_inference",
+        "confidence": "medium",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "GyHdttZ_rIQ-inferred-291-0-8",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "GyHdttZ_rIQ",
+      "character": "Homero",
+      "label": "Compilación · personaje inferido · tiempos automáticos",
+      "atomic": false,
+      "start": 1851.8661,
+      "end": 1854.129,
+      "words": [
+        {
+          "word": "Si",
+          "start": 1851.8661,
+          "end": 1851.9462
+        },
+        {
+          "word": "necesitan",
+          "start": 1852.0062,
+          "end": 1852.4869
+        },
+        {
+          "word": "una",
+          "start": 1852.5269,
+          "end": 1852.6471
+        },
+        {
+          "word": "camarera,",
+          "start": 1852.7272,
+          "end": 1853.1477
+        },
+        {
+          "word": "yo",
+          "start": 1853.2078,
+          "end": 1853.2879
+        },
+        {
+          "word": "tengo",
+          "start": 1853.348,
+          "end": 1853.5683
+        },
+        {
+          "word": "una",
+          "start": 1853.6884,
+          "end": 1853.8286
+        },
+        {
+          "word": "hija",
+          "start": 1853.8887,
+          "end": 1854.129
+        }
+      ],
+      "attribution": {
+        "method": "dialogue_inference",
+        "confidence": "high",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "inferred-9H84VjihqSQ-3-0-26",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "9H84VjihqSQ",
+      "character": "Burns",
+      "label": "Personaje inferido por diálogo · tiempos automáticos",
+      "atomic": false,
+      "start": 17.52,
+      "end": 29.51,
+      "words": [
+        {
+          "word": "Soy",
+          "start": 17.52,
+          "end": 17.68
+        },
+        {
+          "word": "el",
+          "start": 17.68,
+          "end": 17.84
+        },
+        {
+          "word": "señor",
+          "start": 17.84,
+          "end": 18.08
+        },
+        {
+          "word": "Bollinas",
+          "start": 18.08,
+          "end": 18.6
+        },
+        {
+          "word": "y",
+          "start": 18.6,
+          "end": 19.04
+        },
+        {
+          "word": "vengo",
+          "start": 19.7359,
+          "end": 19.9763
+        },
+        {
+          "word": "de...",
+          "start": 20.0363,
+          "end": 20.1365
+        },
+        {
+          "word": "un",
+          "start": 20.2,
+          "end": 21.18
+        },
+        {
+          "word": "lugar",
+          "start": 21.8389,
+          "end": 22.1194
+        },
+        {
+          "word": "muy",
+          "start": 22.1794,
+          "end": 22.2996
+        },
+        {
+          "word": "lejano...",
+          "start": 22.3397,
+          "end": 22.8404
+        },
+        {
+          "word": "Sí,",
+          "start": 24.0822,
+          "end": 24.1823
+        },
+        {
+          "word": "eso",
+          "start": 24.3626,
+          "end": 24.6029
+        },
+        {
+          "word": "es.",
+          "start": 24.7431,
+          "end": 24.9835
+        },
+        {
+          "word": "En",
+          "start": 25.6244,
+          "end": 25.7446
+        },
+        {
+          "word": "fin,",
+          "start": 25.8447,
+          "end": 26.1852
+        },
+        {
+          "word": "yo",
+          "start": 26.746,
+          "end": 26.8462
+        },
+        {
+          "word": "digo",
+          "start": 26.9062,
+          "end": 27.1266
+        },
+        {
+          "word": "que",
+          "start": 27.2868,
+          "end": 27.3669
+        },
+        {
+          "word": "gastemos",
+          "start": 27.427,
+          "end": 27.8075
+        },
+        {
+          "word": "el",
+          "start": 27.8676,
+          "end": 27.9277
+        },
+        {
+          "word": "dinero",
+          "start": 27.9678,
+          "end": 28.3283
+        },
+        {
+          "word": "en",
+          "start": 28.4685,
+          "end": 28.5486
+        },
+        {
+          "word": "la",
+          "start": 28.5887,
+          "end": 28.6688
+        },
+        {
+          "word": "planta",
+          "start": 28.7289,
+          "end": 29.0894
+        },
+        {
+          "word": "nuclear.",
+          "start": 29.2296,
+          "end": 29.51
+        }
+      ],
+      "attribution": {
+        "method": "dialogue_inference",
+        "confidence": "medium",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "inferred-9H84VjihqSQ-24-0-10",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "9H84VjihqSQ",
+      "character": "Burns",
+      "label": "Personaje inferido por diálogo · tiempos automáticos",
+      "atomic": false,
+      "start": 217.77,
+      "end": 220.9441,
+      "words": [
+        {
+          "word": "¡Mire,",
+          "start": 217.77,
+          "end": 218.25
+        },
+        {
+          "word": "Smithers!",
+          "start": 218.25,
+          "end": 218.73
+        },
+        {
+          "word": "¡El",
+          "start": 218.81,
+          "end": 218.95
+        },
+        {
+          "word": "dinero",
+          "start": 218.95,
+          "end": 219.17
+        },
+        {
+          "word": "y",
+          "start": 219.17,
+          "end": 219.33
+        },
+        {
+          "word": "un",
+          "start": 219.4219,
+          "end": 219.502
+        },
+        {
+          "word": "estúpido",
+          "start": 219.5421,
+          "end": 220.0227
+        },
+        {
+          "word": "aún",
+          "start": 220.0628,
+          "end": 220.3232
+        },
+        {
+          "word": "están",
+          "start": 220.3833,
+          "end": 220.6837
+        },
+        {
+          "word": "aquí!",
+          "start": 220.7237,
+          "end": 220.9441
+        }
+      ],
+      "attribution": {
+        "method": "dialogue_inference",
+        "confidence": "medium",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "Rza5kk9RuLk-inferred-102-0-21",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "Rza5kk9RuLk",
+      "character": "Homero",
+      "label": "Temporada 10 · personaje inferido · tiempos automáticos",
+      "atomic": false,
+      "start": 531.53,
+      "end": 537.62,
+      "words": [
+        {
+          "word": "preocupes",
+          "start": 531.53,
+          "end": 532.33
+        },
+        {
+          "word": "Este",
+          "start": 532.33,
+          "end": 532.55
+        },
+        {
+          "word": "es",
+          "start": 532.55,
+          "end": 532.65
+        },
+        {
+          "word": "el",
+          "start": 532.65,
+          "end": 532.81
+        },
+        {
+          "word": "negocio",
+          "start": 532.81,
+          "end": 533.19
+        },
+        {
+          "word": "que",
+          "start": 533.19,
+          "end": 533.35
+        },
+        {
+          "word": "siempre",
+          "start": 533.35,
+          "end": 533.59
+        },
+        {
+          "word": "hemos",
+          "start": 533.59,
+          "end": 533.87
+        },
+        {
+          "word": "soñado",
+          "start": 533.87,
+          "end": 534.39
+        },
+        {
+          "word": "Los",
+          "start": 534.39,
+          "end": 534.73
+        },
+        {
+          "word": "depósitos",
+          "start": 534.73,
+          "end": 535.09
+        },
+        {
+          "word": "depósitos",
+          "start": 535.11,
+          "end": 535.13
+        },
+        {
+          "word": "de",
+          "start": 535.3744,
+          "end": 535.4345
+        },
+        {
+          "word": "grasa",
+          "start": 535.4746,
+          "end": 535.7754
+        },
+        {
+          "word": "en",
+          "start": 535.7954,
+          "end": 535.8556
+        },
+        {
+          "word": "esta",
+          "start": 535.8756,
+          "end": 536.016
+        },
+        {
+          "word": "cocina",
+          "start": 536.0561,
+          "end": 536.3769
+        },
+        {
+          "word": "jamás",
+          "start": 536.437,
+          "end": 536.7177
+        },
+        {
+          "word": "han",
+          "start": 536.7578,
+          "end": 536.8581
+        },
+        {
+          "word": "sido",
+          "start": 536.8781,
+          "end": 537.0786
+        },
+        {
+          "word": "limpiados",
+          "start": 537.1388,
+          "end": 537.62
+        }
+      ],
+      "attribution": {
+        "method": "dialogue_inference",
+        "confidence": "high",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "inferred-kyIDbgCbYJo-1-0-10",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "kyIDbgCbYJo",
+      "character": "Marge",
+      "label": "Personaje inferido por diálogo · tiempos automáticos",
+      "atomic": false,
+      "start": 10.0553,
+      "end": 13.4817,
+      "words": [
+        {
+          "word": "Vamos,",
+          "start": 10.0553,
+          "end": 10.3759
+        },
+        {
+          "word": "Homero.",
+          "start": 10.436,
+          "end": 10.8167
+        },
+        {
+          "word": "Bart",
+          "start": 10.9169,
+          "end": 11.1974
+        },
+        {
+          "word": "está",
+          "start": 11.2575,
+          "end": 11.4178
+        },
+        {
+          "word": "ocupado",
+          "start": 11.478,
+          "end": 11.9188
+        },
+        {
+          "word": "con",
+          "start": 11.9588,
+          "end": 12.0791
+        },
+        {
+          "word": "su",
+          "start": 12.1191,
+          "end": 12.1793
+        },
+        {
+          "word": "trabajo",
+          "start": 12.2394,
+          "end": 12.6802
+        },
+        {
+          "word": "de",
+          "start": 12.7403,
+          "end": 12.8405
+        },
+        {
+          "word": "ciencia.",
+          "start": 12.9607,
+          "end": 13.4817
+        }
+      ],
+      "attribution": {
+        "method": "dialogue_inference",
+        "confidence": "medium",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "inferred-kyIDbgCbYJo-15-3-16",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "kyIDbgCbYJo",
+      "character": "Burns",
+      "label": "Personaje inferido por diálogo · tiempos automáticos",
+      "atomic": false,
+      "start": 106.4256,
+      "end": 112.1399,
+      "words": [
+        {
+          "word": "Excelente.",
+          "start": 106.4256,
+          "end": 107.0472
+        },
+        {
+          "word": "Excelente.",
+          "start": 107.5083,
+          "end": 108.1499
+        },
+        {
+          "word": "Tal",
+          "start": 108.4908,
+          "end": 108.6512
+        },
+        {
+          "word": "vez",
+          "start": 108.7114,
+          "end": 108.8517
+        },
+        {
+          "word": "esa",
+          "start": 108.9319,
+          "end": 109.1124
+        },
+        {
+          "word": "patraña",
+          "start": 109.1525,
+          "end": 109.6337
+        },
+        {
+          "word": "del",
+          "start": 109.6938,
+          "end": 109.8542
+        },
+        {
+          "word": "ahorro",
+          "start": 109.8743,
+          "end": 110.175
+        },
+        {
+          "word": "de",
+          "start": 110.2151,
+          "end": 110.3154
+        },
+        {
+          "word": "energía",
+          "start": 110.4357,
+          "end": 110.9169
+        },
+        {
+          "word": "está",
+          "start": 110.9971,
+          "end": 111.2176
+        },
+        {
+          "word": "en",
+          "start": 111.2978,
+          "end": 111.3981
+        },
+        {
+          "word": "extinción.",
+          "start": 111.4582,
+          "end": 112.1399
+        }
+      ],
+      "attribution": {
+        "method": "dialogue_inference",
+        "confidence": "medium",
+        "reviewed": false
+      }
+    }
+  ],
+  "visuals": [],
+  "trims": {},
+  "duration": 22.24,
+  "playable": true
+}
