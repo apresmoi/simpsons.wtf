@@ -1,7 +1,6 @@
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { createEditor, stories } from "./editor/store.mjs";
 import { Icons, Icon } from "./components/Icons";
-import { ReviewWorkspace } from "./components/ReviewWorkspace";
 import { Player } from "./components/Player";
 import { ScriptRow, Avatar } from "./components/ScriptRow";
 import { AdvancedTimeline } from "./components/AdvancedTimeline";
@@ -99,10 +98,14 @@ function TrimDialog({
     </div>
   );
 }
+// Labeling tools are dev-only: in production builds this is false and the whole review bundle is dropped.
+const labeling = import.meta.env.DEV;
+const ReviewWorkspace = labeling ? lazy(() => import("./components/ReviewWorkspace").then((m) => ({ default: m.ReviewWorkspace }))) : null;
 export function App() {
   const editor = useMemo(() => createEditor(), []);
   useSyncExternalStore(editor.subscribe, editor.snapshot);
   const readReviewRoute = () => {
+    if (!labeling) return null;
     const path = location.pathname.replace(/\/$/, '');
     if (path === '/label/audio') return 'audio' as const;
     if (path === '/label/video') return 'audiovisual' as const;
@@ -198,17 +201,14 @@ export function App() {
           <span className="brand-name">
             simpsons<span className="brand-domain">.wtf</span>
           </span>
-        </div>
-        <div className="header-intro">
-          <p>Create your own Simpsons scene</p>
-          <span>Using dialogue from the original episodes.</span>
+          <span className="brand-tagline">Make the Simpsons say anything</span>
         </div>
         <div className="top-actions">
-          <button className="btn" id="reviewPairsBtn"
+          {labeling && <button className="btn" id="reviewPairsBtn"
             onClick={() => navigateReview(!reviewPage)}>
             {reviewPage ? "Editor" : "Label audio"}
-          </button>
-          {!reviewPage && <button className="btn" onClick={() => navigateReview(true,'audiovisual')}>Label video + audio</button>}
+          </button>}
+          {labeling && !reviewPage && <button className="btn" onClick={() => navigateReview(true,'audiovisual')}>Label video + audio</button>}
           <button
             id="shareBtn"
             className="btn accent share-btn"
@@ -358,7 +358,7 @@ export function App() {
         </button>
       )}
       </div>
-      {reviewPage && <ReviewWorkspace key={reviewMode} mode={reviewMode} onClose={() => navigateReview(false)} />}
+      {ReviewWorkspace && reviewPage && <Suspense fallback={null}><ReviewWorkspace key={reviewMode} mode={reviewMode} onClose={() => navigateReview(false)} /></Suspense>}
       {trim && (
         <TrimDialog
           key={trim.key}

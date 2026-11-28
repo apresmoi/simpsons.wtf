@@ -585,15 +585,8 @@ summary::-webkit-details-marker { display: none; }
   #viewVideoBtn { margin-left: auto; }
 }
 .top { position: relative; }
-.header-intro { position: absolute; left: 50%; transform: translateX(-50%); text-align: center; max-width: calc(100% - 500px); }
-.header-intro p { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.4; }
-.header-intro span { color: var(--dim); font-size: 12px; }
-@media (max-width: 800px) {
-  .top { height: auto; min-height: 96px; flex-wrap: wrap; padding-top: 10px; padding-bottom: 12px; row-gap: 10px; }
-  .header-intro { position: static; transform: none; max-width: none; order: 3; width: 100%; }
-  .header-intro p { font-size: 13px; }
-  .header-intro span { font-size: 11px; }
-}
+.brand-tagline { margin-left: 10px; padding-left: 14px; border-left: 1px solid var(--line); color: var(--dim); font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 640px) { .brand-tagline { display: none; } }
 .step[data-type=pause] .step-sum { display: none; }
 .step[data-type=pause] .step-fields { gap: 4px; }
 .step[data-type=pause] .pause-dur { width: 54px; }
