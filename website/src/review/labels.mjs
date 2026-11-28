@@ -8,7 +8,7 @@ const clipsOf = (review) => [review.left, review.middle, review.right].filter(Bo
 const pairKey = (a, b) => `${a}|${b}`;
 
 /** Word range [from, to) of a clip in its source segment, or null when it cannot be located. */
-function spanOf(clip, byId) {
+export function spanOf(clip, byId) {
   const seg = byId.get(clip.sourceId);
   if (!seg || seg.atomic || !Array.isArray(seg.words)) return null;
   if (Number.isInteger(clip.srcFrom) && Number.isInteger(clip.srcTo) && clip.srcTo > clip.srcFrom) return { seg, from: clip.srcFrom, to: clip.srcTo };

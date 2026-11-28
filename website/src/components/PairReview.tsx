@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import '../review/review.css';
 import { AudioCutTimeline } from './AudioCutTimeline';
-import { clipKey, clipMemory, heardAsSomeoneElse } from '../review/clip-memory.mjs';
+import { clipMemory, heardAsSomeoneElse } from '../review/clip-memory.mjs';
 type Mode = 'audio' | 'audiovisual';
 type Part = 'pair' | 'left' | 'middle' | 'right';
 const sides = ['left','right'] as const;
@@ -23,7 +23,7 @@ export function PairReview({allReviews=[],characters=[],wordTrials,queueKey,queu
   const [localError,setLocalError] = useState('');
   const pair = queue[index];
   const parts = pair?.middle ? trialSides : sides;
-  const remembered = (part:string) => (pair && memory.get(clipKey(pair[part]))) || null;
+  const remembered = (part:string) => (pair && memory.get(pair[part])) || null;
   // Start each pair from what was already decided about its clips; the reviewer only fine-tunes.
   useEffect(()=>{
     const b:Record<string,number>={}, t:Record<string,string>={}, w:any={left:false,middle:false,right:false}, a:Record<string,string>={};

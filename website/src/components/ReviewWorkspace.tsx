@@ -12,6 +12,8 @@ async function syncLabels(): Promise<any[]> {
   return merged;
 }
 import { buildComposerQueue } from '../review/composer-queue.mjs';
+import { clipMemory } from '../review/clip-memory.mjs';
+import { LabelProgress } from './LabelProgress';
 import { stories } from '../editor/store.mjs';
 import fixedTargets from '../../review/targets.json';
 import type { Clip } from '../types';
@@ -76,7 +78,7 @@ function ReviewQueues({dataset,mode,onClose}: {dataset:any;mode:Mode;onClose:()=
         </button>)}
       </div>
     </aside>}
-    <LoadedReview key={`${dataset.id}:${mode}:${active}:${chosen.join(',')}`} dataset={{...dataset, id: `${dataset.id}:${chosen.join(',')}`, pairs}} mode={mode} onClose={onClose}
+    <LoadedReview key={`${dataset.id}:${mode}:${active}:${chosen.join(',')}`} dataset={{...dataset, id: `${dataset.id}:${chosen.join(',')}`, pairs, chosen}} mode={mode} onClose={onClose}
       wordTrials={active} onToggle={() => setWordTrials(value=>!value)}/>
   </div>;
 }
@@ -157,7 +159,8 @@ function LoadedReview({dataset,mode,onClose,wordTrials,onToggle}: {dataset:any;m
     link.href = url; link.download = 'simpsons-pair-reviews.json'; link.click();
     setTimeout(() => URL.revokeObjectURL(url), 0);
   }
-  return <main className="review-workspace">
+  const memory = useMemo(() => clipMemory(reviews), [reviews]);
+  return <><main className="review-workspace">
     <div className="review-workspace-inner">
       {mode === 'audio' && <button className="btn" onClick={onToggle}>{wordTrials?'Back to audio pairs':'Build a word'}</button>}
       <PairReview allReviews={reviews} characters={dataset.characters} wordTrials={wordTrials} queueKey={wordTrials ? 'word-trials-v1' : dataset.id} queue={queue} reviews={reviews.filter(r => r.mode === mode)} playing={playing} error={error} mode={mode}
@@ -171,5 +174,8 @@ function LoadedReview({dataset,mode,onClose,wordTrials,onToggle}: {dataset:any;m
         <button className="btn" disabled={!reviews.length} onClick={download}>Export labels ({reviews.length})</button>
       </footer>
     </div>
-  </main>;
+  </main>
+  {!wordTrials && <LabelProgress segments={dataset.segments} reviews={reviews} queue={queue} memory={memory} mode={mode}
+    characters={dataset.chosen?.length ? dataset.chosen : dataset.characters.slice(0, 8)} />}
+  </>;
 }

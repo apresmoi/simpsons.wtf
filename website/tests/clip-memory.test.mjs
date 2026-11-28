@@ -3,23 +3,29 @@ import assert from 'node:assert/strict';
 import { clipMemory, heardAsSomeoneElse } from '../src/review/clip-memory.mjs';
 import { pairId } from '../src/review/pairs.mjs';
 
-const clip = (sourceId, srcFrom, extra = {}) => ({ videoId: 'v'.repeat(11), sourceId, character: 'Homero', start: 1, end: 2, srcFrom, srcTo: srcFrom + 1, ...extra });
-const review = (left, right, createdAt) => ({ pairId: pairId(left, right), left, right, mode: 'audio', verdict: 'good', problemSide: 'none', issues: [], heardBefore: '', heardAfter: '', notes: '', createdAt });
+const clip = (sourceId, srcFrom, srcTo, extra = {}) => ({ videoId: 'v'.repeat(11), sourceId, character: 'Homero', start: 1, end: 2, srcFrom, srcTo, ...extra });
+const review = (left, right, createdAt = '2026-11-28T10:00:00Z') => ({ pairId: pairId(left, right), left, right, mode: 'audio', verdict: 'good', problemSide: 'none', issues: [], heardBefore: '', heardAfter: '', notes: '', createdAt });
 
-test('a fix made in one pair is remembered for the same clip, latest judgement wins', () => {
-  const fixed = clip('a', 0, { proposedEnd: 1.8, proposedText: 'hola' });
-  let memory = clipMemory([review(fixed, clip('b', 0), '2026-11-28T10:00:00Z')]);
-  assert.deepEqual(memory.get('a#0-1'), { proposedEnd: 1.8, proposedText: 'hola' });
-  assert.deepEqual(memory.get('b#0-1'), {});
-  assert.equal(memory.get('a#1-2'), undefined, 'different words are a different clip');
-  memory = clipMemory([review(fixed, clip('b', 0), '2026-11-28T10:00:00Z'), review(clip('a', 0), clip('c', 0), '2026-11-28T11:00:00Z')]);
-  assert.deepEqual(memory.get('a#0-1'), {}, 'reset later means the original was fine');
+test('a fixed edge carries over to any clip that starts or ends on the same word', () => {
+  // "hola como andas" = words 0..3; start fixed on "hola", end fixed on "andas".
+  const memory = clipMemory([review(clip('a', 0, 3, { proposedStart: .9, proposedEnd: 2.2, proposedText: 'hola cómo andás' }), clip('b', 0, 1))]);
+  assert.deepEqual(memory.get(clip('a', 0, 2)), { proposedStart: .9 }, '"hola como" keeps the known start');
+  assert.deepEqual(memory.get(clip('a', 2, 3)), { proposedEnd: 2.2 }, '"andas" keeps the known end');
+  assert.equal(memory.get(clip('a', 1, 2)), null, '"como" has no known edge');
+  assert.equal(memory.get(clip('a', 0, 3)).proposedText, 'hola cómo andás', 'text only for the exact clip');
+  assert.equal(memory.get(clip('a', 0, 2)).proposedText, undefined);
 });
 
-test('pairs with a clip heard as someone else are skipped, unless it is the queued character', () => {
-  const wrong = clip('a', 0, { characterCorrect: false, actualCharacter: 'Bart' });
-  const memory = clipMemory([review(wrong, clip('b', 0), '2026-11-28T10:00:00Z')]);
-  assert.equal(heardAsSomeoneElse({ character: 'Homero', left: clip('a', 0), right: clip('c', 0) }, memory), true);
-  assert.equal(heardAsSomeoneElse({ character: 'Bart', left: clip('a', 0), right: clip('c', 0) }, memory), false);
-  assert.equal(heardAsSomeoneElse({ character: 'Homero', left: clip('c', 0), right: clip('b', 0) }, memory), false);
+test('latest fix of an edge wins', () => {
+  const memory = clipMemory([review(clip('a', 0, 1, { proposedStart: .9 }), clip('b', 0, 1)), review(clip('a', 0, 2, { proposedStart: .95 }), clip('c', 0, 1), '2026-11-28T11:00:00Z')]);
+  assert.equal(memory.get(clip('a', 0, 1)).proposedStart, .95);
+});
+
+test('a speaker flag covers the clips inside it; partial overlap is wrong with unknown speaker', () => {
+  const memory = clipMemory([review(clip('a', 0, 3, { characterCorrect: false, actualCharacter: 'Bart' }), clip('b', 0, 1))]);
+  assert.deepEqual(memory.get(clip('a', 0, 2)), { characterCorrect: false, actualCharacter: 'Bart' });
+  assert.deepEqual(memory.get(clip('a', 2, 5)), { characterCorrect: false });
+  assert.equal(heardAsSomeoneElse({ character: 'Homero', left: clip('a', 1, 2), right: clip('c', 0, 1) }, memory), true);
+  assert.equal(heardAsSomeoneElse({ character: 'Bart', left: clip('a', 1, 2), right: clip('c', 0, 1) }, memory), false);
+  assert.equal(heardAsSomeoneElse({ character: 'Homero', left: clip('a', 3, 4), right: clip('c', 0, 1) }, memory), false);
 });
