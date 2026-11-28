@@ -160,7 +160,7 @@ function LoadedReview({dataset,mode,onClose,wordTrials,onToggle}: {dataset:any;m
   return <main className="review-workspace">
     <div className="review-workspace-inner">
       {mode === 'audio' && <button className="btn" onClick={onToggle}>{wordTrials?'Back to audio pairs':'Build a word'}</button>}
-      <PairReview characters={dataset.characters} wordTrials={wordTrials} queueKey={wordTrials ? 'word-trials-v1' : dataset.id} queue={queue} reviews={reviews.filter(r => r.mode === mode)} playing={playing} error={error} mode={mode}
+      <PairReview allReviews={reviews} characters={dataset.characters} wordTrials={wordTrials} queueKey={wordTrials ? 'word-trials-v1' : dataset.id} queue={queue} reviews={reviews.filter(r => r.mode === mode)} playing={playing} error={error} mode={mode}
         preview={<><div className="review-preview" data-mode={mode}>
           <div className="yt-stack" ref={host} />
           {mode === 'audio' && <div className="review-audio-cover" aria-hidden="true">♪</div>}
