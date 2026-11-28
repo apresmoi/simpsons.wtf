@@ -22,16 +22,23 @@ const spanKey = (span) => `${span.seg.id}#${span.from}-${span.to}`;
  * applyLabels(segments, reviews) -> { segments, pairVerdicts(left, right), clipAllowed(clip), stats }
  * - Proposed start/end become corrected word boundaries (latest review wins) and are marked so no padding is added.
  * - Pair verdicts (latest per mode, completed auditions only) are keyed by word spans.
- * - A clip overlapping words heard as the wrong character is never used.
+ * - A clip overlapping words heard as the wrong character is never used for that character.
+ * - When the reviewer named who actually speaks, those words become a new take for that character.
  */
 export function applyLabels(segments = [], reviews = []) {
   const byId = new Map(segments.map((s) => [s.id, s]));
   const ordered = reviews.filter(validateAnnotation).sort((a, b) => Date.parse(a.createdAt) - Date.parse(b.createdAt));
-  const starts = new Map(), ends = new Map(), verdicts = new Map(), wrong = new Map();
-  const stats = { reviews: ordered.length, located: 0, fixes: 0, wrongCharacter: 0 };
+  const starts = new Map(), ends = new Map(), verdicts = new Map(), wrong = new Map(), moved = new Map();
+  const stats = { reviews: ordered.length, located: 0, fixes: 0, wrongCharacter: 0, reassigned: 0 };
+  const deferred = [];
+  const addVerdict = (review, spans) => {
+    if (review.middle || !completedAudition(review)) return;
+    const key = pairKey(spanKey(spans[0]), spanKey(spans[1]));
+    verdicts.set(key, { audio: 'unknown', audiovisual: 'unknown', ...verdicts.get(key), [review.mode]: review.verdict });
+  };
   for (const review of ordered) {
     const spans = clipsOf(review).map((clip) => spanOf(clip, byId));
-    if (spans.some((s) => !s)) continue;
+    if (spans.some((s) => !s)) { deferred.push(review); continue; }
     stats.located++;
     clipsOf(review).forEach((clip, i) => {
       const { seg, from, to } = spans[i];
@@ -40,12 +47,12 @@ export function applyLabels(segments = [], reviews = []) {
       if (clip.characterCorrect === false) {
         if (!wrong.has(seg.id)) wrong.set(seg.id, []);
         wrong.get(seg.id).push([from, to]);
+        const actual = clip.actualCharacter?.trim();
+        if (actual && actual !== seg.character) moved.set(`${seg.id}#${from}-${to}`, { seg, from, to, character: actual });
+        else moved.delete(`${seg.id}#${from}-${to}`);
       }
     });
-    if (!review.middle && completedAudition(review)) {
-      const key = pairKey(spanKey(spans[0]), spanKey(spans[1]));
-      verdicts.set(key, { audio: 'unknown', audiovisual: 'unknown', ...verdicts.get(key), [review.mode]: review.verdict });
-    }
+    addVerdict(review, spans);
   }
   stats.fixes = starts.size + ends.size;
   stats.wrongCharacter = [...wrong.values()].reduce((n, list) => n + list.length, 0);
@@ -63,9 +70,24 @@ export function applyLabels(segments = [], reviews = []) {
     });
     return changed ? { ...seg, words, start: words[0].start, end: words.at(-1).end } : seg;
   });
+  // Reassigned words keep their (possibly fixed) times and become a standalone take for the real speaker.
+  const fixedById = new Map(corrected.map((s) => [s.id, s]));
+  const reassigned = [...moved.values()].map(({ seg, from, to, character }) => {
+    const words = fixedById.get(seg.id).words.slice(from, to);
+    return { ...seg, id: `${seg.id}~${from}-${to}`, character, speaker: null, words, start: words[0].start, end: words.at(-1).end, reassignedFrom: seg.id };
+  });
+  stats.reassigned = reassigned.length;
+  // Joins rated on a reassigned take can only be located once that take exists; they count as verdicts only.
+  for (const seg of reassigned) byId.set(seg.id, seg);
+  for (const review of deferred) {
+    const spans = clipsOf(review).map((clip) => spanOf(clip, byId));
+    if (spans.some((s) => !s)) continue;
+    stats.located++;
+    addVerdict(review, spans);
+  }
   const unknown = { audio: 'unknown', audiovisual: 'unknown' };
   return {
-    segments: corrected,
+    segments: reassigned.length ? [...corrected, ...reassigned] : corrected,
     stats,
     pairVerdicts(left, right) {
       const a = spanOf(left, byId), b = spanOf(right, byId);

@@ -70,3 +70,13 @@ test('merging labels keeps one copy per pair, mode and time', () => {
   const a = review(cut('a'), cut('b'), 'good'), b = review(cut('c'), cut('d'), 'bad', { createdAt: '2026-11-28T13:00:00Z' });
   assert.equal(mergeReviews([a], [a, b], [{ junk: true }]).length, 2);
 });
+
+test('naming who really speaks turns the flagged words into a take for that character', () => {
+  assert.equal(findPlans('hola', 'Bart', segments, 'youtube').length, 0);
+  const moved = review(cut('a', { characterCorrect: false, actualCharacter: 'Bart' }), cut('b'), 'bad');
+  const labels = applyLabels(segments, [moved]);
+  assert.equal(labels.stats.reassigned, 1);
+  const [take] = findPlans('hola', 'Bart', labels.segments, 'youtube', { joinPolicy: createJoinPolicy({ labels }) });
+  assert.equal(take.clips[0].videoId, 'aaaaaaaaaaa');
+  assert.ok(findPlans('hola', 'Homer', labels.segments, 'youtube', { joinPolicy: createJoinPolicy({ labels }) }).every((p) => p.clips[0].sourceId !== 'a'));
+});

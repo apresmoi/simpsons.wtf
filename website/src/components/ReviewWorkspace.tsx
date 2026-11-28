@@ -35,20 +35,43 @@ export function ReviewWorkspace({ mode = 'audio', onClose }: { mode?: Mode; onCl
         try { own = JSON.parse(localStorage.getItem('simpsons-builder-v2') || 'null')?.steps?.real || []; } catch {}
         const lines = (steps: any[]) => (steps || []).filter(st => (st.type ?? 'dialogue') === 'dialogue' && st.text);
         const targets = [...lines(own), ...fixedTargets, ...storyFiles.flatMap((f: any) => lines(f?.steps))];
-        const pairs = buildComposerQueue({segments: catalog.segments, targets, reviews});
-        setDataset({...coverage, id: `composer-${Date.now()}`, pairs});
+        const words = new Map<string, number>();
+        for (const seg of catalog.segments) words.set(seg.character, (words.get(seg.character) || 0) + (seg.words?.length || 0));
+        const characters = [...words.keys()].sort((a, b) => words.get(b)! - words.get(a)! || a.localeCompare(b));
+        setDataset({...coverage, id: `composer-${Date.now()}`, segments: catalog.segments, targets, reviews, characters});
       }).catch(e=>{if(e.name!=='AbortError')setError(e.message);});
     return()=>controller.abort();
   },[]);
   if(!dataset)return <main className="review-workspace"><p role="status">{error||'Loading review queue…'}</p><button className="btn" onClick={onClose}>Back to editor</button></main>;
   return <ReviewQueues dataset={dataset} mode={mode} onClose={onClose}/>;
 }
+const CHOSEN_KEY = 'simpsons.wtf:label-characters';
+/** Re-voice every line for each chosen character, interleaved so no single character fills the queue. */
+function targetsFor(dataset:any, chosen:string[]) {
+  if (!chosen.length) return dataset.targets;
+  const lines = [...dataset.targets, ...dataset.segments.map((s:any) => ({character: s.character, text: (s.words || []).map((w:any) => w.word).join(' ')}))
+    .filter((t:any) => { const n = t.text.split(/\s+/).length; return n >= 3 && n <= 9; })];
+  return lines.flatMap((line:any) => chosen.filter(c => c !== line.character).map(character => ({character, text: line.text})));
+}
 function ReviewQueues({dataset,mode,onClose}: {dataset:any;mode:Mode;onClose:()=>void}) {
   const [wordTrials,setWordTrials] = useState(false);
+  const [chosen,setChosen] = useState<string[]>(() => { try { return JSON.parse(localStorage.getItem(CHOSEN_KEY) || '[]').filter((c:string) => dataset.characters.includes(c)); } catch { return []; } });
+  const choose = (character:string) => setChosen(old => {
+    const next = character === '' ? [] : old.includes(character) ? old.filter(c => c !== character) : [...old, character];
+    try { localStorage.setItem(CHOSEN_KEY, JSON.stringify(next)); } catch {}
+    return next;
+  });
+  const pairs = useMemo(() => buildComposerQueue({segments: dataset.segments, targets: targetsFor(dataset, chosen), reviews: dataset.reviews}), [dataset, chosen]);
   const active = mode === 'audio' && wordTrials;
-  return <LoadedReview key={`${dataset.id}:${mode}:${active}`} dataset={dataset} mode={mode} onClose={onClose}
-    wordTrials={active} onToggle={() => setWordTrials(value=>!value)}/>;
-
+  return <>
+    {!active && <nav className="pr-characters" aria-label="Characters to label">
+      <span>Label</span>
+      <button className="btn small" aria-pressed={!chosen.length} onClick={() => choose('')}>Everyone</button>
+      {dataset.characters.slice(0, 24).map((c:string) => <button key={c} className="btn small" aria-pressed={chosen.includes(c)} onClick={() => choose(c)}>{c}</button>)}
+    </nav>}
+    <LoadedReview key={`${dataset.id}:${mode}:${active}:${chosen.join(',')}`} dataset={{...dataset, id: `${dataset.id}:${chosen.join(',')}`, pairs}} mode={mode} onClose={onClose}
+      wordTrials={active} onToggle={() => setWordTrials(value=>!value)}/>
+  </>;
 }
 function LoadedReview({dataset,mode,onClose,wordTrials,onToggle}: {dataset:any;mode:Mode;onClose:()=>void;wordTrials:boolean;onToggle:()=>void}) {
   const queue = useMemo(() => wordTrials ? dataset.wordTrials ?? [] : dataset.pairs, [dataset,wordTrials]);
@@ -130,7 +153,7 @@ function LoadedReview({dataset,mode,onClose,wordTrials,onToggle}: {dataset:any;m
   return <main className="review-workspace">
     <div className="review-workspace-inner">
       {mode === 'audio' && <button className="btn" onClick={onToggle}>{wordTrials?'Back to audio pairs':'Build a word'}</button>}
-      <PairReview wordTrials={wordTrials} queueKey={wordTrials ? 'word-trials-v1' : dataset.id} queue={queue} reviews={reviews.filter(r => r.mode === mode)} playing={playing} error={error} mode={mode}
+      <PairReview characters={dataset.characters} wordTrials={wordTrials} queueKey={wordTrials ? 'word-trials-v1' : dataset.id} queue={queue} reviews={reviews.filter(r => r.mode === mode)} playing={playing} error={error} mode={mode}
         preview={<><div className="review-preview" data-mode={mode}>
           <div className="yt-stack" ref={host} />
           {mode === 'audio' && <div className="review-audio-cover" aria-hidden="true">♪</div>}
