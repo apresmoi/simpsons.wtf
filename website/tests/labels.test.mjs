@@ -1,0 +1,72 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { applyLabels } from '../src/review/labels.mjs';
+import { mergeReviews, pairId } from '../src/review/pairs.mjs';
+import { createJoinPolicy, APPROVED_BONUS } from '../src/editor/acoustics.mjs';
+import { findPlans } from '../src/editor/variants.mjs';
+import { composeScene } from '../src/editor/scene.mjs';
+
+// Two takes of each word; the composer must pick by labels, not by catalog order.
+const seg = (id, videoId, words) => ({ id, kind: 'youtube', character: 'Homer', videoId, start: words[0][1], end: words.at(-1)[2],
+  words: words.map(([word, start, end]) => ({ word, start, end, alignmentScore: 1 })) });
+const segments = [
+  seg('a', 'aaaaaaaaaaa', [['x', 0, .5], ['hola', 1, 2], ['y', 2.5, 3]]),
+  seg('b', 'bbbbbbbbbbb', [['x', 0, .5], ['mundo', 1, 2], ['y', 2.5, 3]]),
+  seg('c', 'ccccccccccc', [['x', 0, .5], ['hola', 1, 2], ['y', 2.5, 3]]),
+  seg('d', 'ddddddddddd', [['x', 0, .5], ['mundo', 1, 2], ['y', 2.5, 3]]),
+];
+// Reviewed clips carry padded playback times (start/end) and word times (srcStart/srcEnd), like the labeler saves.
+const cut = (id, extra = {}) => ({ videoId: id.repeat(11), sourceId: id, character: 'Homer', start: .9, end: 2.12, srcStart: 1, srcEnd: 2, ...extra });
+const review = (left, right, verdict, extra = {}) => {
+  const id = pairId(left, right);
+  const requested = [left, right].map((c) => ({ videoId: c.videoId, start: c.proposedStart ?? c.start, end: c.proposedEnd ?? c.end }));
+  return { pairId: id, left, right, mode: 'audio', verdict, problemSide: 'none', issues: [], heardBefore: '', heardAfter: '', notes: '', createdAt: '2026-11-28T12:00:00Z',
+    audition: { pairId: id, mode: 'audio', part: 'pair', completed: true, failed: false, requested }, ...extra };
+};
+const plan = (reviews) => {
+  const labels = applyLabels(segments, reviews);
+  return findPlans('hola mundo', 'Homer', labels.segments, 'youtube', { joinPolicy: createJoinPolicy({ labels }) });
+};
+const sources = (p) => p.clips.map((c) => c.sourceId).join('+');
+
+test('a good label matches by words despite padded times and becomes the first pick', () => {
+  assert.notEqual(sources(plan([])[0]), 'c+d');
+  const good = review(cut('c'), cut('d'), 'good');
+  assert.equal(sources(plan([good])[0]), 'c+d');
+  const labels = applyLabels(segments, [good]);
+  assert.equal(createJoinPolicy({ labels })(plan([good])[0].clips[0], plan([good])[0].clips[1]).penalty, APPROVED_BONUS);
+});
+
+test('a bad label in either mode removes that join from every plan', () => {
+  for (const mode of ['audio', 'audiovisual']) {
+    const bad = review(cut('a'), cut('b'), 'bad', { mode });
+    bad.audition.mode = mode;
+    assert.ok(plan([bad]).every((p) => sources(p) !== 'a+b'), mode);
+  }
+});
+
+test('a clip heard as the wrong character is never used, alone or inside a longer span', () => {
+  const wrong = review(cut('a', { characterCorrect: false }), cut('b'), 'bad');
+  assert.ok(plan([wrong]).every((p) => !p.clips.some((c) => c.sourceId === 'a')));
+  const labels = applyLabels(segments, [wrong]);
+  assert.equal(labels.clipAllowed({ sourceId: 'a', srcFrom: 0, srcTo: 3 }), false);
+  assert.equal(labels.clipAllowed({ sourceId: 'a', srcFrom: 2, srcTo: 3 }), true);
+});
+
+test('proposed bounds fix the word and play exactly, with no padding added', () => {
+  const fixed = review(cut('c', { proposedStart: .95, proposedEnd: 2.05 }), cut('d'), 'good');
+  const labels = applyLabels(segments, [fixed]);
+  const word = labels.segments.find((s) => s.id === 'c').words[1];
+  assert.deepEqual([word.start, word.end, word.startFixed, word.endFixed], [.95, 2.05, true, true]);
+  assert.equal(segments[2].words[1].start, 1, 'original catalog is untouched');
+  const scene = composeScene([{ id: 's', character: 'Homer', text: 'hola mundo' }], { segments: labels.segments, kind: 'youtube', joinPolicy: createJoinPolicy({ labels }) });
+  const first = scene.clips[0];
+  assert.equal(first.sourceId, 'c');
+  assert.deepEqual([first.start, first.end], [.95, 2.05]);
+  assert.equal(scene.joins[0].status, 'approved');
+});
+
+test('merging labels keeps one copy per pair, mode and time', () => {
+  const a = review(cut('a'), cut('b'), 'good'), b = review(cut('c'), cut('d'), 'bad', { createdAt: '2026-11-28T13:00:00Z' });
+  assert.equal(mergeReviews([a], [a, b], [{ junk: true }]).length, 2);
+});

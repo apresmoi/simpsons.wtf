@@ -92,7 +92,7 @@ function effectiveCut(clip) {
   return {...clip, start: clip.proposedStart ?? clip.start, end: clip.proposedEnd ?? clip.end};
 }
 
-function completedAudition(review) {
+export function completedAudition(review) {
   const audition = review.audition;
   const effective = [effectiveCut(review.left), effectiveCut(review.right)];
   if (!audition || audition.completed !== true || audition.failed !== false
@@ -122,4 +122,26 @@ export function pairPreference(left, right, reviews) {
     }
   }
   return result;
+}
+
+const reviewKey = (review) => JSON.stringify([review.pairId, review.mode, review.createdAt]);
+
+/** Union of review lists, one copy per (pair, mode, time), oldest first. Invalid records are dropped. */
+export function mergeReviews(...lists) {
+  const byKey = new Map();
+  for (const list of lists) for (const review of Array.isArray(list) ? list : [])
+    if (validateAnnotation(review)) byKey.set(reviewKey(review), review);
+  return [...byKey.values()].sort((a, b) => Date.parse(a.createdAt) - Date.parse(b.createdAt)).map(clone);
+}
+
+const CLIP_FIELDS = ['type', 'videoId', 'sourceId', 'character', 'start', 'end', 'srcStart', 'srcEnd', 'srcFrom', 'srcTo', 'proposedStart', 'proposedEnd', 'proposedText', 'characterCorrect'];
+const keep = (obj, fields) => Object.fromEntries(fields.filter((k) => obj[k] !== undefined).map((k) => [k, obj[k]]));
+
+/** What the editor needs from a label; notes and playback telemetry stay in the committed file only. */
+export function compactReview(review) {
+  const clip = (c) => c && keep(c, CLIP_FIELDS);
+  return { ...keep(review, ['pairId', 'targetText', 'mode', 'verdict', 'problemSide', 'createdAt']),
+    left: clip(review.left), ...(review.middle && { middle: clip(review.middle) }), right: clip(review.right),
+    issues: review.issues, heardBefore: '', heardAfter: '', notes: '',
+    audition: keep(review.audition || {}, ['pairId', 'mode', 'part', 'completed', 'failed', 'requested']) };
 }

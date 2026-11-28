@@ -1,4 +1,5 @@
-import {pairPreference, validateAnnotation} from '../review/pairs.mjs';
+import {pairPreference} from '../review/pairs.mjs';
+import {validateAnnotation} from '../review/pairs.mjs';
 
 export const cutKey = c => JSON.stringify([c.videoId, c.start, c.end]);
 // Measurements describe the recording, not a verified speaker identity.
@@ -11,17 +12,24 @@ export function acousticDistance(a, b) {
     spectrum: Math.sqrt(a.bands.reduce((sum,v,i)=>sum+(v-b.bands[i])**2,0))};
 }
 
-/** Uncalibrated measurements rank candidates only. Unknown never means approved. */
-export function createJoinPolicy({reviews=[], profiles={}, thresholds=null, strict=false}={}) {
-  const wrong = new Set(reviews.filter(validateAnnotation).flatMap(r=>[r.left,r.right])
-    .filter(c=>c.characterCorrect===false).map(c=>JSON.stringify([c.videoId,c.sourceId,c.character,c.start,c.end])));
-  return (left,right) => {
-    if ([left,right].some(c=>wrong.has(JSON.stringify([c.videoId,c.sourceId,c.character,c.start,c.end]))))
-      return {allowed:false,status:'wrong-character',penalty:0};
+const cutId = c => JSON.stringify([c.videoId,c.sourceId,c.character,c.start,c.end]);
+
+/**
+ * Labeled joins: a bad verdict in either mode blocks, a good one is preferred. Wrong-character clips are never used.
+ * Pass `labels` from applyLabels to match by catalog words; bare `reviews` match exact cuts only.
+ */
+export const APPROVED_BONUS = -1;
+export function createJoinPolicy({reviews=[], labels=null, profiles={}, thresholds=null, strict=false}={}) {
+  const wrong = labels ? null : new Set(reviews.filter(validateAnnotation).flatMap(r=>[r.left,r.right]).filter(c=>c.characterCorrect===false).map(cutId));
+  const clipAllowed = labels ? labels.clipAllowed : clip => !wrong.has(cutId(clip));
+  const verdictsOf = labels ? labels.pairVerdicts : (left,right) => pairPreference(left,right,reviews);
+  // Uncalibrated measurements rank candidates only. Unknown never means approved.
+  const policy = (left,right) => {
+    if (!clipAllowed(left) || !clipAllowed(right)) return {allowed:false,status:'wrong-character',penalty:0};
     if (left.character !== right.character) return {allowed:false,status:'different-character',penalty:0};
-    const verdict=pairPreference(left,right,reviews).audio;
-    if (verdict==='bad') return {allowed:false,status:'rejected',penalty:0};
-    if (verdict==='good') return {allowed:true,status:'approved',penalty:0};
+    const verdicts=Object.values(verdictsOf(left,right));
+    if (verdicts.includes('bad')) return {allowed:false,status:'rejected',penalty:0};
+    if (verdicts.includes('good')) return {allowed:true,status:'approved',penalty:APPROVED_BONUS};
     const distance=acousticDistance(profiles[cutKey(left)]?.end, profiles[cutKey(right)]?.start);
     const calibrated=thresholds?.validated === true && ['loudness','pitch','spectrum'].every(k=>Number.isFinite(thresholds[k]) && thresholds[k]>0);
     if (!distance) return {allowed:!strict,status:'unknown',penalty:1};
@@ -30,4 +38,6 @@ export function createJoinPolicy({reviews=[], profiles={}, thresholds=null, stri
     const allowed=Object.keys(distance).every(k=>distance[k]<=thresholds[k]);
     return {allowed,status:allowed?'compatible':'incompatible',penalty,distance};
   };
+  policy.clipAllowed = clipAllowed;
+  return policy;
 }

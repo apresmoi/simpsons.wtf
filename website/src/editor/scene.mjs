@@ -166,8 +166,9 @@ export function composeScene(steps, { segments = [], visuals = [], kind = 'demo'
         const source = segById.get(it.sourceId);
         const previous = source?.words[it.srcFrom - 1], next = source?.words[it.srcTo];
         // Only use a known inter-word gap. A missing neighbor is not evidence of silence.
-        const before = previous && Number.isFinite(previous.end) ? Math.min(DIALOGUE_PADDING.before, Math.max(0, it.srcStart - previous.end) / 2) : 0;
-        const after = next && Number.isFinite(next.start) ? Math.min(DIALOGUE_PADDING.after, Math.max(0, next.start - it.srcEnd) / 2) : 0;
+        // A reviewer-fixed boundary is already exactly what should be heard: no padding on that side.
+        const before = previous && Number.isFinite(previous.end) && !source.words[it.srcFrom]?.startFixed ? Math.min(DIALOGUE_PADDING.before, Math.max(0, it.srcStart - previous.end) / 2) : 0;
+        const after = next && Number.isFinite(next.start) && !source.words[it.srcTo - 1]?.endFixed ? Math.min(DIALOGUE_PADDING.after, Math.max(0, next.start - it.srcEnd) / 2) : 0;
         it = { ...it, start: Math.max(0, it.srcStart - before), end: it.srcEnd + after, padded: before > 0 || after > 0 };
       }
       r.clips.push(out.clips.length); out.clips.push({ ...it, id: `c${out.clips.length + 1}`, stepId: id, step: n + 1, line: n + 1 });

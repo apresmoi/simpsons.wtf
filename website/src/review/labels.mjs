@@ -1,0 +1,79 @@
+// Turns human labels into what the composer uses. Labels are matched by the catalog words a clip covers
+// (source + word range), never by playback times, so padding and trims cannot hide a label.
+import { completedAudition, validateAnnotation } from './pairs.mjs';
+
+const EPS = 1e-6;
+const near = (a, b) => Math.abs(a - b) < EPS;
+const clipsOf = (review) => [review.left, review.middle, review.right].filter(Boolean);
+const pairKey = (a, b) => `${a}|${b}`;
+
+/** Word range [from, to) of a clip in its source segment, or null when it cannot be located. */
+function spanOf(clip, byId) {
+  const seg = byId.get(clip.sourceId);
+  if (!seg || seg.atomic || !Array.isArray(seg.words)) return null;
+  if (Number.isInteger(clip.srcFrom) && Number.isInteger(clip.srcTo) && clip.srcTo > clip.srcFrom) return { seg, from: clip.srcFrom, to: clip.srcTo };
+  const start = clip.srcStart ?? clip.start, end = clip.srcEnd ?? clip.end;
+  const from = seg.words.findIndex((w) => near(w.start, start)), last = seg.words.findIndex((w) => near(w.end, end));
+  return from >= 0 && last >= from ? { seg, from, to: last + 1 } : null;
+}
+const spanKey = (span) => `${span.seg.id}#${span.from}-${span.to}`;
+
+/**
+ * applyLabels(segments, reviews) -> { segments, pairVerdicts(left, right), clipAllowed(clip), stats }
+ * - Proposed start/end become corrected word boundaries (latest review wins) and are marked so no padding is added.
+ * - Pair verdicts (latest per mode, completed auditions only) are keyed by word spans.
+ * - A clip overlapping words heard as the wrong character is never used.
+ */
+export function applyLabels(segments = [], reviews = []) {
+  const byId = new Map(segments.map((s) => [s.id, s]));
+  const ordered = reviews.filter(validateAnnotation).sort((a, b) => Date.parse(a.createdAt) - Date.parse(b.createdAt));
+  const starts = new Map(), ends = new Map(), verdicts = new Map(), wrong = new Map();
+  const stats = { reviews: ordered.length, located: 0, fixes: 0, wrongCharacter: 0 };
+  for (const review of ordered) {
+    const spans = clipsOf(review).map((clip) => spanOf(clip, byId));
+    if (spans.some((s) => !s)) continue;
+    stats.located++;
+    clipsOf(review).forEach((clip, i) => {
+      const { seg, from, to } = spans[i];
+      if (clip.proposedStart != null && !near(clip.proposedStart, clip.start)) starts.set(`${seg.id}#${from}`, clip.proposedStart);
+      if (clip.proposedEnd != null && !near(clip.proposedEnd, clip.end)) ends.set(`${seg.id}#${to - 1}`, clip.proposedEnd);
+      if (clip.characterCorrect === false) {
+        if (!wrong.has(seg.id)) wrong.set(seg.id, []);
+        wrong.get(seg.id).push([from, to]);
+      }
+    });
+    if (!review.middle && completedAudition(review)) {
+      const key = pairKey(spanKey(spans[0]), spanKey(spans[1]));
+      verdicts.set(key, { audio: 'unknown', audiovisual: 'unknown', ...verdicts.get(key), [review.mode]: review.verdict });
+    }
+  }
+  stats.fixes = starts.size + ends.size;
+  stats.wrongCharacter = [...wrong.values()].reduce((n, list) => n + list.length, 0);
+  const corrected = !stats.fixes ? segments : segments.map((seg) => {
+    if (seg.atomic || !Array.isArray(seg.words)) return seg;
+    let changed = false;
+    const words = seg.words.map((w, i) => {
+      const fixedStart = starts.get(`${seg.id}#${i}`), fixedEnd = ends.get(`${seg.id}#${i}`);
+      if (fixedStart == null && fixedEnd == null) return w;
+      // Keep word order valid: a start never moves before the previous word's start, and every word keeps a duration.
+      const start = Math.max(fixedStart ?? w.start, seg.words[i - 1]?.start ?? 0), end = fixedEnd ?? w.end;
+      if (end <= start) return w;
+      changed = true;
+      return { ...w, start, end, ...(fixedStart != null && { startFixed: true }), ...(fixedEnd != null && { endFixed: true }) };
+    });
+    return changed ? { ...seg, words, start: words[0].start, end: words.at(-1).end } : seg;
+  });
+  const unknown = { audio: 'unknown', audiovisual: 'unknown' };
+  return {
+    segments: corrected,
+    stats,
+    pairVerdicts(left, right) {
+      const a = spanOf(left, byId), b = spanOf(right, byId);
+      return (a && b && verdicts.get(pairKey(spanKey(a), spanKey(b)))) || unknown;
+    },
+    clipAllowed(clip) {
+      const span = spanOf(clip, byId);
+      return !span || !(wrong.get(span.seg.id) || []).some(([from, to]) => span.from < to && span.to > from);
+    },
+  };
+}

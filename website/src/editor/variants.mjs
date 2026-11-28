@@ -43,7 +43,7 @@ function buildPool(segments, kind, key) {
 }
 
 // edges[i] = Map(end -> sorted edge list). Edge = { src, j, L, key }.
-function buildEdges(tokens, pool) {
+function buildEdges(tokens, pool, joinPolicy = null) {
   const n = tokens.length;
   const occIndex = new Map(); // norm -> [{p, j}] for non-atomic, pool order (= id order, then j)
   const atomIndex = new Map(); // first norm -> [p]
@@ -61,6 +61,7 @@ function buildEdges(tokens, pool) {
   }
   const edges = Array.from({ length: n }, () => new Map());
   const add = (i, e) => {
+    if (joinPolicy?.clipAllowed && !joinPolicy.clipAllowed(toPlan({ edge: e, next: null }, '').clips[0])) return;
     const end = i + e.L;
     if (!edges[i].has(end)) edges[i].set(end, []);
     const span = e.src.words.slice(e.j, e.j + e.L);
@@ -115,7 +116,7 @@ const score = (a, b) => a.cuts - b.cuts || a.risk - b.risk || a.srcs.length - b.
 // Suffix DP with a bounded, diversity-aware beam per token offset.
 function search(tokens, pool, beam, joinPolicy) {
   const n = tokens.length;
-  const edges = buildEdges(tokens, pool);
+  const edges = buildEdges(tokens, pool, joinPolicy);
   const best = new Array(n + 1);
   best[n] = [null]; // empty suffix
   for (let i = n - 1; i >= 0; i--) {

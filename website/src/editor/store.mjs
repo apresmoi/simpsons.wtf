@@ -1,5 +1,14 @@
 import {createJoinPolicy} from './acoustics.mjs';
-import {loadReviews} from '../review/pairs.mjs';
+import {loadReviews, mergeReviews} from '../review/pairs.mjs';
+import {applyLabels} from '../review/labels.mjs';
+import shippedReviews from '../../labels/reviews.json' with { type: 'json' };
+
+// Committed labels apply everywhere; labels saved in this browser since the last commit are added on top.
+function currentReviews() {
+  let local = [];
+  try { if (globalThis.localStorage) local = loadReviews(globalThis.localStorage); } catch {}
+  return mergeReviews(shippedReviews, local);
+}
 import {
   composeScene,
   normalizeStep,
@@ -127,20 +136,21 @@ export function createEditor() {
       clearTimeout(composeTimer);
       composeTimer = null;
       editor.transport?.pause();
+      const labels = applyLabels(state.real.segments, currentReviews()), segments = labels.segments;
       state.comp = composeScene(state.steps.real, {
         kind: "youtube",
-        segments: state.real.segments,
+        segments,
         visuals: state.real.visuals,
         trims: state.trims.real,
         planCache: cache,
-        joinPolicy: createJoinPolicy({reviews: globalThis.localStorage ? loadReviews(globalThis.localStorage) : [], profiles: state.catalog?.reference?.acoustics?.profiles || {}, thresholds: state.catalog?.reference?.acoustics?.thresholds || null}),
+        joinPolicy: createJoinPolicy({labels, profiles: state.catalog?.reference?.acoustics?.profiles || {}, thresholds: state.catalog?.reference?.acoustics?.thresholds || null}),
       });
       if (ready)
         for (const key of staleTrimKeys(
           state.trims.real,
           state.steps.real,
           state.comp.usedTrims,
-          { segments: state.real.segments, kind: "youtube" },
+          { segments, kind: "youtube" },
         ))
           delete state.trims.real[key];
       state.cuts = [];

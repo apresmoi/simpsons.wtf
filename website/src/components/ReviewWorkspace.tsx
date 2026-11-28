@@ -1,7 +1,19 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { PairReview } from './PairReview';
 import { createTransport } from '../playback/transport.mjs';
-import { loadReviews, saveReview } from '../review/pairs.mjs';
+import { loadReviews, mergeReviews, REVIEW_STORAGE_KEY, saveReview } from '../review/pairs.mjs';
+
+/** Sends this browser's labels to the dev server and takes back the merged, committed set. */
+async function syncLabels(): Promise<any[]> {
+  const response = await fetch('/__labels', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify(loadReviews(localStorage))});
+  if (!response.ok) throw new Error('Could not save labels to the project. They are still saved in this browser.');
+  const merged = mergeReviews(await response.json());
+  localStorage.setItem(REVIEW_STORAGE_KEY, JSON.stringify(merged));
+  return merged;
+}
+import { buildComposerQueue } from '../review/composer-queue.mjs';
+import { stories } from '../editor/store.mjs';
+import fixedTargets from '../../review/targets.json';
 import type { Clip } from '../types';
 import '../review/workspace.css';
 
@@ -14,7 +26,18 @@ export function ReviewWorkspace({ mode = 'audio', onClose }: { mode?: Mode; onCl
   const [error,setError] = useState('');
   useEffect(()=>{
     const controller = new AbortController();
-    fetch('/reviews/coverage.json',{signal:controller.signal}).then(r=>{if(!r.ok)throw Error('Could not load the review queue.');return r.json();}).then(setDataset).catch(e=>{if(e.name!=='AbortError')setError(e.message);});
+    const json = (url: string) => fetch(url,{signal:controller.signal}).then(r=>{if(!r.ok)throw Error(`Could not load ${url}.`);return r.json();});
+    Promise.all([json('/reviews/coverage.json'), json('/catalog/catalog.json'), syncLabels(),
+      Promise.all(stories.map(st => json(`/stories/${st.id}.simpsons.json`).catch(() => null)))])
+      .then(([coverage, catalog, reviews, storyFiles]) => {
+        // Your own scene first, then the fixed targets, then the curated stories.
+        let own: any[] = [];
+        try { own = JSON.parse(localStorage.getItem('simpsons-builder-v2') || 'null')?.steps?.real || []; } catch {}
+        const lines = (steps: any[]) => (steps || []).filter(st => (st.type ?? 'dialogue') === 'dialogue' && st.text);
+        const targets = [...lines(own), ...fixedTargets, ...storyFiles.flatMap((f: any) => lines(f?.steps))];
+        const pairs = buildComposerQueue({segments: catalog.segments, targets, reviews});
+        setDataset({...coverage, id: `composer-${Date.now()}`, pairs});
+      }).catch(e=>{if(e.name!=='AbortError')setError(e.message);});
     return()=>controller.abort();
   },[]);
   if(!dataset)return <main className="review-workspace"><p role="status">{error||'Loading review queue…'}</p><button className="btn" onClick={onClose}>Back to editor</button></main>;
@@ -43,6 +66,7 @@ function LoadedReview({dataset,mode,onClose,wordTrials,onToggle}: {dataset:any;m
   useEffect(() => {
     mounted.current = true;
     try { setReviews(loadReviews(localStorage)); } catch (e) { setError((e as Error).message); }
+    syncLabels().then(list => { if (mounted.current) setReviews(list); }).catch(e => mounted.current && setError(e.message));
     transport.current = createTransport({host: host.current, state,
       changed: () => {
         if (!mounted.current) return;
@@ -94,6 +118,7 @@ function LoadedReview({dataset,mode,onClose,wordTrials,onToggle}: {dataset:any;m
       throw new Error('Use Not sure for buffering so a playback problem is not learned as a bad join.');
     saveReview(localStorage, {...record, audition: structuredClone(heard)});
     setReviews(loadReviews(localStorage));
+    syncLabels().catch(e => setError(e.message));
     transport.current?.pause(); audition.current = null;
   }
   function download() {
@@ -112,7 +137,7 @@ function LoadedReview({dataset,mode,onClose,wordTrials,onToggle}: {dataset:any;m
         </div><p className="review-status" role="status">{status}</p></>}
         onPlay={(pair,part,m) => { try { play(pair,part,m); } catch(e) {setError((e as Error).message);} }}
         onStop={() => {transport.current?.pause();setError('');setStatus('Ready when you are.');}} onSave={save} onClose={onClose} />
-      <footer><span>Saved on this device.</span>
+      <footer><span>Saved to the project (labels/reviews.json).</span>
         <button className="btn" disabled={!reviews.length} onClick={download}>Export labels ({reviews.length})</button>
       </footer>
     </div>
