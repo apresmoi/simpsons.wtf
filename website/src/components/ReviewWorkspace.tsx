@@ -38,7 +38,7 @@ export function ReviewWorkspace({ mode = 'audio', onClose }: { mode?: Mode; onCl
         const words = new Map<string, number>();
         for (const seg of catalog.segments) words.set(seg.character, (words.get(seg.character) || 0) + (seg.words?.length || 0));
         const characters = [...words.keys()].sort((a, b) => words.get(b)! - words.get(a)! || a.localeCompare(b));
-        setDataset({...coverage, id: `composer-${Date.now()}`, segments: catalog.segments, targets, reviews, characters});
+        setDataset({...coverage, id: `composer-${Date.now()}`, segments: catalog.segments, targets, reviews, characters, words});
       }).catch(e=>{if(e.name!=='AbortError')setError(e.message);});
     return()=>controller.abort();
   },[]);
@@ -63,15 +63,22 @@ function ReviewQueues({dataset,mode,onClose}: {dataset:any;mode:Mode;onClose:()=
   });
   const pairs = useMemo(() => buildComposerQueue({segments: dataset.segments, targets: targetsFor(dataset, chosen), reviews: dataset.reviews}), [dataset, chosen]);
   const active = mode === 'audio' && wordTrials;
-  return <>
-    {!active && <nav className="pr-characters" aria-label="Characters to label">
-      <span>Label</span>
-      <button className="btn small" aria-pressed={!chosen.length} onClick={() => choose('')}>Everyone</button>
-      {dataset.characters.slice(0, 24).map((c:string) => <button key={c} className="btn small" aria-pressed={chosen.includes(c)} onClick={() => choose(c)}>{c}</button>)}
-    </nav>}
+  const [filter,setFilter] = useState('');
+  const visible = dataset.characters.filter((c:string) => c.toLowerCase().includes(filter.trim().toLowerCase()));
+  return <div className={active ? '' : 'label-layout'}>
+    {!active && <aside className="label-sidebar" aria-label="Characters to label">
+      <h2>Characters</h2>
+      <input type="search" placeholder="Search" value={filter} onChange={e => setFilter(e.target.value)} />
+      <button className="label-char" aria-pressed={!chosen.length} onClick={() => choose('')}>Everyone</button>
+      <div className="label-char-list">
+        {visible.map((c:string) => <button key={c} className="label-char" aria-pressed={chosen.includes(c)} onClick={() => choose(c)}>
+          <span>{c}</span><span className="label-char-count">{dataset.words.get(c)}</span>
+        </button>)}
+      </div>
+    </aside>}
     <LoadedReview key={`${dataset.id}:${mode}:${active}:${chosen.join(',')}`} dataset={{...dataset, id: `${dataset.id}:${chosen.join(',')}`, pairs}} mode={mode} onClose={onClose}
       wordTrials={active} onToggle={() => setWordTrials(value=>!value)}/>
-  </>;
+  </div>;
 }
 function LoadedReview({dataset,mode,onClose,wordTrials,onToggle}: {dataset:any;mode:Mode;onClose:()=>void;wordTrials:boolean;onToggle:()=>void}) {
   const queue = useMemo(() => wordTrials ? dataset.wordTrials ?? [] : dataset.pairs, [dataset,wordTrials]);
