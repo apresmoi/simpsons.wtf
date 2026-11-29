@@ -2,13 +2,21 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import '../review/review.css';
 import { AudioCutTimeline } from './AudioCutTimeline';
 import { clipMemory, heardAsSomeoneElse } from '../review/clip-memory.mjs';
+import { BLEND_MAX, normalizeBlend } from '../playback/blend.mjs';
+
+type Blend = {overlap: number; fade: number};
+const BLEND_KEY = 'simpsons.wtf:label-blend';
+const NO_BLEND: Blend = {overlap: 0, fade: 0};
+const PRESETS: [string, Blend][] = [['Hard cut', NO_BLEND], ['Soft edges', {overlap: 0, fade: .02}], ['Crossfade', {overlap: .05, fade: .05}], ['Long blend', {overlap: .1, fade: .1}]];
+const lastBlend = (): Blend => { try { return normalizeBlend(JSON.parse(localStorage.getItem(BLEND_KEY) || 'null')) ?? NO_BLEND; } catch { return NO_BLEND; } };
+const ms = (s: number) => Math.round(s * 1000);
 type Mode = 'audio' | 'audiovisual';
 type Part = 'pair' | 'left' | 'middle' | 'right';
 const sides = ['left','right'] as const;
 const trialSides = ['left','middle','right'] as const;
-type Props = { allReviews?: any[]; characters?: string[]; wordTrials?: boolean; queueKey?: string; queue: any[]; reviews: any[]; preview: ReactNode; onPlay: (pair: any, part: Part, mode: Mode) => void; mode: Mode; onStop: () => void; onSave: (record: any) => void; onClose: () => void; playing: boolean; error?: string };
+type Props = { allReviews?: any[]; characters?: string[]; wordTrials?: boolean; queueKey?: string; queue: any[]; reviews: any[]; preview: ReactNode; onPlay: (pair: any, part: Part, mode: Mode) => void; head?: (index: number) => number | null; mode: Mode; onStop: () => void; onSave: (record: any) => void; onClose: () => void; playing: boolean; error?: string };
 const words = (c: any) => c.text || c.word || 'Clip';
-export function PairReview({allReviews=[],characters=[],wordTrials,queueKey,queue,reviews,preview,onPlay,mode,onStop,onSave,onClose,playing,error}: Props) {
+export function PairReview({allReviews=[],characters=[],wordTrials,queueKey,queue,reviews,preview,onPlay,head,mode,onStop,onSave,onClose,playing,error}: Props) {
   const progressKey = `simpsons.wtf:review-progress:${mode}:${queueKey || queue.map(p=>p.id).join('|')}`;
   // Every review, both modes: a clip fixed anywhere is fixed everywhere.
   const memory = useMemo(() => clipMemory(allReviews), [allReviews]);
@@ -21,6 +29,9 @@ export function PairReview({allReviews=[],characters=[],wordTrials,queueKey,queu
   const [wrongCharacter,setWrongCharacter] = useState({left:false,middle:false,right:false});
   const [actual,setActual] = useState<Record<string,string>>({});
   const [localError,setLocalError] = useState('');
+  const [blend,setBlendState] = useState<Blend>(lastBlend);
+  const [played,setPlayed] = useState<Part>('pair');
+  const setBlend = (next: Blend) => { onStop(); setBlendState(next); try { localStorage.setItem(BLEND_KEY, JSON.stringify(next)); } catch { /* Only the default is lost. */ } };
   const pair = queue[index];
   const parts = pair?.middle ? trialSides : sides;
   const remembered = (part:string) => (pair && memory.get(pair[part])) || null;
@@ -35,16 +46,20 @@ export function PairReview({allReviews=[],characters=[],wordTrials,queueKey,queu
       if (fix.characterCorrect === false) { w[part] = true; if (fix.actualCharacter) a[part] = fix.actualCharacter; }
     }
     setBounds(b); setTexts(t); setWrongCharacter(w); setActual(a); setLocalError('');
+    // A join labeled before plays the way it was heard; otherwise keep the last setting used.
+    const before = pair && allReviews.filter(r=>r.pairId===pair.id && r.mode==='audio').at(-1);
+    setBlendState(before ? normalizeBlend(before.blend) ?? NO_BLEND : lastBlend());
   // eslint-disable-next-line react-hooks/exhaustive-deps
   },[pair?.id,mode]);
   const move=(n:number,forward=true,known=memory)=>{onStop();if(forward)n=skipFrom(n,known);setIndex(n);try {localStorage.setItem(progressKey,String(n));} catch { /* Reviews still report storage errors when saved. */ }};
-  const adjusted=()=>({...pair,...Object.fromEntries(parts.map(part=>[part,{
+  const adjusted=()=>({...pair,blend:normalizeBlend(blend),...Object.fromEntries(parts.map(part=>[part,{
     ...pair[part],start:bounds[part+'Start']??pair[part].start,end:bounds[part+'End']??pair[part].end,
   }]))});
-  function play(part:Part='pair') {setLocalError('');onPlay(adjusted(),part,mode);}
+  function play(part:Part='pair') {setLocalError('');setPlayed(part);onPlay(adjusted(),part,mode);}
+  const headFor=(part:string)=>()=>{const i=played==='pair'?parts.indexOf(part as any):played===part?0:-1;return i<0||!head?null:head(i);};
   function save(value: 'good'|'bad') {
     try {
-      const record:any={pairId:pair.id,targetText:pair.targetText,mode,verdict:value,problemSide:value==='good'?'none':'join',issues:[],heardBefore:'',heardAfter:'',notes:'',createdAt:new Date().toISOString()};
+      const record:any={...(normalizeBlend(blend)&&{blend:normalizeBlend(blend)}),pairId:pair.id,targetText:pair.targetText,mode,verdict:value,problemSide:value==='good'?'none':'join',issues:[],heardBefore:'',heardAfter:'',notes:'',createdAt:new Date().toISOString()};
       for(const part of parts) {record[part]={...pair[part]}; if(texts[part]!=null) { if(!texts[part].trim()) throw Error('Clip text cannot be empty.'); record[part].proposedText=texts[part].trim(); } if(wrongCharacter[part]) { record[part].characterCorrect=false; if(actual[part]) record[part].actualCharacter=actual[part]; }for(const e of ['Start','End']) if(bounds[part+e]!=null) record[part]['proposed'+e]=bounds[part+e];}
       onSave(record);move(index+1,true,clipMemory([...allReviews,record]));
     } catch(e) {setLocalError((e as Error).message);}
@@ -59,10 +74,19 @@ export function PairReview({allReviews=[],characters=[],wordTrials,queueKey,queu
       {preview}
 
       </div>
-      <div className="pr-timelines" role="group" aria-label="Audio timeline">{parts.map((part,i)=><AudioCutTimeline key={`${pair.id}:${part}`} clip={pair[part]} label={['First clip','Second clip','Third clip'][i]+(remembered(part)?' · fixed earlier':'')}
+      <div className="pr-timelines" role="group" aria-label="Audio timeline">{parts.map((part,i)=><AudioCutTimeline key={`${pair.id}:${part}`} clip={pair[part]} label={['First clip','Second clip','Third clip'][i]+(remembered(part)?' · fixed earlier':'')} head={headFor(part)}
+        overlap={i<parts.length-1?Math.min(blend.overlap,(bounds[part+'End']??pair[part].end)-(bounds[part+'Start']??pair[part].start)):0}
         start={bounds[part+'Start']??pair[part].start} end={bounds[part+'End']??pair[part].end}
         onChange={(edge,value)=>{onStop();setLocalError('');setBounds(old=>({...old,[part+(edge==='start'?'Start':'End')]:value}));}}
         />)}</div>
+      {mode==='audio' && <div className="pr-blend" role="group" aria-label="How the clips meet">
+        <div className="pr-blend-presets"><span>How the clips meet</span>{PRESETS.map(([name,value])=><button key={name} className="btn" aria-pressed={blend.overlap===value.overlap&&blend.fade===value.fade} onClick={()=>setBlend(value)}>{name}</button>)}</div>
+        {(['overlap','fade'] as const).map(key=><label key={key} className="pr-blend-slider">
+          <span>{key==='overlap'?'Overlap':'Fade'}<small>{key==='overlap'?'next clip starts this early':'how long the volume hands over'}</small></span>
+          <input type="range" min={0} max={ms(BLEND_MAX)} step={5} value={ms(blend[key])} onChange={e=>setBlend({...blend,[key]:Number(e.target.value)/1000})}/>
+          <b>{ms(blend[key])} ms</b>
+        </label>)}
+      </div>}
       {wordTrials && <div className="pr-nav">{parts.map((part,i)=><button className="btn" key={part} onClick={()=>play(part)}>Play clip {i+1}</button>)}</div>}
       <div className="pr-texts">{parts.map(part=><label key={part}>{part==='left'?'Left clip text':part==='middle'?'Middle clip text':'Right clip text'}<input value={texts[part]??words(pair[part])} onChange={e=>setTexts(old=>({...old,[part]:e.target.value}))}/></label>)}</div>
       <div className="pr-identity" role="group" aria-label="Wrong character">

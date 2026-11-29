@@ -262,6 +262,7 @@ export function composeScene(steps, { segments = [], visuals = [], kind = 'demo'
     const original=joinPolicy(left.padded ? {...left,start:left.srcStart,end:left.srcEnd} : left, right.padded ? {...right,start:right.srcStart,end:right.srcEnd} : right);
     const result=original.allowed ? joinPolicy(left,right) : original;
     out.joins.push({left:i-1,right:i,...result});
+    if (result.blend) out.clips[i].blend = result.blend;
     if (!result.allowed) out.errors.push(`Line ${right.line}: audio join is ${result.status}. Choose another take.`);
   }
   out.playable = !out.errors.length && !out.missing.length && out.clips.length > 0;

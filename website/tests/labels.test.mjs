@@ -80,3 +80,14 @@ test('naming who really speaks turns the flagged words into a take for that char
   assert.equal(take.clips[0].videoId, 'aaaaaaaaaaa');
   assert.ok(findPlans('hola', 'Homer', labels.segments, 'youtube', { joinPolicy: createJoinPolicy({ labels }) }).every((p) => p.clips[0].sourceId !== 'a'));
 });
+
+test('the overlap and fade of a good audio label play on that join in the editor', () => {
+  const good = review(cut('c'), cut('d'), 'good', { blend: { overlap: .04, fade: .05 } });
+  const labels = applyLabels(segments, [good]);
+  const scene = composeScene([{ id: 's', character: 'Homer', text: 'hola mundo' }], { segments: labels.segments, kind: 'youtube', joinPolicy: createJoinPolicy({ labels }) });
+  assert.equal(scene.clips.map((c) => c.sourceId).join('+'), 'c+d');
+  assert.deepEqual(scene.clips[1].blend, { overlap: .04, fade: .05 });
+  assert.equal(scene.clips[0].blend, undefined);
+  const later = review(cut('c'), cut('d'), 'good', { createdAt: '2026-11-29T12:00:00Z' });
+  assert.equal(applyLabels(segments, [good, later]).pairBlend(scene.clips[0], scene.clips[1]), null);
+});

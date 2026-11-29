@@ -29,7 +29,7 @@ export function createJoinPolicy({reviews=[], labels=null, profiles={}, threshol
     if (left.character !== right.character) return {allowed:false,status:'different-character',penalty:0};
     const verdicts=Object.values(verdictsOf(left,right));
     if (verdicts.includes('bad')) return {allowed:false,status:'rejected',penalty:0};
-    if (verdicts.includes('good')) return {allowed:true,status:'approved',penalty:APPROVED_BONUS};
+    if (verdicts.includes('good')) return {allowed:true,status:'approved',penalty:APPROVED_BONUS,blend:labels?.pairBlend?.(left,right) ?? null};
     const distance=acousticDistance(profiles[cutKey(left)]?.end, profiles[cutKey(right)]?.start);
     const calibrated=thresholds?.validated === true && ['loudness','pitch','spectrum'].every(k=>Number.isFinite(thresholds[k]) && thresholds[k]>0);
     if (!distance) return {allowed:!strict,status:'unknown',penalty:1};

@@ -7,6 +7,7 @@ function fail(code, message) { const e = new Error(message); e.code = code; retu
 export async function monitorClip({
   player, clip, startAt, isCurrent, sleep, now, onActivate = () => {}, onTime = () => {},
   prepared = false, tol = 0.05, pollMs = 50, startTimeoutMs = 8000, stallMs = 10000,
+  clock = null, // optional smoothed media time, for ends that must land between YouTube's clock updates
 }) {
   player.mute(); // silenciado mientras busca: evita audio fuera del rango
   const preparedReady = prepared && player.getPlayerState() === YT_STATE.PAUSED && Math.abs(player.getCurrentTime() - startAt) < .08;
@@ -71,7 +72,7 @@ export async function monitorClip({
         bufferRetries++; lastProgress = tn;
       }
       onTime(ct);
-      if (ct >= clip.end - 0.02 || st === YT_STATE.ENDED) return { done: true, ...info };
+      if ((clock ? clock(ct) : ct) >= clip.end - 0.02 || st === YT_STATE.ENDED) return { done: true, ...info };
       if (tn - lastProgress > stallMs)
         throw fail('STALL', `Playback stalled at ${ct.toFixed(2)} s for ${stallMs / 1000} s (state ${st}).`);
     }

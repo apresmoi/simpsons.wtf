@@ -1,5 +1,5 @@
 .review-workspace { padding: 32px 20px 60px; }
-.review-workspace-inner { max-width: 620px; margin: auto; }
+.review-workspace-inner { max-width: 1040px; margin: auto; }
 .review-preview { position: relative; height: 90px; overflow: hidden; border-radius: 10px; background: var(--raised); }
 .review-preview[data-mode=audiovisual] { height: auto; aspect-ratio: 16 / 9; }
 .review-preview .yt-stack { position: absolute; inset: 0; width: 100%; height: 100%; }

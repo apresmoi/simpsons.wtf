@@ -141,7 +141,7 @@ const keep = (obj, fields) => Object.fromEntries(fields.filter((k) => obj[k] !==
 /** What the editor needs from a label; notes and playback telemetry stay in the committed file only. */
 export function compactReview(review) {
   const clip = (c) => c && keep(c, CLIP_FIELDS);
-  return { ...keep(review, ['pairId', 'targetText', 'mode', 'verdict', 'problemSide', 'createdAt']),
+  return { ...keep(review, ['pairId', 'targetText', 'mode', 'verdict', 'problemSide', 'createdAt', 'blend']),
     left: clip(review.left), ...(review.middle && { middle: clip(review.middle) }), right: clip(review.right),
     issues: review.issues, heardBefore: '', heardAfter: '', notes: '',
     audition: keep(review.audition || {}, ['pairId', 'mode', 'part', 'completed', 'failed', 'requested']) };

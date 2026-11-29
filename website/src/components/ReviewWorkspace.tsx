@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { PairReview } from './PairReview';
 import { createTransport } from '../playback/transport.mjs';
+import { normalizeBlend } from '../playback/blend.mjs';
 import { loadReviews, mergeReviews, REVIEW_STORAGE_KEY, saveReview } from '../review/pairs.mjs';
 
 /** Sends this browser's labels to the dev server and takes back the merged, committed set. */
@@ -87,7 +88,7 @@ function LoadedReview({dataset,mode,onClose,wordTrials,onToggle}: {dataset:any;m
   const host = useRef<HTMLDivElement>(null);
   const transport = useRef<ReturnType<typeof createTransport> | null>(null);
   const state = useMemo(() => ({ mode: 'real', gen: 0, playing: false, loading: false,
-    t: 0, cuts: [], selection: null, real: { segments: [] },
+    t: 0, cuts: [], selection: null, heads: {} as Record<number, {ct: number; at: number}>, real: { segments: [] },
     comp: { clips: [] as Clip[], duration: 0, playable: false, kind: 'youtube', steps: [] } }), []);
   const [playing, setPlaying] = useState(false);
   const [error, setError] = useState('');
@@ -103,6 +104,7 @@ function LoadedReview({dataset,mode,onClose,wordTrials,onToggle}: {dataset:any;m
       changed: () => {
         if (!mounted.current) return;
         setPlaying(state.playing);
+        if (state.playing && !state.loading) setStatus('Playing…');
         if (audition.current && !state.playing && state.t >= state.comp.duration - .02) {
           audition.current.completed = true;
           audition.current.cuts = structuredClone(state.cuts);
@@ -123,17 +125,18 @@ function LoadedReview({dataset,mode,onClose,wordTrials,onToggle}: {dataset:any;m
     transport.current?.pause();
     setError(''); setStatus('Preparing YouTube clips…');
     const selected = part === 'pair' ? sequence(pair) : [pair[part]];
+    const blend = part === 'pair' ? normalizeBlend(pair.blend) : null;
     const cuts = selected.map((clip: any, i: number) => {
       const start = clip.proposedStart ?? clip.start, end = clip.proposedEnd ?? clip.end;
       if (!Number.isFinite(start) || !Number.isFinite(end) || start < 0 || end <= start)
         throw new Error('Each proposed cut needs a valid start and end.');
-      return {...clip, start, end, key: `review-${i}`, stepId: 'review', type: 'dialogue'};
+      return {...clip, start, end, key: `review-${i}`, stepId: 'review', type: 'dialogue', ...(i > 0 && blend && {blend})};
     });
-    state.t = 0; state.cuts = [];
+    state.t = 0; state.cuts = []; state.heads = {};
     state.comp = {clips: cuts, duration: cuts.reduce((n: number, c: Clip) => n+c.end-c.start, 0),
       playable: true, kind: 'youtube', steps: []};
     audition.current = {pairId: pair.id, mode: nextMode, part, completed: false, failed: false,
-      requested: cuts.map((c: Clip) => ({videoId:c.videoId,start:c.start,end:c.end})),
+      requested: cuts.map((c: Clip) => ({videoId:c.videoId,start:c.start,end:c.end})), blend,
       startedAt: new Date().toISOString()};
     void transport.current?.play();
   }
@@ -144,7 +147,8 @@ function LoadedReview({dataset,mode,onClose,wordTrials,onToggle}: {dataset:any;m
     if (!heard || heard.pairId !== record.pairId || heard.mode !== record.mode ||
         heard.part !== 'pair' ||
         ((!heard.completed || heard.failed) && !(record.verdict === 'unsure' && record.issues.includes('buffering'))) ||
-        JSON.stringify(heard.requested) !== JSON.stringify(requested))
+        JSON.stringify(heard.requested) !== JSON.stringify(requested) ||
+        JSON.stringify(heard.blend) !== JSON.stringify(normalizeBlend(record.blend)))
       throw new Error('Play the audio to the end before saving.');
     if (record.issues.includes('buffering') && record.verdict !== 'unsure')
       throw new Error('Use Not sure for buffering so a playback problem is not learned as a bad join.');
@@ -160,10 +164,16 @@ function LoadedReview({dataset,mode,onClose,wordTrials,onToggle}: {dataset:any;m
     setTimeout(() => URL.revokeObjectURL(url), 0);
   }
   const memory = useMemo(() => clipMemory(reviews), [reviews]);
+  // Where clip `index` of the last audition is now, read straight from the transport (no rerenders).
+  const head = (index: number) => {
+    const h = state.heads[index], clip = state.comp.clips[index];
+    if (!h || !clip || !state.playing) return null;
+    return Math.min(clip.end, h.ct + (performance.now() - h.at) / 1000);
+  };
   return <><main className="review-workspace">
     <div className="review-workspace-inner">
       {mode === 'audio' && <button className="btn" onClick={onToggle}>{wordTrials?'Back to audio pairs':'Build a word'}</button>}
-      <PairReview allReviews={reviews} characters={dataset.characters} wordTrials={wordTrials} queueKey={wordTrials ? 'word-trials-v1' : dataset.id} queue={queue} reviews={reviews.filter(r => r.mode === mode)} playing={playing} error={error} mode={mode}
+      <PairReview allReviews={reviews} characters={dataset.characters} wordTrials={wordTrials} queueKey={wordTrials ? 'word-trials-v1' : dataset.id} queue={queue} reviews={reviews.filter(r => r.mode === mode)} playing={playing} error={error} mode={mode} head={head}
         preview={<><div className="review-preview" data-mode={mode}>
           <div className="yt-stack" ref={host} />
           {mode === 'audio' && <div className="review-audio-cover" aria-hidden="true">♪</div>}

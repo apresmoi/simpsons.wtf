@@ -1,6 +1,7 @@
 import { clipToSelection } from "../timeline/selection.mjs";
 import { kindOf, locate, clipBase, clipDuration } from "../editor/compiler.mjs";
 import { buildVisualPlan } from "./visual-plan.mjs";
+import { blendTimes, joinGain, mediaClock } from "./blend.mjs";
 import { monitorClip } from "./playback.mjs";
 
 // YouTube owns its iframe DOM. React owns only the stable host element.
@@ -498,12 +499,14 @@ export function createTransport({ host, state: S, changed, message, flush }) {
       );
     return e;
   }
+  // The previous clip, still fading out under this one during an overlap.
+  let tailKey = null;
   async function playVideoItem(gen, c, i, base, off, next) {
     const key = slotKey(i),
       e = playerFor(key);
     ++e.ticket;
     for (const [slot, other] of yt.players)
-      if (slot !== key) {
+      if (slot !== key && slot !== tailKey) {
         try {
           other.player.mute();
         } catch {}
@@ -512,6 +515,29 @@ export function createTransport({ host, state: S, changed, message, flush }) {
     const commandAt = now();
     const audible =
       c.type === "dialogue" || (c.type === "action" && c.sound === true); // acción: sonido solo si se eligió
+    // Joins between dialogue clips can overlap and fade (next.blend describes the join after this clip).
+    const into = c.type === "dialogue" && off === 0 ? c.blend : null;
+    const out = c.type === "dialogue" && next?.type === "dialogue" ? next.blend : null;
+    const { overlap, fadeIn, fadeOut } = blendTimes(into, out, c.end - startAt);
+    const blended = audible && (overlap > 0 || fadeIn > 0 || fadeOut > 0);
+    // YouTube's clock moves in jumps; fades and the overlap handoff follow a smoothed copy of it.
+    const clock = mediaClock(now);
+    let fader = null, faderStop = false;
+    const startFader = () => {
+      const activatedAt = now(), limit = activatedAt + (c.end - startAt + 1) * 1000;
+      let volume = fadeIn ? 0 : 100;
+      e.player.setVolume(volume);
+      fader = (async () => {
+        while (gen === S.gen && !faderStop && now() < limit) {
+          const t = clock(Number(e.player.getCurrentTime()) || 0);
+          const v = Math.round(100 * joinGain(t, c.end, (now() - activatedAt) / 1000, fadeIn, fadeOut));
+          if (v !== volume) { volume = v; e.player.setVolume(v); }
+          if (S.heads) markHead(i, t);
+          if (t >= c.end - 0.005) break;
+          await sleep(8); // small volume steps: no audible stair-stepping
+        }
+      })();
+    };
     const loadingTimer = setTimeout(() => {
       if (gen === S.gen) playerMsg("Loading…");
     }, 250);
@@ -519,7 +545,8 @@ export function createTransport({ host, state: S, changed, message, flush }) {
     try {
       info = await monitorClip({
         player: e.player,
-        clip: c,
+        clip: overlap ? { ...c, end: c.end - overlap } : c,
+        clock: blended ? clock : undefined,
         startAt,
         pollMs: 16,
         prepared: !!e.warmed,
@@ -539,13 +566,15 @@ export function createTransport({ host, state: S, changed, message, flush }) {
           }
           else { stopPicture(); yt.show(key); }
           if (audible) {
-            e.player.setVolume(100);
+            if (blended) startFader();
+            else e.player.setVolume(100);
             e.player.unMute();
           }
           warmAhead(i, () => gen === S.gen && S.playing);
         },
         onTime: (ct) => {
           if (gen !== S.gen) return;
+          if (S.heads && !blended) markHead(i, ct);
           S.t = Math.min(
             base + clipDuration(c),
             base + Math.max(0, ct - c.start),
@@ -556,6 +585,7 @@ export function createTransport({ host, state: S, changed, message, flush }) {
       });
     } finally {
       clearTimeout(loadingTimer);
+      if (!overlap || !info?.done) faderStop = true;
     }
     if (info.cancelled || gen !== S.gen) return "cancel";
     S.cuts.push(
@@ -580,10 +610,28 @@ export function createTransport({ host, state: S, changed, message, flush }) {
             warmWaitMs: S.lastWarmWaitMs,
           },
     );
+    if (overlap && audible) {
+      // Keep this clip sounding under the next one until its real end.
+      tailKey = key;
+      void (async () => {
+        await fader;
+        if (tailKey === key) tailKey = null;
+        if (gen !== S.gen) return;
+        e.player.mute();
+        e.player.pauseVideo();
+        e.warmed = null;
+      })();
+      return "done";
+    }
     e.player.mute();
     e.player.pauseVideo();
     e.warmed = null;
     return "done";
+  }
+  // Labeler playheads: last media time per clip and when it was read, for smooth drawing.
+  function markHead(i, ct) {
+    const h = S.heads[i];
+    if (!h || Math.abs(h.ct - ct) > 0.001) S.heads[i] = { ct, at: now() };
   }
   function showFrame(vid, t) {
     const entry = [...yt.players].find(

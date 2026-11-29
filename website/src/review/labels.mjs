@@ -1,5 +1,6 @@
 // Turns human labels into what the composer uses. Labels are matched by the catalog words a clip covers
 // (source + word range), never by playback times, so padding and trims cannot hide a label.
+import { normalizeBlend } from '../playback/blend.mjs';
 import { completedAudition, validateAnnotation } from './pairs.mjs';
 
 const EPS = 1e-6;
@@ -28,13 +29,15 @@ const spanKey = (span) => `${span.seg.id}#${span.from}-${span.to}`;
 export function applyLabels(segments = [], reviews = []) {
   const byId = new Map(segments.map((s) => [s.id, s]));
   const ordered = reviews.filter(validateAnnotation).sort((a, b) => Date.parse(a.createdAt) - Date.parse(b.createdAt));
-  const starts = new Map(), ends = new Map(), verdicts = new Map(), wrong = new Map(), moved = new Map();
+  const starts = new Map(), ends = new Map(), verdicts = new Map(), blends = new Map(), wrong = new Map(), moved = new Map();
   const stats = { reviews: ordered.length, located: 0, fixes: 0, wrongCharacter: 0, reassigned: 0 };
   const deferred = [];
   const addVerdict = (review, spans) => {
     if (review.middle || !completedAudition(review)) return;
     const key = pairKey(spanKey(spans[0]), spanKey(spans[1]));
     verdicts.set(key, { audio: 'unknown', audiovisual: 'unknown', ...verdicts.get(key), [review.mode]: review.verdict });
+    // The overlap and fade heard on the latest good audio label is how this join should play.
+    if (review.mode === 'audio') blends.set(key, review.verdict === 'good' ? normalizeBlend(review.blend) : null);
   };
   for (const review of ordered) {
     const spans = clipsOf(review).map((clip) => spanOf(clip, byId));
@@ -92,6 +95,10 @@ export function applyLabels(segments = [], reviews = []) {
     pairVerdicts(left, right) {
       const a = spanOf(left, byId), b = spanOf(right, byId);
       return (a && b && verdicts.get(pairKey(spanKey(a), spanKey(b)))) || unknown;
+    },
+    pairBlend(left, right) {
+      const a = spanOf(left, byId), b = spanOf(right, byId);
+      return (a && b && blends.get(pairKey(spanKey(a), spanKey(b)))) || null;
     },
     clipAllowed(clip) {
       const span = spanOf(clip, byId);
