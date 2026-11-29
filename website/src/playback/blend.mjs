@@ -1,6 +1,8 @@
 // How two dialogue clips meet: the next clip starts `overlap` seconds early, and
 // volume hands over with an equal-power curve over `fade` seconds, so loudness holds steady.
 export const BLEND_MAX = 0.25;
+// The setting heard most often on good labels; used for joins nobody has labeled yet.
+export const DEFAULT_BLEND = Object.freeze({ overlap: 0.04, fade: 0.105 });
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, Number.isFinite(v) ? v : 0));
 
 /** Seconds for one clip: `into` is the join before it, `out` the join after it. */

@@ -91,3 +91,11 @@ test('the overlap and fade of a good audio label play on that join in the editor
   const later = review(cut('c'), cut('d'), 'good', { createdAt: '2026-11-29T12:00:00Z' });
   assert.equal(applyLabels(segments, [good, later]).pairBlend(scene.clips[0], scene.clips[1]), null);
 });
+
+test('unlabeled joins get the default blend; approved joins without one stay plain cuts', async () => {
+  const { DEFAULT_BLEND } = await import('../src/playback/blend.mjs');
+  const compose = (reviews) => { const labels = applyLabels(segments, reviews);
+    return composeScene([{ id: 's', character: 'Homer', text: 'hola mundo' }], { segments: labels.segments, kind: 'youtube', joinPolicy: createJoinPolicy({ labels }) }); };
+  assert.deepEqual(compose([]).clips[1].blend, DEFAULT_BLEND);
+  assert.equal(compose([review(cut('c'), cut('d'), 'good')]).clips[1].blend, undefined);
+});

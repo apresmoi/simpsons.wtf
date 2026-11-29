@@ -5,6 +5,7 @@ import {
 } from './compiler.mjs';
 import { findPlans } from './variants.mjs';
 
+import { DEFAULT_BLEND } from '../playback/blend.mjs';
 export const STEP_TYPES = ['dialogue', 'pause', 'action'];
 export const PAUSE_MIN = 0.1, PAUSE_MAX = 30, PAUSE_DEFAULT = 1;
 export const TAKE_LIMIT = 12;
@@ -262,7 +263,9 @@ export function composeScene(steps, { segments = [], visuals = [], kind = 'demo'
     const original=joinPolicy(left.padded ? {...left,start:left.srcStart,end:left.srcEnd} : left, right.padded ? {...right,start:right.srcStart,end:right.srcEnd} : right);
     const result=original.allowed ? joinPolicy(left,right) : original;
     out.joins.push({left:i-1,right:i,...result});
-    if (result.blend) out.clips[i].blend = result.blend;
+    // A labeled join plays as it was approved (a plain cut if no blend was set); unlabeled joins get the default.
+    const blend = result.status === 'approved' ? result.blend : DEFAULT_BLEND;
+    if (blend) out.clips[i].blend = blend;
     if (!result.allowed) out.errors.push(`Line ${right.line}: audio join is ${result.status}. Choose another take.`);
   }
   out.playable = !out.errors.length && !out.missing.length && out.clips.length > 0;
