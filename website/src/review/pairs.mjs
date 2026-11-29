@@ -12,6 +12,7 @@ function validClip(clip) {
     || !time(clip.start) || !time(clip.end) || clip.end <= clip.start) return false;
   if (clip.proposedText != null && (!text(clip.proposedText) || !clip.proposedText.trim())) return false;
   if (clip.characterCorrect != null && typeof clip.characterCorrect !== 'boolean') return false;
+  if (clip.cutBad != null && clip.cutBad !== true) return false;
   if (clip.actualCharacter != null && (!text(clip.actualCharacter) || !clip.actualCharacter.trim() || clip.characterCorrect !== false)) return false;
   if (clip.sourceId != null && !text(clip.sourceId)) return false;
   if (clip.proposedStart != null && !time(clip.proposedStart)) return false;
@@ -135,7 +136,7 @@ export function mergeReviews(...lists) {
   return [...byKey.values()].sort((a, b) => Date.parse(a.createdAt) - Date.parse(b.createdAt)).map(clone);
 }
 
-const CLIP_FIELDS = ['type', 'videoId', 'sourceId', 'character', 'start', 'end', 'srcStart', 'srcEnd', 'srcFrom', 'srcTo', 'proposedStart', 'proposedEnd', 'proposedText', 'characterCorrect', 'actualCharacter'];
+const CLIP_FIELDS = ['type', 'videoId', 'sourceId', 'character', 'start', 'end', 'srcStart', 'srcEnd', 'srcFrom', 'srcTo', 'proposedStart', 'proposedEnd', 'proposedText', 'characterCorrect', 'actualCharacter', 'cutBad'];
 const keep = (obj, fields) => Object.fromEntries(fields.filter((k) => obj[k] !== undefined).map((k) => [k, obj[k]]));
 
 /** What the editor needs from a label; notes and playback telemetry stay in the committed file only. */

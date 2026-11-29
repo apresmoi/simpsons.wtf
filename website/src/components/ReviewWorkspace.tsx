@@ -155,15 +155,17 @@ function LoadedReview({dataset,mode,onClose,wordTrials,onToggle}: {dataset:any;m
     const heard = audition.current;
     const requested = sequence(record).map(c => ({videoId:c.videoId,
       start:c.proposedStart ?? c.start,end:c.proposedEnd ?? c.end}));
-    if (!heard || heard.pairId !== record.pairId || heard.mode !== record.mode ||
+    // Ruling a cut out needs no full audition; without one the join itself is not learned as bad.
+    const cutOnly = sequence(record).some((c: any) => c.cutBad);
+    if (!cutOnly && (!heard || heard.pairId !== record.pairId || heard.mode !== record.mode ||
         heard.part !== 'pair' ||
         ((!heard.completed || heard.failed) && !(record.verdict === 'unsure' && record.issues.includes('buffering'))) ||
         JSON.stringify(heard.requested) !== JSON.stringify(requested) ||
         JSON.stringify(heard.blend) !== JSON.stringify(normalizeBlend(record.blend)))
-      throw new Error('Play the audio to the end before saving.');
+      ) throw new Error('Play the audio to the end before saving.');
     if (record.issues.includes('buffering') && record.verdict !== 'unsure')
       throw new Error('Use Not sure for buffering so a playback problem is not learned as a bad join.');
-    saveReview(localStorage, {...record, audition: structuredClone(heard)});
+    saveReview(localStorage, {...record, ...(heard && {audition: structuredClone(heard)})});
     setReviews(loadReviews(localStorage));
     syncLabels().catch(e => setError(e.message));
     transport.current?.pause(); audition.current = null;

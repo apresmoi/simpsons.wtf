@@ -1,6 +1,6 @@
 import { labelProgress } from '../review/progress.mjs';
 
-const SLICES = [['good', 'Sounds good', 'var(--accent)'], ['bad', 'Sounds bad', '#e5675a'], ['skipped', 'Skipped (other voice)', '#7a7f87'], ['left', 'Still to label', 'var(--raised)']] as const;
+const SLICES = [['good', 'Sounds good', 'var(--accent)'], ['bad', 'Sounds bad', '#e5675a'], ['skipped', 'Skipped (ruled out)', '#7a7f87'], ['left', 'Still to label', 'var(--raised)']] as const;
 
 /** Donut of the current queue plus how much of each voice has been heard and fixed. */
 export function LabelProgress(props: { segments: any[]; reviews: any[]; queue: any[]; memory: any; mode: string; characters: string[]; phrases?: {total: number; ready: number} }) {

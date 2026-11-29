@@ -99,3 +99,13 @@ test('unlabeled joins get the default blend; approved joins without one stay pla
   assert.deepEqual(compose([]).clips[1].blend, DEFAULT_BLEND);
   assert.equal(compose([review(cut('c'), cut('d'), 'good')]).clips[1].blend, undefined);
 });
+
+test('a cut marked bad everywhere blocks clips cut on its edges, not words inside longer clips', () => {
+  const bad = review(cut('a', { srcFrom: 1, srcTo: 2, cutBad: true }), cut('b'), 'bad');
+  const labels = applyLabels(segments, [bad]);
+  assert.equal(labels.clipAllowed({ sourceId: 'a', srcFrom: 1, srcTo: 2 }), false);
+  assert.equal(labels.clipAllowed({ sourceId: 'a', srcFrom: 1, srcTo: 3 }), false);
+  assert.equal(labels.clipAllowed({ sourceId: 'a', srcFrom: 0, srcTo: 2 }), false);
+  assert.equal(labels.clipAllowed({ sourceId: 'a', srcFrom: 0, srcTo: 3 }), true);
+  assert.ok(plan([bad]).every((p) => !p.clips.some((c) => c.sourceId === 'a')));
+});

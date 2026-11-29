@@ -8,7 +8,7 @@ export const clipKey = (clip) => { const s = spanOf(clip); return s ? `${s.sourc
 
 /** Latest fix per word edge, text per exact clip, and word ranges heard as another speaker. */
 export function clipMemory(reviews) {
-  const starts = new Map(), ends = new Map(), texts = new Map(), speakers = [];
+  const starts = new Map(), ends = new Map(), texts = new Map(), speakers = [], badStarts = new Set(), badEnds = new Set();
   const ordered = reviews.filter(validateAnnotation).sort((a, b) => Date.parse(a.createdAt) - Date.parse(b.createdAt));
   for (const review of ordered) for (const clip of [review.left, review.middle, review.right]) {
     const span = spanOf(clip);
@@ -16,6 +16,7 @@ export function clipMemory(reviews) {
     if (clip.proposedStart != null) starts.set(`${span.source}#${span.from}`, clip.proposedStart);
     if (clip.proposedEnd != null) ends.set(`${span.source}#${span.to - 1}`, clip.proposedEnd);
     if (clip.proposedText) texts.set(clipKey(clip), clip.proposedText);
+    if (clip.cutBad === true) { badStarts.add(`${span.source}#${span.from}`); badEnds.add(`${span.source}#${span.to - 1}`); }
     if (clip.characterCorrect === false) speakers.push({ ...span, actual: clip.actualCharacter || null });
   }
   return {
@@ -28,6 +29,7 @@ export function clipMemory(reviews) {
       if (start != null) fix.proposedStart = start;
       if (end != null) fix.proposedEnd = end;
       if (text) fix.proposedText = text;
+      if (badStarts.has(`${span.source}#${span.from}`) || badEnds.has(`${span.source}#${span.to - 1}`)) fix.cutBad = true;
       // Latest flag touching these words. A flag on a longer clip covers this one, so its speaker carries over;
       // a flag on only part of this clip still makes it wrong, but the speaker of the rest is unknown.
       const flag = speakers.findLast((f) => f.source === span.source && f.from < span.to && f.to > span.from);
@@ -40,10 +42,10 @@ export function clipMemory(reviews) {
   };
 }
 
-/** True when a clip in this item was already heard as someone other than the item's character. */
-export function heardAsSomeoneElse(item, memory) {
+/** True when a clip in this item was already ruled out: heard as someone else, or its cut marked bad everywhere. */
+export function ruledOut(item, memory) {
   return [item.left, item.middle, item.right].some((clip) => {
     const fix = memory.get(clip);
-    return fix?.characterCorrect === false && fix.actualCharacter !== item.character;
+    return fix?.cutBad === true || (fix?.characterCorrect === false && fix.actualCharacter !== item.character);
   });
 }

@@ -1,7 +1,7 @@
 // How much has been annotated: the current queue, joins judged, and how much of each voice has been heard.
 import { spanOf } from './labels.mjs';
 import { mergeReviews } from './pairs.mjs';
-import { heardAsSomeoneElse } from './clip-memory.mjs';
+import { ruledOut } from './clip-memory.mjs';
 
 /**
  * labelProgress({segments, reviews, queue, memory, mode, characters}) ->
@@ -17,7 +17,7 @@ export function labelProgress({ segments, reviews, queue, memory, mode, characte
   for (const item of queue) {
     const v = verdict.get(item.id);
     if (v === 'good' || v === 'bad') q[v]++;
-    else if (heardAsSomeoneElse(item, memory)) q.skipped++;
+    else if (ruledOut(item, memory)) q.skipped++;
     else q.left++;
   }
   const byId = new Map(segments.map((s) => [s.id, s]));

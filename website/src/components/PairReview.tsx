@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import '../review/review.css';
 import { AudioCutTimeline } from './AudioCutTimeline';
-import { clipMemory, heardAsSomeoneElse } from '../review/clip-memory.mjs';
+import { clipMemory, ruledOut } from '../review/clip-memory.mjs';
 import { BLEND_MAX, DEFAULT_BLEND, normalizeBlend } from '../playback/blend.mjs';
 
 type Blend = {overlap: number; fade: number};
 const BLEND_KEY = 'simpsons.wtf:label-blend';
 const NO_BLEND: Blend = {overlap: 0, fade: 0};
-const PRESETS: [string, Blend][] = [['Hard cut', NO_BLEND], ['Soft edges', {overlap: 0, fade: .02}], ['Crossfade', {overlap: .05, fade: .05}], ['Long blend', {overlap: .1, fade: .1}]];
+const PRESETS: [string, Blend][] = [['Hard cut', NO_BLEND], ['Soft edges', {overlap: 0, fade: .02}], ['Default', DEFAULT_BLEND], ['Crossfade', {overlap: .05, fade: .05}], ['Long blend', {overlap: .1, fade: .1}]];
 // Unlabeled joins play with the editor's default blend, so that is what a new pair starts from.
 const lastBlend = (): Blend => { try { const saved = localStorage.getItem(BLEND_KEY); return saved ? normalizeBlend(JSON.parse(saved)) ?? NO_BLEND : {...DEFAULT_BLEND}; } catch { return {...DEFAULT_BLEND}; } };
 const ms = (s: number) => Math.round(s * 1000);
@@ -21,9 +21,9 @@ export function PairReview({allReviews=[],characters=[],wordTrials,queueKey,queu
   const progressKey = `simpsons.wtf:review-progress:${mode}:${queueKey || queue.map(p=>p.id).join('|')}`;
   // Every review, both modes: a clip fixed anywhere is fixed everywhere.
   const memory = useMemo(() => clipMemory(allReviews), [allReviews]);
-  const skipFrom = (n:number, known=memory) => { while (n < queue.length && heardAsSomeoneElse(queue[n], known)) n++; return n; };
+  const skipFrom = (n:number, known=memory) => { while (n < queue.length && ruledOut(queue[n], known)) n++; return n; };
   const [index,setIndex] = useState(() => {
-    try { const saved = Number(localStorage.getItem(progressKey)); let n = Number.isInteger(saved) && saved >= 0 && saved <= queue.length ? saved : 0; const rated = new Set(reviews.filter(r=>r.mode===mode && ['good','bad'].includes(r.verdict)).map(r=>r.pairId)); while(n<queue.length && (rated.has(queue[n].id) || heardAsSomeoneElse(queue[n], memory)))n++; return n; } catch { return 0; }
+    try { const saved = Number(localStorage.getItem(progressKey)); let n = Number.isInteger(saved) && saved >= 0 && saved <= queue.length ? saved : 0; const rated = new Set(reviews.filter(r=>r.mode===mode && ['good','bad'].includes(r.verdict)).map(r=>r.pairId)); while(n<queue.length && (rated.has(queue[n].id) || ruledOut(queue[n], memory)))n++; return n; } catch { return 0; }
   });
   const [bounds,setBounds] = useState<Record<string,number>>({});
   const [texts,setTexts] = useState<Record<string,string>>({});
@@ -58,10 +58,10 @@ export function PairReview({allReviews=[],characters=[],wordTrials,queueKey,queu
   }]))});
   function play(part:Part='pair') {setLocalError('');setPlayed(part);onPlay(adjusted(),part,mode);}
   const headFor=(part:string)=>()=>{const i=played==='pair'?parts.indexOf(part as any):played===part?0:-1;return i<0||!head?null:head(i);};
-  function save(value: 'good'|'bad') {
+  function save(value: 'good'|'bad', badCut?: string) {
     try {
       const record:any={...(normalizeBlend(blend)&&{blend:normalizeBlend(blend)}),pairId:pair.id,targetText:pair.targetText,mode,verdict:value,problemSide:value==='good'?'none':'join',issues:[],heardBefore:'',heardAfter:'',notes:'',createdAt:new Date().toISOString()};
-      for(const part of parts) {record[part]={...pair[part]}; if(texts[part]!=null) { if(!texts[part].trim()) throw Error('Clip text cannot be empty.'); record[part].proposedText=texts[part].trim(); } if(wrongCharacter[part]) { record[part].characterCorrect=false; if(actual[part]) record[part].actualCharacter=actual[part]; }for(const e of ['Start','End']) if(bounds[part+e]!=null) record[part]['proposed'+e]=bounds[part+e];}
+      for(const part of parts) {record[part]={...pair[part]}; if(texts[part]!=null) { if(!texts[part].trim()) throw Error('Clip text cannot be empty.'); record[part].proposedText=texts[part].trim(); } if(part===badCut) record[part].cutBad=true; if(wrongCharacter[part]) { record[part].characterCorrect=false; if(actual[part]) record[part].actualCharacter=actual[part]; }for(const e of ['Start','End']) if(bounds[part+e]!=null) record[part]['proposed'+e]=bounds[part+e];}
       onSave(record);move(index+1,true,clipMemory([...allReviews,record]));
     } catch(e) {setLocalError((e as Error).message);}
   }
@@ -89,7 +89,7 @@ export function PairReview({allReviews=[],characters=[],wordTrials,queueKey,queu
           <b>{ms(blend[key])} ms</b>
         </label>)}
       </div>}
-      {wordTrials && <div className="pr-nav">{parts.map((part,i)=><button className="btn" key={part} onClick={()=>play(part)}>Play clip {i+1}</button>)}</div>}
+      <div className="pr-nav pr-solo">{parts.map((part,i)=><button className="btn" key={part} onClick={()=>play(part)}>▶ {wordTrials?`Play clip ${i+1}`:`Play “${texts[part]??words(pair[part])}” alone`}</button>)}</div>
       <div className="pr-texts">{parts.map(part=><label key={part}>{part==='left'?'Left clip text':part==='middle'?'Middle clip text':'Right clip text'}<input value={texts[part]??words(pair[part])} onChange={e=>setTexts(old=>({...old,[part]:e.target.value}))}/></label>)}</div>
       <div className="pr-identity" role="group" aria-label="Wrong character">
         <span>Wrong character?</span>
@@ -109,7 +109,7 @@ export function PairReview({allReviews=[],characters=[],wordTrials,queueKey,queu
           </select>
         </label>)}
       </div>}
-      <div className="pr-verdict">      <button className="btn accent pr-play" onClick={()=>playing?onStop():play()}>{playing?'Stop':mode==='audio'?'▶ Play audio':'▶ Play video + audio'}</button><button className="btn accent" onClick={()=>save('good')}>✓ Sounds good</button><button className="btn" onClick={()=>save('bad')}>Sounds bad</button><button className="btn" disabled={!Object.keys(bounds).length} onClick={()=>{onStop();setBounds({});}}>Reset cuts</button></div>
+      <div className="pr-verdict">      <button className="btn accent pr-play" onClick={()=>playing?onStop():play()}>{playing?'Stop':mode==='audio'?'▶ Play audio':'▶ Play video + audio'}</button><button className="btn accent" onClick={()=>save('good')}>✓ Sounds good</button><button className="btn" onClick={()=>save('bad')}>Sounds bad</button>{parts.map(part=><button key={part} className="btn pr-badcut" title="Never use this cut again, in any pair or scene" onClick={()=>save('bad',part)}>✗ “{texts[part]??words(pair[part])}” bad everywhere</button>)}<button className="btn" disabled={!Object.keys(bounds).length} onClick={()=>{onStop();setBounds({});}}>Reset cuts</button></div>
       {(localError||error)&&<p role="alert" className="pr-error">{localError||error}</p>}
       <div className="pr-nav"><button className="btn" disabled={!index} onClick={()=>move(index-1,false)}>Previous</button><button className="btn" onClick={()=>move(index+1)}>Skip →</button></div>
     </>}

@@ -29,7 +29,7 @@ const spanKey = (span) => `${span.seg.id}#${span.from}-${span.to}`;
 export function applyLabels(segments = [], reviews = []) {
   const byId = new Map(segments.map((s) => [s.id, s]));
   const ordered = reviews.filter(validateAnnotation).sort((a, b) => Date.parse(a.createdAt) - Date.parse(b.createdAt));
-  const starts = new Map(), ends = new Map(), verdicts = new Map(), blends = new Map(), wrong = new Map(), moved = new Map();
+  const starts = new Map(), ends = new Map(), verdicts = new Map(), blends = new Map(), wrong = new Map(), moved = new Map(), badStarts = new Set(), badEnds = new Set();
   const stats = { reviews: ordered.length, located: 0, fixes: 0, wrongCharacter: 0, reassigned: 0 };
   const deferred = [];
   const addVerdict = (review, spans) => {
@@ -47,6 +47,8 @@ export function applyLabels(segments = [], reviews = []) {
       const { seg, from, to } = spans[i];
       if (clip.proposedStart != null && !near(clip.proposedStart, clip.start)) starts.set(`${seg.id}#${from}`, clip.proposedStart);
       if (clip.proposedEnd != null && !near(clip.proposedEnd, clip.end)) ends.set(`${seg.id}#${to - 1}`, clip.proposedEnd);
+      // A cut heard as bad on its own: no clip may start or end on those edges (words inside longer clips are fine).
+      if (clip.cutBad === true) { badStarts.add(`${seg.id}#${from}`); badEnds.add(`${seg.id}#${to - 1}`); }
       if (clip.characterCorrect === false) {
         if (!wrong.has(seg.id)) wrong.set(seg.id, []);
         wrong.get(seg.id).push([from, to]);
@@ -102,7 +104,9 @@ export function applyLabels(segments = [], reviews = []) {
     },
     clipAllowed(clip) {
       const span = spanOf(clip, byId);
-      return !span || !(wrong.get(span.seg.id) || []).some(([from, to]) => span.from < to && span.to > from);
+      if (!span) return true;
+      if (badStarts.has(`${span.seg.id}#${span.from}`) || badEnds.has(`${span.seg.id}#${span.to - 1}`)) return false;
+      return !(wrong.get(span.seg.id) || []).some(([from, to]) => span.from < to && span.to > from);
     },
   };
 }
