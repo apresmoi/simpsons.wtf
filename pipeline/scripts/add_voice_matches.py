@@ -1,15 +1,16 @@
 """Add a character's lines from newly processed videos to the catalog by voice matching.
 
 Usage (repository root, in a venv with torch, torchaudio and num2words):
-  python pipeline/scripts/add_voice_matches.py VIDEO_ID [VIDEO_ID ...] [--character Homero] [--write]
+  python pipeline/scripts/add_voice_matches.py VIDEO_ID [VIDEO_ID ...] [--character NAME ...] [--min-similarity 0.4] [--margin 0] [--write]
 
 Inputs per new video, under data/ingestion/VIDEO_ID/: audio.wav, embeddings.json (extract_embeddings.py,
 same wespeaker model as the catalog sources) and transcript/transcription.json.
 
 Voice prints come from the catalog's own sources: every embedded turn whose catalog words are at least
 70% one character. A new turn is kept when that character's average voice is its closest match and
-the similarity is at least --min-similarity. Leave-one-video-out on the catalog sources gave Homero
-0.87 precision and 0.75 recall at 0.4, measured against labels that are themselves inferred.
+the similarity is at least --min-similarity and --margin ahead of the runner-up. Leave-one-video-out on the
+catalog sources (against labels that are themselves inferred), precision/recall: Homero 0.87/0.75 at 0.4;
+at 0.5 with margin 0.05 Burns 0.88/0.78, Marge 0.91/0.71, Smithers 0.87/0.67, Bart only 0.78/0.67.
 Words are force-aligned (MMS_FA, the catalog's aligner); a rejected word splits the line.
 New segments are appended, so share links keep resolving. Every attribution stays unreviewed.
 Without --write, only the counts are printed.
@@ -53,14 +54,14 @@ def voice_prints(catalog, root=ROOT, min_turns=3):
     return {ch: unit([sum(x) for x in zip(*vs)]) for ch, vs in groups.items() if len(vs) >= min_turns}
 
 
-def matching_turns(turns, prints, character, min_similarity):
-    """Embedded turns whose closest voice is `character`, with their similarity."""
+def matching_turns(turns, prints, characters, min_similarity, margin=0.0):
+    """Embedded turns whose closest voice is one of `characters`, clearly ahead of the runner-up."""
     kept = []
     for t in turns:
         emb = unit(t['embedding'])
-        best, score = max(((ch, dot(emb, p)) for ch, p in prints.items()), key=lambda x: x[1])
-        if best == character and score >= min_similarity:
-            kept.append((t['ref'], round(score, 3)))
+        (score, best), (second, _) = sorted(((dot(emb, p), ch) for ch, p in prints.items()), reverse=True)[:2]
+        if best in characters and score >= min_similarity and score - second >= margin:
+            kept.append((t['ref'], round(score, 3), best))
     return kept
 
 
@@ -81,17 +82,20 @@ def runs(words, accepted):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('videos', nargs='+')
-    ap.add_argument('--character', default='Homero')
+    ap.add_argument('--character', action='append', help='Repeatable; default Homero')
     ap.add_argument('--min-similarity', type=float, default=.4)
+    ap.add_argument('--margin', type=float, default=0.0, help='Required lead over the second closest voice')
     ap.add_argument('--write', action='store_true')
     args = ap.parse_args()
+    args.character = args.character or ['Homero']
     sys.path.insert(0, str(Path(__file__).parent))
     import numpy as np, torch, torchaudio
     from align_catalog import align_group
     catalog = json.loads(CATALOG.read_text())
     prints = voice_prints(catalog)
-    if args.character not in prints:
-        sys.exit(f'No voice print for {args.character}')
+    for ch in args.character:
+        if ch not in prints:
+            sys.exit(f'No voice print for {ch}')
     bundle = torchaudio.pipelines.MMS_FA
     alphabet = {c: i for i, c in enumerate(bundle.get_labels(star=None))}
     model = bundle.get_model(with_star=False).eval()
@@ -109,9 +113,9 @@ def main():
         words = sorted((w for t in transcript['turns'] for w in t['words']
                         if not w.get('speaker_uncertain') and math.isfinite(w['start']) and w['end'] > w['start']),
                        key=lambda w: w['start'])
-        turns = matching_turns(emb['turns'], prints, args.character, args.min_similarity)
-        count = before = 0
-        for ref, score in turns:
+        turns = matching_turns(emb['turns'], prints, args.character, args.min_similarity, args.margin)
+        count, before, per = 0, 0, Counter()
+        for ref, score, character in turns:
             inside = [w for w in words if ref['abs_start'] <= (w['start'] + w['end']) / 2 <= ref['abs_end']]
             if not inside:
                 continue
@@ -124,16 +128,17 @@ def main():
                     continue
                 known.add(seg_id)
                 count += len(run)
+                per[character] += len(run)
                 added.append({
                     'id': seg_id, 'kind': 'youtube', 'origin': 'jianglens', 'videoId': video,
-                    'character': args.character, 'atomic': False,
+                    'character': character, 'atomic': False,
                     'label': 'Voz reconocida automáticamente · tiempos alineados',
                     'start': run[0]['start'], 'end': run[-1]['end'],
                     'words': [{'word': a['word'].strip(), 'start': a['start'], 'end': a['end'], 'alignmentScore': a['score']} for a in run],
                     'attribution': {'method': 'voice_match', 'confidence': 'high' if score >= .6 else 'medium', 'similarity': score, 'reviewed': False,
                                     'reason': 'Closest catalog voice print; no human review.', 'turn_index': ref['turn_index']},
                 })
-        report.append({'video': video, 'matched_turns': len(turns), 'words_in_turns': before, 'aligned_words_added': count})
+        report.append({'video': video, 'matched_turns': len(turns), 'words_in_turns': before, 'aligned_words_added': count, 'by_character': dict(per)})
     print(json.dumps({'character': args.character, 'sources': report, 'segments_added': len(added)}))
     if not args.write:
         return

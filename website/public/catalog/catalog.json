@@ -125581,6 +125581,1668 @@
         "turn_index": 313,
         "similarity": 0.782
       }
+    },
+    {
+      "id": "voice-HAqJVElwpTQ-70-197.11",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "HAqJVElwpTQ",
+      "character": "Marge",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 197.1146,
+      "end": 197.9654,
+      "words": [
+        {
+          "word": "por",
+          "start": 197.1146,
+          "end": 197.2362,
+          "alignmentScore": 0.8045
+        },
+        {
+          "word": "seis",
+          "start": 197.2969,
+          "end": 197.4995,
+          "alignmentScore": 0.6532
+        },
+        {
+          "word": "kilos",
+          "start": 197.5603,
+          "end": 197.8844,
+          "alignmentScore": 0.8668
+        },
+        {
+          "word": "de",
+          "start": 197.9046,
+          "end": 197.9654,
+          "alignmentScore": 0.7892
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.655,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 70
+      }
+    },
+    {
+      "id": "voice-HAqJVElwpTQ-77-214.37",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "HAqJVElwpTQ",
+      "character": "Marge",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 214.3713,
+      "end": 219.49,
+      "words": [
+        {
+          "word": "Apu,",
+          "start": 214.3713,
+          "end": 214.6724,
+          "alignmentScore": 0.808
+        },
+        {
+          "word": "nos",
+          "start": 214.7526,
+          "end": 214.8932,
+          "alignmentScore": 0.9914
+        },
+        {
+          "word": "has",
+          "start": 214.9333,
+          "end": 215.0538,
+          "alignmentScore": 0.9889
+        },
+        {
+          "word": "ayudado",
+          "start": 215.114,
+          "end": 215.5757,
+          "alignmentScore": 0.9945
+        },
+        {
+          "word": "mucho.",
+          "start": 215.676,
+          "end": 216.0574,
+          "alignmentScore": 0.973
+        },
+        {
+          "word": "Si",
+          "start": 216.3585,
+          "end": 216.4388,
+          "alignmentScore": 0.9851
+        },
+        {
+          "word": "no",
+          "start": 216.5191,
+          "end": 216.5994,
+          "alignmentScore": 0.9393
+        },
+        {
+          "word": "fuera",
+          "start": 216.6797,
+          "end": 216.9005,
+          "alignmentScore": 0.9876
+        },
+        {
+          "word": "por",
+          "start": 216.9607,
+          "end": 217.0812,
+          "alignmentScore": 0.9881
+        },
+        {
+          "word": "él,",
+          "start": 217.1414,
+          "end": 217.2418,
+          "alignmentScore": 0.9601
+        },
+        {
+          "word": "todavía",
+          "start": 217.302,
+          "end": 217.6834,
+          "alignmentScore": 0.7079
+        },
+        {
+          "word": "estaríamos",
+          "start": 217.7436,
+          "end": 218.2655,
+          "alignmentScore": 0.9788
+        },
+        {
+          "word": "en",
+          "start": 218.3257,
+          "end": 218.406,
+          "alignmentScore": 0.9734
+        },
+        {
+          "word": "el",
+          "start": 218.4462,
+          "end": 218.5265,
+          "alignmentScore": 0.9812
+        },
+        {
+          "word": "Monstruo",
+          "start": 218.5666,
+          "end": 218.948,
+          "alignmentScore": 0.8303
+        },
+        {
+          "word": "Mercado.",
+          "start": 219.0082,
+          "end": 219.49,
+          "alignmentScore": 0.7675
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.729,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 77
+      }
+    },
+    {
+      "id": "voice-HAqJVElwpTQ-181-503.57",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "HAqJVElwpTQ",
+      "character": "Marge",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 503.5663,
+      "end": 503.667,
+      "words": [
+        {
+          "word": "Te",
+          "start": 503.5663,
+          "end": 503.667,
+          "alignmentScore": 0.8675
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.6,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 181
+      }
+    },
+    {
+      "id": "voice-HAqJVElwpTQ-181-503.75",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "HAqJVElwpTQ",
+      "character": "Marge",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 503.7476,
+      "end": 505.4399,
+      "words": [
+        {
+          "word": "dicho",
+          "start": 503.7476,
+          "end": 503.9893,
+          "alignmentScore": 0.9601
+        },
+        {
+          "word": "que",
+          "start": 504.0498,
+          "end": 504.1304,
+          "alignmentScore": 0.8897
+        },
+        {
+          "word": "no",
+          "start": 504.1707,
+          "end": 504.2512,
+          "alignmentScore": 0.9638
+        },
+        {
+          "word": "le",
+          "start": 504.3117,
+          "end": 504.3721,
+          "alignmentScore": 0.9702
+        },
+        {
+          "word": "rayes",
+          "start": 504.493,
+          "end": 504.8153,
+          "alignmentScore": 0.9
+        },
+        {
+          "word": "el",
+          "start": 504.8556,
+          "end": 504.9362,
+          "alignmentScore": 0.6205
+        },
+        {
+          "word": "cráneo.",
+          "start": 504.9966,
+          "end": 505.4399,
+          "alignmentScore": 0.8197
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.6,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 181
+      }
+    },
+    {
+      "id": "voice-HAqJVElwpTQ-205-571.00",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "HAqJVElwpTQ",
+      "character": "Smithers",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 571.0012,
+      "end": 575.2318,
+      "words": [
+        {
+          "word": "Pregunta",
+          "start": 571.0012,
+          "end": 571.4222,
+          "alignmentScore": 0.9996
+        },
+        {
+          "word": "para",
+          "start": 571.4824,
+          "end": 571.6227,
+          "alignmentScore": 0.9143
+        },
+        {
+          "word": "el",
+          "start": 571.6829,
+          "end": 571.723,
+          "alignmentScore": 0.986
+        },
+        {
+          "word": "chef",
+          "start": 571.7831,
+          "end": 572.0037,
+          "alignmentScore": 0.9811
+        },
+        {
+          "word": "de",
+          "start": 572.0638,
+          "end": 572.144,
+          "alignmentScore": 0.9976
+        },
+        {
+          "word": "parrillada.",
+          "start": 572.1841,
+          "end": 572.7856,
+          "alignmentScore": 0.9369
+        },
+        {
+          "word": "¿No",
+          "start": 573.0463,
+          "end": 573.1265,
+          "alignmentScore": 0.9988
+        },
+        {
+          "word": "cree",
+          "start": 573.1866,
+          "end": 573.3671,
+          "alignmentScore": 0.9951
+        },
+        {
+          "word": "usted",
+          "start": 573.4272,
+          "end": 573.8082,
+          "alignmentScore": 0.999
+        },
+        {
+          "word": "que",
+          "start": 573.8884,
+          "end": 573.9686,
+          "alignmentScore": 0.9969
+        },
+        {
+          "word": "es",
+          "start": 574.0488,
+          "end": 574.129,
+          "alignmentScore": 0.9979
+        },
+        {
+          "word": "peligroso",
+          "start": 574.1691,
+          "end": 574.8308,
+          "alignmentScore": 0.9997
+        },
+        {
+          "word": "enviar",
+          "start": 574.931,
+          "end": 575.2318,
+          "alignmentScore": 0.9751
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "medium",
+        "similarity": 0.518,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 205
+      }
+    },
+    {
+      "id": "voice-HAqJVElwpTQ-205-575.33",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "HAqJVElwpTQ",
+      "character": "Smithers",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 575.332,
+      "end": 578.3997,
+      "words": [
+        {
+          "word": "civiles",
+          "start": 575.332,
+          "end": 575.7932,
+          "alignmentScore": 0.9978
+        },
+        {
+          "word": "no",
+          "start": 575.8533,
+          "end": 575.9536,
+          "alignmentScore": 0.9995
+        },
+        {
+          "word": "calificados",
+          "start": 576.0739,
+          "end": 576.8358,
+          "alignmentScore": 0.9924
+        },
+        {
+          "word": "al",
+          "start": 576.8959,
+          "end": 576.9761,
+          "alignmentScore": 0.9947
+        },
+        {
+          "word": "espacio?",
+          "start": 577.0162,
+          "end": 577.4774,
+          "alignmentScore": 0.9922
+        },
+        {
+          "word": "Yo",
+          "start": 577.6378,
+          "end": 577.718,
+          "alignmentScore": 0.9927
+        },
+        {
+          "word": "le",
+          "start": 577.7781,
+          "end": 577.8583,
+          "alignmentScore": 0.9942
+        },
+        {
+          "word": "contesto.",
+          "start": 577.8984,
+          "end": 578.3997,
+          "alignmentScore": 0.9897
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "medium",
+        "similarity": 0.518,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 205
+      }
+    },
+    {
+      "id": "voice-HAqJVElwpTQ-271-734.29",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "HAqJVElwpTQ",
+      "character": "Smithers",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 734.2907,
+      "end": 738.5439,
+      "words": [
+        {
+          "word": "sujétense",
+          "start": 734.2907,
+          "end": 734.7923,
+          "alignmentScore": 0.9703
+        },
+        {
+          "word": "de",
+          "start": 734.8524,
+          "end": 734.9126,
+          "alignmentScore": 0.9868
+        },
+        {
+          "word": "algo.",
+          "start": 734.9929,
+          "end": 735.2136,
+          "alignmentScore": 0.9981
+        },
+        {
+          "word": "Bueno,",
+          "start": 735.5747,
+          "end": 735.8556,
+          "alignmentScore": 0.935
+        },
+        {
+          "word": "aquí",
+          "start": 735.8957,
+          "end": 736.0562,
+          "alignmentScore": 0.9758
+        },
+        {
+          "word": "vamos.",
+          "start": 736.1164,
+          "end": 736.7985,
+          "alignmentScore": 0.9745
+        },
+        {
+          "word": "Tres,",
+          "start": 737.3201,
+          "end": 737.7615,
+          "alignmentScore": 0.8415
+        },
+        {
+          "word": "dos,",
+          "start": 737.9621,
+          "end": 738.5439,
+          "alignmentScore": 0.557
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "medium",
+        "similarity": 0.546,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 271
+      }
+    },
+    {
+      "id": "voice-HAqJVElwpTQ-271-739.63",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "HAqJVElwpTQ",
+      "character": "Smithers",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 739.6273,
+      "end": 740.49,
+      "words": [
+        {
+          "word": "¡Vuela",
+          "start": 739.6273,
+          "end": 739.8881,
+          "alignmentScore": 0.8363
+        },
+        {
+          "word": "la",
+          "start": 739.9283,
+          "end": 739.9684,
+          "alignmentScore": 0.5807
+        },
+        {
+          "word": "escotilla!",
+          "start": 740.0085,
+          "end": 740.49,
+          "alignmentScore": 0.9502
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "medium",
+        "similarity": 0.546,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 271
+      }
+    },
+    {
+      "id": "voice-HAqJVElwpTQ-281-768.55",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "HAqJVElwpTQ",
+      "character": "Smithers",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 768.5517,
+      "end": 772.4275,
+      "words": [
+        {
+          "word": "Espera,",
+          "start": 768.5517,
+          "end": 768.9935,
+          "alignmentScore": 0.9922
+        },
+        {
+          "word": "Homero.",
+          "start": 769.0739,
+          "end": 769.4353,
+          "alignmentScore": 0.8891
+        },
+        {
+          "word": "Si",
+          "start": 769.5759,
+          "end": 769.6562,
+          "alignmentScore": 0.999
+        },
+        {
+          "word": "esa",
+          "start": 769.7566,
+          "end": 769.9575,
+          "alignmentScore": 0.8757
+        },
+        {
+          "word": "barra",
+          "start": 770.0177,
+          "end": 770.2788,
+          "alignmentScore": 0.9893
+        },
+        {
+          "word": "resiste,",
+          "start": 770.3591,
+          "end": 770.821,
+          "alignmentScore": 0.9981
+        },
+        {
+          "word": "tal",
+          "start": 770.9214,
+          "end": 771.082,
+          "alignmentScore": 0.9995
+        },
+        {
+          "word": "vez",
+          "start": 771.1423,
+          "end": 771.323,
+          "alignmentScore": 0.9994
+        },
+        {
+          "word": "podamos",
+          "start": 771.4234,
+          "end": 771.9255,
+          "alignmentScore": 0.999
+        },
+        {
+          "word": "regresar",
+          "start": 771.9857,
+          "end": 772.4275,
+          "alignmentScore": 0.9996
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "medium",
+        "similarity": 0.522,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 281
+      }
+    },
+    {
+      "id": "voice-HAqJVElwpTQ-281-772.53",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "HAqJVElwpTQ",
+      "character": "Smithers",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 772.528,
+      "end": 773.03,
+      "words": [
+        {
+          "word": "la",
+          "start": 772.528,
+          "end": 772.6083,
+          "alignmentScore": 0.9987
+        },
+        {
+          "word": "Tierra.",
+          "start": 772.6685,
+          "end": 773.03,
+          "alignmentScore": 0.9502
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "medium",
+        "similarity": 0.522,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 281
+      }
+    },
+    {
+      "id": "voice-HAqJVElwpTQ-286-780.41",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "HAqJVElwpTQ",
+      "character": "Smithers",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 780.4124,
+      "end": 784.0296,
+      "words": [
+        {
+          "word": "Homero",
+          "start": 780.4124,
+          "end": 780.6937,
+          "alignmentScore": 0.7826
+        },
+        {
+          "word": "Simpson",
+          "start": 780.7741,
+          "end": 781.1358,
+          "alignmentScore": 0.923
+        },
+        {
+          "word": "realmente",
+          "start": 781.1961,
+          "end": 781.6583,
+          "alignmentScore": 0.9995
+        },
+        {
+          "word": "fue",
+          "start": 781.6985,
+          "end": 781.799,
+          "alignmentScore": 0.9961
+        },
+        {
+          "word": "el",
+          "start": 781.8794,
+          "end": 781.9397,
+          "alignmentScore": 0.9131
+        },
+        {
+          "word": "héroe.",
+          "start": 782.02,
+          "end": 782.2813,
+          "alignmentScore": 0.6633
+        },
+        {
+          "word": "Aseguró",
+          "start": 782.3617,
+          "end": 782.7435,
+          "alignmentScore": 0.9992
+        },
+        {
+          "word": "la",
+          "start": 782.8038,
+          "end": 782.844,
+          "alignmentScore": 0.9207
+        },
+        {
+          "word": "escotilla",
+          "start": 782.8842,
+          "end": 783.3062,
+          "alignmentScore": 0.9948
+        },
+        {
+          "word": "con",
+          "start": 783.3665,
+          "end": 783.487,
+          "alignmentScore": 0.9995
+        },
+        {
+          "word": "esta",
+          "start": 783.5272,
+          "end": 783.7081,
+          "alignmentScore": 0.9992
+        },
+        {
+          "word": "barra.",
+          "start": 783.7282,
+          "end": 784.0296,
+          "alignmentScore": 0.9959
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "medium",
+        "similarity": 0.528,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 286
+      }
+    },
+    {
+      "id": "voice-U-bJ1_qeNHc-11-27.62",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "U-bJ1_qeNHc",
+      "character": "Smithers",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 27.6224,
+      "end": 31.1195,
+      "words": [
+        {
+          "word": "mío,",
+          "start": 27.6224,
+          "end": 27.743,
+          "alignmentScore": 0.5432
+        },
+        {
+          "word": "es",
+          "start": 28.0846,
+          "end": 28.2052,
+          "alignmentScore": 0.5698
+        },
+        {
+          "word": "gas",
+          "start": 28.2856,
+          "end": 28.4464,
+          "alignmentScore": 0.6565
+        },
+        {
+          "word": "venenoso",
+          "start": 28.5067,
+          "end": 29.0896,
+          "alignmentScore": 0.7103
+        },
+        {
+          "word": "No",
+          "start": 29.2302,
+          "end": 29.2905,
+          "alignmentScore": 0.9925
+        },
+        {
+          "word": "te",
+          "start": 29.3508,
+          "end": 29.4111,
+          "alignmentScore": 0.9715
+        },
+        {
+          "word": "preocupes,",
+          "start": 29.4513,
+          "end": 29.9538,
+          "alignmentScore": 0.8266
+        },
+        {
+          "word": "el",
+          "start": 29.994,
+          "end": 30.0744,
+          "alignmentScore": 0.9091
+        },
+        {
+          "word": "vidrio",
+          "start": 30.1146,
+          "end": 30.3558,
+          "alignmentScore": 0.8887
+        },
+        {
+          "word": "nos",
+          "start": 30.396,
+          "end": 30.5166,
+          "alignmentScore": 0.9119
+        },
+        {
+          "word": "protege",
+          "start": 30.5567,
+          "end": 31.1195,
+          "alignmentScore": 0.792
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "medium",
+        "similarity": 0.5,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 11
+      }
+    },
+    {
+      "id": "voice-U-bJ1_qeNHc-22-55.21",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "U-bJ1_qeNHc",
+      "character": "Burns",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 55.2109,
+      "end": 60.4671,
+      "words": [
+        {
+          "word": "fabulosa",
+          "start": 55.2109,
+          "end": 55.7726,
+          "alignmentScore": 0.9549
+        },
+        {
+          "word": "idea",
+          "start": 55.8729,
+          "end": 56.2541,
+          "alignmentScore": 0.999
+        },
+        {
+          "word": "¿Desea",
+          "start": 56.555,
+          "end": 56.8359,
+          "alignmentScore": 0.7332
+        },
+        {
+          "word": "alguna",
+          "start": 56.8559,
+          "end": 57.1368,
+          "alignmentScore": 0.9457
+        },
+        {
+          "word": "otra",
+          "start": 57.2171,
+          "end": 57.4177,
+          "alignmentScore": 0.9515
+        },
+        {
+          "word": "cosa?",
+          "start": 57.4979,
+          "end": 57.8189,
+          "alignmentScore": 0.9994
+        },
+        {
+          "word": "¿Qué",
+          "start": 58.0396,
+          "end": 58.1198,
+          "alignmentScore": 0.9943
+        },
+        {
+          "word": "tal",
+          "start": 58.16,
+          "end": 58.2803,
+          "alignmentScore": 0.988
+        },
+        {
+          "word": "tapas",
+          "start": 58.3405,
+          "end": 58.5813,
+          "alignmentScore": 0.9946
+        },
+        {
+          "word": "de",
+          "start": 58.6013,
+          "end": 58.6615,
+          "alignmentScore": 0.9956
+        },
+        {
+          "word": "verdad",
+          "start": 58.6816,
+          "end": 59.0026,
+          "alignmentScore": 0.9957
+        },
+        {
+          "word": "en",
+          "start": 59.0226,
+          "end": 59.0828,
+          "alignmentScore": 0.9965
+        },
+        {
+          "word": "los",
+          "start": 59.1029,
+          "end": 59.2032,
+          "alignmentScore": 0.9939
+        },
+        {
+          "word": "recipientes",
+          "start": 59.2233,
+          "end": 59.7248,
+          "alignmentScore": 0.9924
+        },
+        {
+          "word": "radioactivos",
+          "start": 59.7649,
+          "end": 60.4671,
+          "alignmentScore": 0.9993
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.772,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 22
+      }
+    },
+    {
+      "id": "voice-U-bJ1_qeNHc-22-60.59",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "U-bJ1_qeNHc",
+      "character": "Burns",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 60.5875,
+      "end": 61.3899,
+      "words": [
+        {
+          "word": "mingitorios?",
+          "start": 60.5875,
+          "end": 61.3899,
+          "alignmentScore": 0.9153
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.772,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 22
+      }
+    },
+    {
+      "id": "voice-U-bJ1_qeNHc-26-68.86",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "U-bJ1_qeNHc",
+      "character": "Smithers",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 68.8609,
+      "end": 69.6844,
+      "words": [
+        {
+          "word": "dónde",
+          "start": 68.8609,
+          "end": 69.0617,
+          "alignmentScore": 0.9871
+        },
+        {
+          "word": "da",
+          "start": 69.1019,
+          "end": 69.1823,
+          "alignmentScore": 0.9609
+        },
+        {
+          "word": "ese",
+          "start": 69.2224,
+          "end": 69.363,
+          "alignmentScore": 0.8637
+        },
+        {
+          "word": "tubo,",
+          "start": 69.4434,
+          "end": 69.6844,
+          "alignmentScore": 0.737
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.72,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 26
+      }
+    },
+    {
+      "id": "voice-U-bJ1_qeNHc-26-70.35",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "U-bJ1_qeNHc",
+      "character": "Smithers",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 70.3473,
+      "end": 71.9543,
+      "words": [
+        {
+          "word": "No",
+          "start": 70.3473,
+          "end": 70.4477,
+          "alignmentScore": 0.9883
+        },
+        {
+          "word": "sé,",
+          "start": 70.5281,
+          "end": 70.6285,
+          "alignmentScore": 0.9946
+        },
+        {
+          "word": "señor,",
+          "start": 70.749,
+          "end": 71.0503,
+          "alignmentScore": 0.9874
+        },
+        {
+          "word": "ya",
+          "start": 71.0905,
+          "end": 71.1508,
+          "alignmentScore": 0.9865
+        },
+        {
+          "word": "estaba",
+          "start": 71.211,
+          "end": 71.4119,
+          "alignmentScore": 0.9617
+        },
+        {
+          "word": "aquí",
+          "start": 71.432,
+          "end": 71.5525,
+          "alignmentScore": 0.9318
+        },
+        {
+          "word": "cuando",
+          "start": 71.6128,
+          "end": 71.8137,
+          "alignmentScore": 0.9918
+        },
+        {
+          "word": "nos",
+          "start": 71.8337,
+          "end": 71.9543,
+          "alignmentScore": 0.9289
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.72,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 26
+      }
+    },
+    {
+      "id": "voice-U-bJ1_qeNHc-26-72.44",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "U-bJ1_qeNHc",
+      "character": "Smithers",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 72.4363,
+      "end": 73.2599,
+      "words": [
+        {
+          "word": "lucrativa",
+          "start": 72.4363,
+          "end": 72.8983,
+          "alignmentScore": 0.8111
+        },
+        {
+          "word": "Hebert",
+          "start": 72.9586,
+          "end": 73.2599,
+          "alignmentScore": 0.5599
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.72,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 26
+      }
+    },
+    {
+      "id": "voice-U-bJ1_qeNHc-113-325.54",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "U-bJ1_qeNHc",
+      "character": "Smithers",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 325.5387,
+      "end": 327.489,
+      "words": [
+        {
+          "word": "la",
+          "start": 325.5387,
+          "end": 325.599,
+          "alignmentScore": 0.9739
+        },
+        {
+          "word": "crisis",
+          "start": 325.6393,
+          "end": 325.9006,
+          "alignmentScore": 0.9139
+        },
+        {
+          "word": "económica",
+          "start": 325.961,
+          "end": 326.343,
+          "alignmentScore": 0.9992
+        },
+        {
+          "word": "nos",
+          "start": 326.3832,
+          "end": 326.4837,
+          "alignmentScore": 0.9966
+        },
+        {
+          "word": "está",
+          "start": 326.5239,
+          "end": 326.6446,
+          "alignmentScore": 0.9957
+        },
+        {
+          "word": "pegando",
+          "start": 326.6848,
+          "end": 326.9864,
+          "alignmentScore": 0.9963
+        },
+        {
+          "word": "muy",
+          "start": 327.0467,
+          "end": 327.1673,
+          "alignmentScore": 0.9983
+        },
+        {
+          "word": "duro",
+          "start": 327.2277,
+          "end": 327.489,
+          "alignmentScore": 0.9993
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.639,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 113
+      }
+    },
+    {
+      "id": "voice-U-bJ1_qeNHc-114-328.39",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "U-bJ1_qeNHc",
+      "character": "Burns",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 328.3907,
+      "end": 332.2385,
+      "words": [
+        {
+          "word": "Tiempos",
+          "start": 328.3907,
+          "end": 328.7715,
+          "alignmentScore": 0.9974
+        },
+        {
+          "word": "difíciles",
+          "start": 328.8116,
+          "end": 329.4729,
+          "alignmentScore": 0.9989
+        },
+        {
+          "word": "Yo",
+          "start": 329.513,
+          "end": 329.5531,
+          "alignmentScore": 0.9914
+        },
+        {
+          "word": "he",
+          "start": 329.5731,
+          "end": 329.6332,
+          "alignmentScore": 0.8397
+        },
+        {
+          "word": "sobrevivido",
+          "start": 329.6733,
+          "end": 330.2345,
+          "alignmentScore": 0.9971
+        },
+        {
+          "word": "12",
+          "start": 330.3146,
+          "end": 330.5752,
+          "alignmentScore": 0.8856
+        },
+        {
+          "word": "recesiones",
+          "start": 330.6553,
+          "end": 331.3768,
+          "alignmentScore": 0.9817
+        },
+        {
+          "word": "8",
+          "start": 331.5571,
+          "end": 331.7375,
+          "alignmentScore": 0.9139
+        },
+        {
+          "word": "pánicos",
+          "start": 331.7776,
+          "end": 332.2385,
+          "alignmentScore": 0.9965
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.824,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 114
+      }
+    },
+    {
+      "id": "voice-U-bJ1_qeNHc-114-332.56",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "U-bJ1_qeNHc",
+      "character": "Burns",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 332.5592,
+      "end": 337.3489,
+      "words": [
+        {
+          "word": "5",
+          "start": 332.5592,
+          "end": 332.7997,
+          "alignmentScore": 0.9401
+        },
+        {
+          "word": "años",
+          "start": 332.8397,
+          "end": 333.0201,
+          "alignmentScore": 0.9959
+        },
+        {
+          "word": "de",
+          "start": 333.0401,
+          "end": 333.1003,
+          "alignmentScore": 0.9653
+        },
+        {
+          "word": "austeridad",
+          "start": 333.1203,
+          "end": 333.7015,
+          "alignmentScore": 0.9958
+        },
+        {
+          "word": "Pasaremos",
+          "start": 333.8418,
+          "end": 334.3428,
+          "alignmentScore": 0.9986
+        },
+        {
+          "word": "esto",
+          "start": 334.4229,
+          "end": 334.7235,
+          "alignmentScore": 0.9964
+        },
+        {
+          "word": "Aún",
+          "start": 334.944,
+          "end": 335.1043,
+          "alignmentScore": 0.9948
+        },
+        {
+          "word": "así",
+          "start": 335.1644,
+          "end": 335.3047,
+          "alignmentScore": 0.9955
+        },
+        {
+          "word": "sería",
+          "start": 335.4049,
+          "end": 335.6655,
+          "alignmentScore": 0.9992
+        },
+        {
+          "word": "bueno",
+          "start": 335.7055,
+          "end": 335.8659,
+          "alignmentScore": 0.999
+        },
+        {
+          "word": "prescindir",
+          "start": 335.9059,
+          "end": 336.3669,
+          "alignmentScore": 0.9651
+        },
+        {
+          "word": "de",
+          "start": 336.407,
+          "end": 336.4671,
+          "alignmentScore": 0.9929
+        },
+        {
+          "word": "algunos",
+          "start": 336.4871,
+          "end": 336.7677,
+          "alignmentScore": 0.9988
+        },
+        {
+          "word": "empleados",
+          "start": 336.8078,
+          "end": 337.3489,
+          "alignmentScore": 0.9481
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.824,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 114
+      }
+    },
+    {
+      "id": "voice-U-bJ1_qeNHc-115-337.97",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "U-bJ1_qeNHc",
+      "character": "Burns",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 337.9718,
+      "end": 338.9567,
+      "words": [
+        {
+          "word": "bien",
+          "start": 337.9718,
+          "end": 338.3336,
+          "alignmentScore": 0.7892
+        },
+        {
+          "word": "Despida",
+          "start": 338.4542,
+          "end": 338.9567,
+          "alignmentScore": 0.6997
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.753,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 115
+      }
+    },
+    {
+      "id": "voice-U-bJ1_qeNHc-116-342.75",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "U-bJ1_qeNHc",
+      "character": "Burns",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 342.7531,
+      "end": 345.05,
+      "words": [
+        {
+          "word": "Conserve",
+          "start": 342.7531,
+          "end": 343.1158,
+          "alignmentScore": 0.8727
+        },
+        {
+          "word": "al",
+          "start": 343.1359,
+          "end": 343.2165,
+          "alignmentScore": 0.8051
+        },
+        {
+          "word": "intelectual",
+          "start": 343.2367,
+          "end": 343.9419,
+          "alignmentScore": 0.9675
+        },
+        {
+          "word": "Podría",
+          "start": 344.0224,
+          "end": 344.365,
+          "alignmentScore": 0.9189
+        },
+        {
+          "word": "sernos",
+          "start": 344.4254,
+          "end": 344.7276,
+          "alignmentScore": 0.9973
+        },
+        {
+          "word": "útil",
+          "start": 344.8284,
+          "end": 345.05,
+          "alignmentScore": 0.9989
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.786,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 116
+      }
+    },
+    {
+      "id": "voice-U-bJ1_qeNHc-161-540.17",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "U-bJ1_qeNHc",
+      "character": "Marge",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 540.1725,
+      "end": 542.45,
+      "words": [
+        {
+          "word": "eso",
+          "start": 540.1725,
+          "end": 540.3539,
+          "alignmentScore": 0.9789
+        },
+        {
+          "word": "es",
+          "start": 540.4143,
+          "end": 540.4748,
+          "alignmentScore": 0.9289
+        },
+        {
+          "word": "cierto",
+          "start": 540.5353,
+          "end": 540.9787,
+          "alignmentScore": 0.9518
+        },
+        {
+          "word": "Pero",
+          "start": 541.1802,
+          "end": 541.3616,
+          "alignmentScore": 0.9664
+        },
+        {
+          "word": "también",
+          "start": 541.4019,
+          "end": 541.7647,
+          "alignmentScore": 0.9375
+        },
+        {
+          "word": "son",
+          "start": 541.805,
+          "end": 541.926,
+          "alignmentScore": 0.9001
+        },
+        {
+          "word": "importantes",
+          "start": 541.9864,
+          "end": 542.45,
+          "alignmentScore": 0.5904
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.825,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 161
+      }
+    },
+    {
+      "id": "voice-U-bJ1_qeNHc-222-666.91",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "U-bJ1_qeNHc",
+      "character": "Marge",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 666.9124,
+      "end": 668.989,
+      "words": [
+        {
+          "word": "era",
+          "start": 666.9124,
+          "end": 667.0334,
+          "alignmentScore": 0.9712
+        },
+        {
+          "word": "el",
+          "start": 667.0939,
+          "end": 667.1544,
+          "alignmentScore": 0.9274
+        },
+        {
+          "word": "objeto",
+          "start": 667.2148,
+          "end": 667.5576,
+          "alignmentScore": 0.9873
+        },
+        {
+          "word": "atrapar",
+          "start": 667.5777,
+          "end": 667.9003,
+          "alignmentScore": 0.8443
+        },
+        {
+          "word": "al",
+          "start": 667.9205,
+          "end": 668.0213,
+          "alignmentScore": 0.9787
+        },
+        {
+          "word": "ladrón,",
+          "start": 668.0415,
+          "end": 668.4044,
+          "alignmentScore": 0.8199
+        },
+        {
+          "word": "el",
+          "start": 668.4648,
+          "end": 668.5656,
+          "alignmentScore": 0.9777
+        },
+        {
+          "word": "gato",
+          "start": 668.6261,
+          "end": 668.989,
+          "alignmentScore": 0.9906
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.605,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 222
+      }
+    },
+    {
+      "id": "voice-U-bJ1_qeNHc-297-826.89",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "U-bJ1_qeNHc",
+      "character": "Marge",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 826.8939,
+      "end": 827.7606,
+      "words": [
+        {
+          "word": "que",
+          "start": 826.8939,
+          "end": 826.9544,
+          "alignmentScore": 0.939
+        },
+        {
+          "word": "aprendiste",
+          "start": 826.9947,
+          "end": 827.4986,
+          "alignmentScore": 0.9754
+        },
+        {
+          "word": "algo",
+          "start": 827.5994,
+          "end": 827.7606,
+          "alignmentScore": 0.7418
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "medium",
+        "similarity": 0.531,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 297
+      }
+    },
+    {
+      "id": "voice-U-bJ1_qeNHc-297-827.88",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "U-bJ1_qeNHc",
+      "character": "Marge",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 827.8816,
+      "end": 828.97,
+      "words": [
+        {
+          "word": "excursión",
+          "start": 827.8816,
+          "end": 828.3653,
+          "alignmentScore": 0.9098
+        },
+        {
+          "word": "de",
+          "start": 828.4056,
+          "end": 828.4661,
+          "alignmentScore": 0.9811
+        },
+        {
+          "word": "la",
+          "start": 828.5064,
+          "end": 828.5669,
+          "alignmentScore": 0.9271
+        },
+        {
+          "word": "escuela",
+          "start": 828.6273,
+          "end": 828.97,
+          "alignmentScore": 0.8262
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "medium",
+        "similarity": 0.531,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 297
+      }
     }
   ],
   "visuals": [
@@ -125702,10 +127364,10 @@
     }
   ],
   "summary": {
-    "words": 9604,
+    "words": 9790,
     "curatedWords": 100,
-    "inferredWords": 9504,
-    "segments": 1237,
+    "inferredWords": 9690,
+    "segments": 1263,
     "characters": 65,
     "sources": 8,
     "characterNames": [

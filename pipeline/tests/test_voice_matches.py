@@ -16,8 +16,13 @@ def turn(i, emb):
 class VoiceMatchTests(unittest.TestCase):
     def test_keeps_closest_voice_above_threshold(self):
         turns = [turn(0, [1, .1, 0]), turn(1, [.1, 1, 0]), turn(2, [.3, 0, 1])]
-        kept = vm.matching_turns(turns, PRINTS, 'Homero', .4)
-        self.assertEqual([ref['turn_index'] for ref, _ in kept], [0])
+        kept = vm.matching_turns(turns, PRINTS, ['Homero'], .4)
+        self.assertEqual([ref['turn_index'] for ref, _, _ in kept], [0])
+
+    def test_margin_drops_turns_between_two_voices(self):
+        turns = [turn(0, [1, .9, 0]), turn(1, [1, .1, 0])]
+        kept = vm.matching_turns(turns, PRINTS, ['Homero', 'Bart'], .4, margin=.1)
+        self.assertEqual([(ref['turn_index'], ch) for ref, _, ch in kept], [(1, 'Homero')])
 
     def test_unaligned_word_splits_the_line(self):
         words = [{'word': w, 'start': i, 'end': i + .5} for i, w in enumerate('a b c d'.split())]
