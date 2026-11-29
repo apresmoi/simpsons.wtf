@@ -24,7 +24,7 @@ function fail(msg) { const e = new Error(msg); e.code = 'STORY_INVALID'; throw e
 const byteLength = (s) => (typeof TextEncoder !== 'undefined' ? new TextEncoder().encode(s).length : s.length * 3);
 
 // Atribución de personaje inferida (no revisada por una persona). Se conserva tal cual para no presentarla como verificada.
-export const ATTRIBUTION_METHODS = ['dialogue_inference'];
+export const ATTRIBUTION_METHODS = ['dialogue_inference', 'voice_match'];
 export const ATTRIBUTION_CONFIDENCE = ['high', 'medium'];
 const ORIGIN_RE = /^[a-z][a-z0-9_]{0,39}$/;
 function checkAttribution(a, at) {

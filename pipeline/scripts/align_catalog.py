@@ -28,6 +28,36 @@ def groups(words):
         group.append(w)
     if group:yield group
 
+def align_group(model, alphabet, pcm, rate, duration, group, context=.15):
+    """Force-align one run of transcript words; returns accepted words and rejections with reasons."""
+    lo=max(0,group[0]['start']-context); hi=min(duration,group[-1]['end']+context)
+    result={'words':[],'rejected':[]}
+    try:
+        texts=[normalized(w['word'],alphabet) for w in group];target=''.join(texts)
+        waveform=torch.from_numpy(pcm[round(lo*rate):round(hi*rate)]).float().unsqueeze(0)/32768
+        with torch.inference_mode():
+            emission,_=model(waveform.to(next(model.parameters()).device))
+            emission=emission.cpu()
+            paths,scores=torchaudio.functional.forced_align(emission,torch.tensor([[alphabet[c] for c in target]],dtype=torch.int32),blank=0)
+            spans=torchaudio.functional.merge_tokens(paths[0],scores[0].exp())
+        if len(spans)!=len(target):raise ValueError('incomplete alignment')
+        ratio=waveform.shape[1]/rate/emission.shape[1];cursor=0
+        for original,text in zip(group,texts):
+            ts=spans[cursor:cursor+len(text)];cursor+=len(text)
+            a=lo+ts[0].start*ratio;b=lo+ts[-1].end*ratio
+            score=sum(float(t.score)*(t.end-t.start) for t in ts)/sum(t.end-t.start for t in ts)
+            reason=None
+            if not (math.isfinite(a) and math.isfinite(b) and 0<=a<b<=duration):reason='invalid_bounds'
+            elif score<.5:reason='low_acoustic_score'
+            elif b-a<.035:reason='very_short'
+            elif max(abs(a-original['start']),abs(b-original['end']))>.75:reason='large_shift'
+            item={'word':original['word'],'original_start':original['start'],'original_end':original['end'],'start':round(a,4),'end':round(b,4),'score':round(score,4)}
+            if reason:result['rejected'].append({**item,'reason':reason})
+            else:result['words'].append(item)
+    except (ValueError,RuntimeError) as e:
+        result['rejected']=[{'word':w['word'],'original_start':w['start'],'original_end':w['end'],'reason':str(e)} for w in group]
+    return result
+
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--limit',type=int);ap.add_argument('--retry-numbers',action='store_true')
     ap.add_argument('--root', type=Path, default=ROOT)
@@ -71,32 +101,7 @@ def main():
             retry = args.retry_numbers and cached and any(x.get('reason')=='numeric transcription needs spoken form' for x in cached['rejected'])
             if cached is not None and not retry: result=cached
             else:
-                lo=max(0,group[0]['start']-args.context_seconds); hi=min(duration,group[-1]['end']+args.context_seconds)
-                result={'words':[],'rejected':[]}
-                try:
-                    texts=[normalized(w['word'],alphabet) for w in group];target=''.join(texts)
-                    waveform=torch.from_numpy(pcm[round(lo*rate):round(hi*rate)]).float().unsqueeze(0)/32768
-                    with torch.inference_mode():
-                        emission,_=model(waveform.to(args.device))
-                        emission=emission.cpu()
-                        paths,scores=torchaudio.functional.forced_align(emission,torch.tensor([[alphabet[c] for c in target]],dtype=torch.int32),blank=0)
-                        spans=torchaudio.functional.merge_tokens(paths[0],scores[0].exp())
-                    if len(spans)!=len(target):raise ValueError('incomplete alignment')
-                    ratio=waveform.shape[1]/rate/emission.shape[1];cursor=0
-                    for original,text in zip(group,texts):
-                        ts=spans[cursor:cursor+len(text)];cursor+=len(text)
-                        a=lo+ts[0].start*ratio;b=lo+ts[-1].end*ratio
-                        score=sum(float(t.score)*(t.end-t.start) for t in ts)/sum(t.end-t.start for t in ts)
-                        reason=None
-                        if not (math.isfinite(a) and math.isfinite(b) and 0<=a<b<=duration):reason='invalid_bounds'
-                        elif score<.5:reason='low_acoustic_score'
-                        elif b-a<.035:reason='very_short'
-                        elif max(abs(a-original['start']),abs(b-original['end']))>.75:reason='large_shift'
-                        item={'word':original['word'],'original_start':original['start'],'original_end':original['end'],'start':round(a,4),'end':round(b,4),'score':round(score,4)}
-                        if reason:result['rejected'].append({**item,'reason':reason})
-                        else:result['words'].append(item)
-                except (ValueError,RuntimeError) as e:
-                    result['rejected']=[{'word':w['word'],'original_start':w['start'],'original_end':w['end'],'reason':str(e)} for w in group]
+                result=align_group(model,alphabet,pcm,rate,duration,group,args.context_seconds)
                 tmp=checkpoint.with_suffix('.tmp');tmp.write_text(json.dumps(result,ensure_ascii=False));tmp.replace(checkpoint)
             aligned.extend(result['words']);rejects.extend(result['rejected'])
             if i%10==0 or i==len(batches)-1:print(json.dumps({'video':video,'batches':f'{i+1}/{len(batches)}','accepted':len(aligned),'rejected':len(rejects)}),flush=True)
