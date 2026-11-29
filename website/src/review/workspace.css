@@ -52,3 +52,6 @@ body:has(.review-workspace) { height: auto; min-height: 100dvh; overflow-x: hidd
   .label-progress { grid-column: 2; position: static; max-height: none; padding: 0 20px 40px; max-width: 620px; justify-self: center; width: 100%; }
 }
 @media (max-width: 800px) { .label-layout { grid-template-columns: minmax(0, 1fr); } .label-progress { grid-column: 1; } }
+.lp-phrases { margin: 0 0 8px; color: var(--dim); }
+.lp-phrases b { color: var(--txt); font-size: 18px; margin-right: 4px; }
+.pr-impact { margin: -16px 0 12px; color: var(--accent); font-size: 12px; }

@@ -2,13 +2,14 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import '../review/review.css';
 import { AudioCutTimeline } from './AudioCutTimeline';
 import { clipMemory, heardAsSomeoneElse } from '../review/clip-memory.mjs';
-import { BLEND_MAX, normalizeBlend } from '../playback/blend.mjs';
+import { BLEND_MAX, DEFAULT_BLEND, normalizeBlend } from '../playback/blend.mjs';
 
 type Blend = {overlap: number; fade: number};
 const BLEND_KEY = 'simpsons.wtf:label-blend';
 const NO_BLEND: Blend = {overlap: 0, fade: 0};
 const PRESETS: [string, Blend][] = [['Hard cut', NO_BLEND], ['Soft edges', {overlap: 0, fade: .02}], ['Crossfade', {overlap: .05, fade: .05}], ['Long blend', {overlap: .1, fade: .1}]];
-const lastBlend = (): Blend => { try { return normalizeBlend(JSON.parse(localStorage.getItem(BLEND_KEY) || 'null')) ?? NO_BLEND; } catch { return NO_BLEND; } };
+// Unlabeled joins play with the editor's default blend, so that is what a new pair starts from.
+const lastBlend = (): Blend => { try { const saved = localStorage.getItem(BLEND_KEY); return saved ? normalizeBlend(JSON.parse(saved)) ?? NO_BLEND : {...DEFAULT_BLEND}; } catch { return {...DEFAULT_BLEND}; } };
 const ms = (s: number) => Math.round(s * 1000);
 type Mode = 'audio' | 'audiovisual';
 type Part = 'pair' | 'left' | 'middle' | 'right';
@@ -70,6 +71,7 @@ export function PairReview({allReviews=[],characters=[],wordTrials,queueKey,queu
     {!pair?<div className="pr-complete"><h2>{queue.length?'All done for now':'No clips to label yet'}</h2><p>{reviews.length} labels saved in this browser.</p></div>:<>
       <div className="pr-listen"><div className="pr-caption"><span>{pair.character}</span></div>
       <p className="pr-subtitle">{pair.targetText}</p>
+      {pair.uses>0 && <p className="pr-impact">Used in {pair.uses} phrase{pair.uses===1?'':'s'}{pair.completes>0 && ` · finishes ${pair.completes}`}</p>}
       <h2>{parts.map((part,i)=><span key={part}>{i>0 && <span className="pr-join"> / </span>}{texts[part]??words(pair[part])}</span>)}</h2>
       {preview}
 

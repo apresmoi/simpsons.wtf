@@ -12,7 +12,6 @@ async function syncLabels(): Promise<any[]> {
   localStorage.setItem(REVIEW_STORAGE_KEY, JSON.stringify(merged));
   return merged;
 }
-import { buildComposerQueue } from '../review/composer-queue.mjs';
 import { clipMemory } from '../review/clip-memory.mjs';
 import { LabelProgress } from './LabelProgress';
 import { stories } from '../editor/store.mjs';
@@ -49,12 +48,14 @@ export function ReviewWorkspace({ mode = 'audio', onClose }: { mode?: Mode; onCl
   return <ReviewQueues dataset={dataset} mode={mode} onClose={onClose}/>;
 }
 const CHOSEN_KEY = 'simpsons.wtf:label-characters';
-/** Re-voice every line for each chosen character, interleaved so no single character fills the queue. */
+// "Everyone" ranks the voices with enough material to build phrases from.
+const MAIN_VOICE_WORDS = 150;
+/** Your own lines first, then every catalog line re-voiced for each chosen character. */
 function targetsFor(dataset:any, chosen:string[]) {
-  if (!chosen.length) return dataset.targets;
-  const lines = [...dataset.targets, ...dataset.segments.map((s:any) => ({character: s.character, text: (s.words || []).map((w:any) => w.word).join(' ')}))
-    .filter((t:any) => { const n = t.text.split(/\s+/).length; return n >= 3 && n <= 9; })];
-  return lines.flatMap((line:any) => chosen.filter(c => c !== line.character).map(character => ({character, text: line.text})));
+  const voices = chosen.length ? chosen : dataset.characters.filter((c:string) => dataset.words.get(c) >= MAIN_VOICE_WORDS);
+  const lines = [...new Set(dataset.segments.map((s:any) => (s.words || []).map((w:any) => w.word).join(' ')))]
+    .filter((text:any) => text.split(/\s+/).length >= 3);
+  return [...dataset.targets.filter((t:any) => voices.includes(t.character)), ...lines.flatMap((text:any) => voices.map((character:string) => ({character, text})))];
 }
 function ReviewQueues({dataset,mode,onClose}: {dataset:any;mode:Mode;onClose:()=>void}) {
   const [wordTrials,setWordTrials] = useState(false);
@@ -64,7 +65,16 @@ function ReviewQueues({dataset,mode,onClose}: {dataset:any;mode:Mode;onClose:()=
     try { localStorage.setItem(CHOSEN_KEY, JSON.stringify(next)); } catch {}
     return next;
   });
-  const pairs = useMemo(() => buildComposerQueue({segments: dataset.segments, targets: targetsFor(dataset, chosen), reviews: dataset.reviews}), [dataset, chosen]);
+  // Labels that finish the most phrases come first; ranked in a worker since it plans thousands of phrases.
+  const [ranked,setRanked] = useState<any>(null);
+  useEffect(() => {
+    setRanked(null);
+    const worker = new Worker(new URL('../review/queue-worker.mjs', import.meta.url), {type: 'module'});
+    worker.onmessage = (e) => setRanked(e.data);
+    let reviews = dataset.reviews; try { reviews = loadReviews(localStorage); } catch {}
+    worker.postMessage({segments: dataset.segments, targets: targetsFor(dataset, chosen), reviews});
+    return () => worker.terminate();
+  }, [dataset, chosen]);
   const active = mode === 'audio' && wordTrials;
   const [filter,setFilter] = useState('');
   const visible = dataset.characters.filter((c:string) => c.toLowerCase().includes(filter.trim().toLowerCase()));
@@ -79,8 +89,9 @@ function ReviewQueues({dataset,mode,onClose}: {dataset:any;mode:Mode;onClose:()=
         </button>)}
       </div>
     </aside>}
-    <LoadedReview key={`${dataset.id}:${mode}:${active}:${chosen.join(',')}`} dataset={{...dataset, id: `${dataset.id}:${chosen.join(',')}`, pairs, chosen}} mode={mode} onClose={onClose}
+    {ranked || active ? <LoadedReview key={`${dataset.id}:${mode}:${active}:${chosen.join(',')}`} dataset={{...dataset, id: `${dataset.id}:${chosen.join(',')}`, pairs: ranked?.queue ?? [], phrases: ranked?.phrases, chosen}} mode={mode} onClose={onClose}
       wordTrials={active} onToggle={() => setWordTrials(value=>!value)}/>
+      : <main className="review-workspace"><p className="review-status" role="status">Finding the labels that unlock the most phrases…</p></main>}
   </div>;
 }
 function LoadedReview({dataset,mode,onClose,wordTrials,onToggle}: {dataset:any;mode:Mode;onClose:()=>void;wordTrials:boolean;onToggle:()=>void}) {
@@ -185,7 +196,7 @@ function LoadedReview({dataset,mode,onClose,wordTrials,onToggle}: {dataset:any;m
       </footer>
     </div>
   </main>
-  {!wordTrials && <LabelProgress segments={dataset.segments} reviews={reviews} queue={queue} memory={memory} mode={mode}
+  {!wordTrials && <LabelProgress segments={dataset.segments} reviews={reviews} queue={queue} memory={memory} mode={mode} phrases={dataset.phrases}
     characters={dataset.chosen?.length ? dataset.chosen : dataset.characters.slice(0, 8)} />}
   </>;
 }
