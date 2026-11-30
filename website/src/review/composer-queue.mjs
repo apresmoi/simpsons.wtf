@@ -10,6 +10,18 @@ import { pairId } from './pairs.mjs';
 const KEEP = ['type', 'videoId', 'sourceId', 'character', 'text', 'start', 'end', 'srcStart', 'srcEnd', 'srcFrom', 'srcTo', 'words', 'kind'];
 const pick = (clip) => Object.fromEntries(KEEP.filter((k) => clip[k] !== undefined).map((k) => [k, clip[k]]));
 const spanKey = (c) => `${c.sourceId}#${c.srcFrom}-${c.srcTo}`;
+/** Until a voice has this many good labels, its queue only joins pieces of 2+ words: each label then
+ * checks more of that voice at once, and short words like "por" or "que" wait until the voice is known. */
+export const WARMUP_LABELS = 30;
+const windows = (run) => {
+  const w = run.split(/\s+/);
+  if (w.length <= 6) return [run];
+  const out = [];
+  for (let n = 4; n <= 6; n++) for (let i = 0; i + n <= w.length; i++) out.push(w.slice(i, i + n).join(' '));
+  return out;
+};
+// Words lifted from one place need no label, so a warm-up phrase must join at least two pieces.
+const chunky = (plan) => plan.clips.length > 1 && plan.clips.every((c) => c.srcTo - c.srcFrom >= 2);
 
 /** The parts of a line a character can already say: runs of 2+ known words between missing ones. */
 export function sayableRuns(text, known) {
@@ -72,15 +84,25 @@ export function buildComposerQueue({ segments, targets, reviews = [], limit = 40
     if (!vocab.has(key)) vocab.set(key, new Set());
     for (const w of seg.words || []) vocab.get(key).add(tokenize(w.word)[0]?.norm);
   }
+  const goodLabels = new Map();
+  for (const r of reviews) if (r.verdict === 'good' && r.left?.character) {
+    const key = normalizeName(r.left.character);
+    goodLabels.set(key, (goodLabels.get(key) || 0) + 1);
+  }
   const phrases = [], items = new Map(), seen = new Set();
   for (const { character, text } of targets) {
+    const warmup = (goodLabels.get(normalizeName(character || '')) || 0) < WARMUP_LABELS;
     const known = vocab.get(normalizeName(character || ''));
     if (!known || !text?.trim()) continue;
-    for (const run of sayableRuns(text, known)) {
+    // A new voice learns from short phrases: every 4 to 6 word window of what it can say.
+    const runs = sayableRuns(text, known);
+    for (const run of warmup ? runs.flatMap(windows) : runs) {
       const line = `${normalizeName(character)}\0${run.toLowerCase()}`;
       if (seen.has(line)) continue;
       seen.add(line);
-      const plan = findPlans(run, character, labels.segments, 'youtube', { limit: 1, joinPolicy })[0];
+      const plan = warmup
+        ? findPlans(run, character, labels.segments, 'youtube', { limit: 12, joinPolicy }).find(chunky)
+        : findPlans(run, character, labels.segments, 'youtube', { limit: 1, joinPolicy })[0];
       if (!plan) continue;
       const scene = composeScene([{ id: 'q', character, text: run, take: plan.id }], { segments: labels.segments, kind: 'youtube', joinPolicy });
       const clips = scene.clips.filter((c) => c.type === 'dialogue'), joins = new Set();

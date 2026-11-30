@@ -29,3 +29,13 @@ test('ranking finishes more phrases early than plain order on a mixed set', () =
   assert.equal(ranked.at(-1), 60);
   assert.ok(area(ranked) > area(plain), JSON.stringify({ ranked, plain }));
 });
+
+test('a voice with few good labels only gets joins between pieces of 2+ words', async () => {
+  const { buildComposerQueue } = await import('../src/review/composer-queue.mjs');
+  const words = (list, t0) => list.split(' ').map((word, i) => ({ word, start: t0 + i * .5, end: t0 + i * .5 + .4 }));
+  const seg = (id, text, t0) => ({ id, kind: 'youtube', videoId: 'v', character: 'Moe', start: t0, end: t0 + 5, words: words(text, t0) });
+  const segments = [seg('a', 'que hay de nuevo', 0), seg('b', 'por favor', 10), seg('c', 'que', 20), seg('d', 'hay', 30)];
+  const { queue } = buildComposerQueue({ segments, targets: [{ character: 'Moe', text: 'que hay por favor' }, { character: 'Moe', text: 'hay que' }] });
+  assert.ok(queue.length > 0);
+  for (const item of queue) for (const c of [item.left, item.right]) assert.ok(c.srcTo - c.srcFrom >= 2, JSON.stringify(item));
+});
