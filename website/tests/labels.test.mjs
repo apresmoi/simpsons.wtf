@@ -133,3 +133,12 @@ test('a saved take whose join was later labeled bad falls back to an allowed tak
   assert.equal(scene.playable, true, scene.errors.join());
   assert.notEqual(scene.clips.map((c) => c.sourceId).join('+'), 'a+b');
 });
+
+test('a word only heard as another voice is marked missing while typing, not failed at play time', () => {
+  const one = [seg('a', 'aaaaaaaaaaa', [['x', 0, .5], ['hola', 1, 2], ['y', 2.5, 3]]), seg('b', 'bbbbbbbbbbb', [['x', 0, .5], ['mundo', 1, 2], ['y', 2.5, 3]])];
+  const labels = applyLabels(one, [review(cut('a'), cut('b', { characterCorrect: false }), 'bad', { problemSide: 'right' })]);
+  const scene = composeScene([{ id: 's', character: 'Homer', text: 'hola mundo' }],
+    { segments: labels.segments, kind: 'youtube', joinPolicy: createJoinPolicy({ labels }) });
+  assert.deepEqual(scene.missing.map((m) => m.word), ['mundo']);
+  assert.equal(scene.clips.some((c) => c.sourceId === 'b'), false);
+});

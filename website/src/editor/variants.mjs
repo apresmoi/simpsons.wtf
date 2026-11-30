@@ -25,7 +25,8 @@ function prepare(seg, kind, key) {
       if (w.start < prev - 1e-6) return null;
       prev = w.start;
     }
-    words.push({ word: w.word, norm, start: w.start, end: w.end, alignmentScore: w.alignmentScore });
+    // A word labeled as another voice keeps its place (so spans cannot bridge it) but never matches.
+    words.push({ word: w.word, norm: w.ruledOut ? null : norm, start: w.start, end: w.end, alignmentScore: w.alignmentScore });
   }
   if (atomic && timeError(seg.start, seg.end)) return null;
   return { seg, id: seg.id, atomic, words };

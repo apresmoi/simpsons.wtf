@@ -108,7 +108,7 @@ export function resolvePlan(planId, text, character, segments, kind) {
     if (!(L > 0) || to > seg.words.length) return null;
     if (seg.atomic && (j !== 0 || L !== seg.words.length)) return null;
     const span = seg.words.slice(j, to);
-    for (let q = 0; q < L; q++) if (normalizeWord(span[q].word) !== tokens[tok + q]?.norm) return null;
+    for (let q = 0; q < L; q++) if (span[q].ruledOut || normalizeWord(span[q].word) !== tokens[tok + q]?.norm) return null;
     clips.push({
       id: `c${clips.length + 1}`, character: seg.character, kind: seg.kind, sourceId: seg.id, sourceLabel: seg.label ?? null,
       videoId: seg.videoId ?? null, text: span.map((w) => w.word).join(' '),

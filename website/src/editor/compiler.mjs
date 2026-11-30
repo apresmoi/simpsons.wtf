@@ -132,6 +132,8 @@ export function parseDialogue(text) {
   return { lines, errors };
 }
 
+// Words labeled as another voice never match; segments without a stored norm get one computed.
+const wordNorm = (w) => w.ruledOut ? null : w.norm ?? normalizeWord(w.word);
 function bestMatch(tokens, i, cands) {
   let best = null;
   for (const seg of cands) {
@@ -139,7 +141,7 @@ function bestMatch(tokens, i, cands) {
     for (let j = 0; j < W.length; j++) {
       if (seg.atomic && j > 0) break;
       let L = 0;
-      while (i + L < tokens.length && j + L < W.length && W[j + L].norm === tokens[i + L].norm) L++;
+      while (i + L < tokens.length && j + L < W.length && wordNorm(W[j + L]) === tokens[i + L].norm) L++;
       if (seg.atomic && L !== W.length) L = 0;
       if (L > 0 && (!best || L > best.L)) best = { seg, j, L };
     }

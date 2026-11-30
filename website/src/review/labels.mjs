@@ -101,8 +101,15 @@ export function applyLabels(segments = [], reviews = []) {
     addVerdict(review, spans);
   }
   const unknown = { audio: 'unknown', audiovisual: 'unknown' };
+  // Words heard as another voice can no longer be matched for this character, so the editor marks them
+  // missing while typing instead of failing at play time.
+  const marked = !wrong.size ? corrected : corrected.map((seg) => {
+    const ranges = wrong.get(seg.id);
+    if (!ranges) return seg;
+    return { ...seg, words: seg.words.map((w, i) => ranges.some(([from, to]) => i >= from && i < to) ? { ...w, norm: null, ruledOut: true } : w) };
+  });
   return {
-    segments: reassigned.length ? [...corrected, ...reassigned] : corrected,
+    segments: reassigned.length ? [...marked, ...reassigned] : marked,
     stats,
     pairVerdicts(left, right) {
       const a = spanOf(left, byId), b = spanOf(right, byId);

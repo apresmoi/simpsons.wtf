@@ -20,8 +20,11 @@ const labelStore = {
           let body = "";
           for await (const chunk of req) body += chunk;
           merged = mergeReviews(saved, JSON.parse(body));
-          if (merged.length !== saved.length)
+          if (merged.length !== saved.length) {
             await writeFile(LABELS, `[\n${merged.map((r) => JSON.stringify(r)).join(",\n")}\n]\n`);
+            // The file is not watched (no reload mid-review), so drop the cached module: the next page load gets every label.
+            for (const mod of server.moduleGraph.getModulesByFile(LABELS) || []) server.moduleGraph.invalidateModule(mod);
+          }
         }
         res.setHeader("content-type", "application/json");
         res.end(JSON.stringify(merged));

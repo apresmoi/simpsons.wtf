@@ -100,7 +100,7 @@ export function buildComposerQueue({ segments, targets, reviews = [], limit = 40
     if (seg.kind !== 'youtube') continue;
     const key = normalizeName(seg.character);
     if (!vocab.has(key)) vocab.set(key, new Set());
-    for (const w of seg.words || []) vocab.get(key).add(tokenize(w.word)[0]?.norm);
+    for (const w of seg.words || []) if (!w.ruledOut) vocab.get(key).add(tokenize(w.word)[0]?.norm);
   }
   const bridges = bridgeCounts(segments);
   const bridgeOf = (left, right) => bridges.get(`${normOf(left.text.split(/\s+/).at(-1))} ${normOf(right.text.split(/\s+/)[0])}`) || 0;
