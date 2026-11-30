@@ -30,26 +30,21 @@ test('ranking finishes more phrases early than plain order on a mixed set', () =
   assert.ok(area(ranked) > area(plain), JSON.stringify({ ranked, plain }));
 });
 
-test('a voice with few good labels only gets joins between pieces of 2+ words', async () => {
+test('every join pairs two real pieces of the phrase, 2+ words each, never a lone "que" or "le"', async () => {
   const { buildComposerQueue } = await import('../src/review/composer-queue.mjs');
-  const words = (list, t0) => list.split(' ').map((word, i) => ({ word, start: t0 + i * .5, end: t0 + i * .5 + .4 }));
-  const seg = (id, text, t0) => ({ id, kind: 'youtube', videoId: 'v', character: 'Moe', start: t0, end: t0 + 5, words: words(text, t0) });
-  const segments = [seg('a', 'que hay de nuevo', 0), seg('b', 'por favor', 10), seg('c', 'que', 20), seg('d', 'hay', 30)];
-  const { queue } = buildComposerQueue({ segments, targets: [{ character: 'Moe', text: 'que hay por favor' }, { character: 'Moe', text: 'hay que' }] });
-  assert.ok(queue.length > 0);
-  for (const item of queue) for (const c of [item.left, item.right]) assert.ok(c.srcTo - c.srcFrom >= 2, JSON.stringify(item));
-});
-
-test('every queued side has 2 or 3 words, widened from its source with the padding kept', async () => {
-  const { buildComposerQueue, widen } = await import('../src/review/composer-queue.mjs');
   const words = (list, t0) => list.split(' ').map((word, i) => ({ word, start: t0 + i, end: t0 + i + .8 }));
   const seg = (id, text, t0) => ({ id, kind: 'youtube', videoId: 'v', character: 'Moe', start: t0, end: t0 + 9, words: words(text, t0) });
-  const a = seg('a', 'yo digo que', 0);
-  const w = widen({ sourceId: 'a', srcFrom: 2, srcTo: 3, start: 1.9, end: 2.9, srcStart: 2, srcEnd: 2.8, text: 'que' }, a, 'left');
-  assert.deepEqual([w.srcFrom, w.srcTo, w.text, +w.start.toFixed(3), w.end, w.srcStart], [0, 3, 'yo digo que', -.1, 2.9, 0]);
-  const segments = [a, seg('b', 'le dije', 20), seg('c', 'que', 40), seg('d', 'le', 50)];
-  const { queue } = buildComposerQueue({ segments, reviews: Array.from({ length: 40 }, () => ({ verdict: 'good', left: { character: 'Moe' } })),
-    targets: [{ character: 'Moe', text: 'que le dije yo' }, { character: 'Moe', text: 'le que' }] });
-  assert.ok(queue.length > 0);
-  for (const item of queue) for (const c of [item.left, item.right]) assert.ok(c.srcTo - c.srcFrom >= 2, JSON.stringify(item));
+  const segments = [seg('a', 'que hay del limonero', 0), seg('b', 'por favor', 10), seg('c', 'que', 20), seg('d', 'hay', 30), seg('e', 'le dije', 40)];
+  const { queue } = buildComposerQueue({ segments, targets: [{ character: 'Moe', text: 'que hay por favor' }, { character: 'Moe', text: 'hay que le dije' }] });
+  assert.deepEqual(queue.map((q) => q.targetText), ['que hay por favor']);
+  assert.deepEqual([queue[0].left.text, queue[0].right.text], ['que hay', 'por favor']);
+});
+
+test('a join never crosses the end of a sentence', async () => {
+  const { buildComposerQueue } = await import('../src/review/composer-queue.mjs');
+  const words = (list, t0) => list.split(' ').map((word, i) => ({ word, start: t0 + i, end: t0 + i + .8 }));
+  const seg = (id, text, t0) => ({ id, kind: 'youtube', videoId: 'v', character: 'Moe', start: t0, end: t0 + 9, words: words(text, t0) });
+  const segments = [seg('a', 'sean así.', 0), seg('b', 'hay un', 10)];
+  const { queue } = buildComposerQueue({ segments, targets: [{ character: 'Moe', text: 'sean así. hay un' }] });
+  assert.deepEqual(queue, []);
 });
