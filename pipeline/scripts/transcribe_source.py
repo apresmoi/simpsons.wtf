@@ -17,6 +17,7 @@ only source_id is now taken from the command line and a "provenance" block is ad
 import hashlib
 import json
 import math
+import os
 import re
 import sys
 import time
@@ -80,7 +81,8 @@ def main(argv):
     raw_turns = json.loads(diarization.read_text())['diarization']
 
     started = time.monotonic()
-    model = WhisperModel('large-v3', device='cuda', compute_type='float16')
+    # GPU by default; WHISPER_DEVICE=cpu WHISPER_COMPUTE=int8 runs the same model on a laptop.
+    model = WhisperModel('large-v3', device=os.environ.get('WHISPER_DEVICE', 'cuda'), compute_type=os.environ.get('WHISPER_COMPUTE', 'float16'))
     segments, info = model.transcribe(audio, language='es', beam_size=5, vad_filter=True, word_timestamps=True)
     turns, asr_segments, rejected = [], [], []
     for seg in segments:

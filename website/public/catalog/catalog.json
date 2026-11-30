@@ -8,7 +8,27 @@
     "Rza5kk9RuLk",
     "kyIDbgCbYJo",
     "HAqJVElwpTQ",
-    "U-bJ1_qeNHc"
+    "U-bJ1_qeNHc",
+    "3WVSK1N9bh8",
+    "AnjPR6fw5yY",
+    "D5suIz_tPtQ",
+    "E9q2fPwQzeQ",
+    "TM3q0j1moxA",
+    "1XyvT2xi1Vg",
+    "yeTzjuwacIw",
+    "Xi-z8VC_fKY",
+    "CNQy1zeV0DM",
+    "NUfxyY3cxVM",
+    "O6rTUlyaviw",
+    "VC6FEk4n0Wo",
+    "gWvVRlV7h3Y",
+    "60YZRb820xo",
+    "WvKMpe3wlms",
+    "btfMvd_ts7I",
+    "haLk8Ft1qi0",
+    "6oGmsBVA8Z0",
+    "eojXHmbirCk",
+    "Nym8lvh6yZo"
   ],
   "segments": [
     {
@@ -127243,6 +127263,3174 @@
         "reason": "Closest catalog voice print; no human review.",
         "turn_index": 297
       }
+    },
+    {
+      "id": "voice-3WVSK1N9bh8-27-871.73",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "3WVSK1N9bh8",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 871.7314,
+      "end": 873.1396,
+      "words": [
+        {
+          "word": "una",
+          "start": 871.7314,
+          "end": 871.9125,
+          "alignmentScore": 0.9685
+        },
+        {
+          "word": "loca",
+          "start": 871.9929,
+          "end": 872.2947,
+          "alignmentScore": 0.8681
+        },
+        {
+          "word": "mañana",
+          "start": 872.3752,
+          "end": 873.1396,
+          "alignmentScore": 0.7771
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "medium",
+        "similarity": 0.515,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 27
+      }
+    },
+    {
+      "id": "voice-AnjPR6fw5yY-10-74.45",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "AnjPR6fw5yY",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 74.4515,
+      "end": 78.4671,
+      "words": [
+        {
+          "word": "ese",
+          "start": 74.4515,
+          "end": 74.6924,
+          "alignmentScore": 0.7481
+        },
+        {
+          "word": "larguchón",
+          "start": 74.9534,
+          "end": 75.8369,
+          "alignmentScore": 0.8549
+        },
+        {
+          "word": "barbudo",
+          "start": 75.9573,
+          "end": 76.901,
+          "alignmentScore": 0.6892
+        },
+        {
+          "word": "amante",
+          "start": 77.0616,
+          "end": 77.6037,
+          "alignmentScore": 0.957
+        },
+        {
+          "word": "del",
+          "start": 77.6439,
+          "end": 77.7845,
+          "alignmentScore": 0.9434
+        },
+        {
+          "word": "teatro!",
+          "start": 77.925,
+          "end": 78.4671,
+          "alignmentScore": 0.9535
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.601,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 10
+      }
+    },
+    {
+      "id": "voice-D5suIz_tPtQ-9-580.39",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "D5suIz_tPtQ",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 580.3931,
+      "end": 580.8358,
+      "words": [
+        {
+          "word": "carne",
+          "start": 580.3931,
+          "end": 580.8358,
+          "alignmentScore": 0.9479
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "medium",
+        "similarity": 0.532,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 9
+      }
+    },
+    {
+      "id": "voice-D5suIz_tPtQ-9-580.98",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "D5suIz_tPtQ",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 580.9766,
+      "end": 583.0694,
+      "words": [
+        {
+          "word": "tú,",
+          "start": 580.9766,
+          "end": 581.0772,
+          "alignmentScore": 0.986
+        },
+        {
+          "word": "compañeros",
+          "start": 581.3791,
+          "end": 582.3248,
+          "alignmentScore": 0.9497
+        },
+        {
+          "word": "de",
+          "start": 582.3852,
+          "end": 582.4657,
+          "alignmentScore": 0.9973
+        },
+        {
+          "word": "la",
+          "start": 582.506,
+          "end": 582.5663,
+          "alignmentScore": 0.9972
+        },
+        {
+          "word": "libertad.",
+          "start": 582.6066,
+          "end": 583.0694,
+          "alignmentScore": 0.9776
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "medium",
+        "similarity": 0.532,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 9
+      }
+    },
+    {
+      "id": "voice-E9q2fPwQzeQ-1-72.18",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "E9q2fPwQzeQ",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 72.1813,
+      "end": 73.4085,
+      "words": [
+        {
+          "word": "mi",
+          "start": 72.1813,
+          "end": 72.2417,
+          "alignmentScore": 0.5277
+        },
+        {
+          "word": "delicioso",
+          "start": 72.2819,
+          "end": 72.6641,
+          "alignmentScore": 0.7536
+        },
+        {
+          "word": "amigo.",
+          "start": 72.7044,
+          "end": 73.0263,
+          "alignmentScore": 0.977
+        },
+        {
+          "word": "Vas",
+          "start": 73.2677,
+          "end": 73.4085,
+          "alignmentScore": 0.7489
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.745,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 1
+      }
+    },
+    {
+      "id": "voice-E9q2fPwQzeQ-1-73.55",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "E9q2fPwQzeQ",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 73.5493,
+      "end": 75.3198,
+      "words": [
+        {
+          "word": "poder",
+          "start": 73.5493,
+          "end": 73.831,
+          "alignmentScore": 0.9806
+        },
+        {
+          "word": "alimentarte",
+          "start": 73.8914,
+          "end": 74.4949,
+          "alignmentScore": 0.9901
+        },
+        {
+          "word": "con",
+          "start": 74.5553,
+          "end": 74.676,
+          "alignmentScore": 0.96
+        },
+        {
+          "word": "libertad.",
+          "start": 74.7564,
+          "end": 75.3198,
+          "alignmentScore": 0.875
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.745,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 1
+      }
+    },
+    {
+      "id": "voice-E9q2fPwQzeQ-2-77.28",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "E9q2fPwQzeQ",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 77.2811,
+      "end": 79.1914,
+      "words": [
+        {
+          "word": "muchacho,",
+          "start": 77.2811,
+          "end": 77.6229,
+          "alignmentScore": 0.9534
+        },
+        {
+          "word": "ataca!",
+          "start": 77.7838,
+          "end": 78.1859,
+          "alignmentScore": 0.7519
+        },
+        {
+          "word": "Esto",
+          "start": 78.5881,
+          "end": 78.7691,
+          "alignmentScore": 0.9955
+        },
+        {
+          "word": "te",
+          "start": 78.8294,
+          "end": 78.8897,
+          "alignmentScore": 0.9972
+        },
+        {
+          "word": "dará",
+          "start": 78.9299,
+          "end": 79.0707,
+          "alignmentScore": 0.7857
+        },
+        {
+          "word": "un",
+          "start": 79.1109,
+          "end": 79.1914,
+          "alignmentScore": 0.98
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.833,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 2
+      }
+    },
+    {
+      "id": "voice-E9q2fPwQzeQ-2-79.53",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "E9q2fPwQzeQ",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 79.5332,
+      "end": 79.9354,
+      "words": [
+        {
+          "word": "fuerte",
+          "start": 79.5332,
+          "end": 79.9354,
+          "alignmentScore": 0.8278
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.833,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 2
+      }
+    },
+    {
+      "id": "voice-E9q2fPwQzeQ-2-80.04",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "E9q2fPwQzeQ",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 80.0359,
+      "end": 80.7598,
+      "words": [
+        {
+          "word": "musculoso.",
+          "start": 80.0359,
+          "end": 80.7598,
+          "alignmentScore": 0.8543
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.833,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 2
+      }
+    },
+    {
+      "id": "voice-TM3q0j1moxA-7-175.93",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "TM3q0j1moxA",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 175.9327,
+      "end": 176.1747,
+      "words": [
+        {
+          "word": "creen",
+          "start": 175.9327,
+          "end": 176.1747,
+          "alignmentScore": 0.6259
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "medium",
+        "similarity": 0.439,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 7
+      }
+    },
+    {
+      "id": "voice-TM3q0j1moxA-7-176.36",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "TM3q0j1moxA",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 176.3562,
+      "end": 177.0218,
+      "words": [
+        {
+          "word": "volveremos",
+          "start": 176.3562,
+          "end": 177.0218,
+          "alignmentScore": 0.6043
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "medium",
+        "similarity": 0.439,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 7
+      }
+    },
+    {
+      "id": "voice-TM3q0j1moxA-7-177.18",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "TM3q0j1moxA",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 177.1831,
+      "end": 177.9898,
+      "words": [
+        {
+          "word": "ser",
+          "start": 177.1831,
+          "end": 177.3646,
+          "alignmentScore": 0.641
+        },
+        {
+          "word": "libres?",
+          "start": 177.5058,
+          "end": 177.9898,
+          "alignmentScore": 0.5551
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "medium",
+        "similarity": 0.439,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 7
+      }
+    },
+    {
+      "id": "voice-TM3q0j1moxA-11-189.59",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "TM3q0j1moxA",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 189.5923,
+      "end": 191.3955,
+      "words": [
+        {
+          "word": "Hagamos",
+          "start": 189.5923,
+          "end": 190.013,
+          "alignmentScore": 0.996
+        },
+        {
+          "word": "un",
+          "start": 190.0731,
+          "end": 190.1533,
+          "alignmentScore": 0.9878
+        },
+        {
+          "word": "pacto",
+          "start": 190.2334,
+          "end": 190.5139,
+          "alignmentScore": 0.9942
+        },
+        {
+          "word": "sagrado",
+          "start": 190.574,
+          "end": 190.9948,
+          "alignmentScore": 0.9982
+        },
+        {
+          "word": "frente",
+          "start": 191.0749,
+          "end": 191.3955,
+          "alignmentScore": 0.9968
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.753,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 11
+      }
+    },
+    {
+      "id": "voice-TM3q0j1moxA-11-191.48",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "TM3q0j1moxA",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 191.4756,
+      "end": 192.1569,
+      "words": [
+        {
+          "word": "los",
+          "start": 191.4756,
+          "end": 191.6159,
+          "alignmentScore": 0.9967
+        },
+        {
+          "word": "dioses",
+          "start": 191.676,
+          "end": 192.1569,
+          "alignmentScore": 0.9928
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.753,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 11
+      }
+    },
+    {
+      "id": "voice-TM3q0j1moxA-11-192.48",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "TM3q0j1moxA",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 192.4774,
+      "end": 198.0874,
+      "words": [
+        {
+          "word": "alguno",
+          "start": 192.4774,
+          "end": 192.7579,
+          "alignmentScore": 0.9976
+        },
+        {
+          "word": "de",
+          "start": 192.798,
+          "end": 192.8381,
+          "alignmentScore": 0.9956
+        },
+        {
+          "word": "nosotros",
+          "start": 192.8982,
+          "end": 193.3189,
+          "alignmentScore": 0.9962
+        },
+        {
+          "word": "queda",
+          "start": 193.359,
+          "end": 193.5393,
+          "alignmentScore": 0.9971
+        },
+        {
+          "word": "libre,",
+          "start": 193.6395,
+          "end": 193.9801,
+          "alignmentScore": 0.9987
+        },
+        {
+          "word": "hará",
+          "start": 194.2806,
+          "end": 194.481,
+          "alignmentScore": 0.838
+        },
+        {
+          "word": "cuanto",
+          "start": 194.5611,
+          "end": 194.9017,
+          "alignmentScore": 0.9845
+        },
+        {
+          "word": "pueda",
+          "start": 194.9819,
+          "end": 195.2424,
+          "alignmentScore": 0.9977
+        },
+        {
+          "word": "para",
+          "start": 195.3425,
+          "end": 195.5429,
+          "alignmentScore": 0.9967
+        },
+        {
+          "word": "liberar",
+          "start": 195.623,
+          "end": 195.9837,
+          "alignmentScore": 0.9975
+        },
+        {
+          "word": "al",
+          "start": 196.0238,
+          "end": 196.1239,
+          "alignmentScore": 0.9382
+        },
+        {
+          "word": "resto",
+          "start": 196.2842,
+          "end": 196.705,
+          "alignmentScore": 0.9949
+        },
+        {
+          "word": "¡Por",
+          "start": 196.9454,
+          "end": 197.2059,
+          "alignmentScore": 0.5303
+        },
+        {
+          "word": "la",
+          "start": 197.266,
+          "end": 197.3461,
+          "alignmentScore": 0.5002
+        },
+        {
+          "word": "libertad!",
+          "start": 197.4062,
+          "end": 198.0874,
+          "alignmentScore": 0.5845
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.753,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 11
+      }
+    },
+    {
+      "id": "voice-1XyvT2xi1Vg-4-32.19",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "1XyvT2xi1Vg",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 32.1916,
+      "end": 32.8732,
+      "words": [
+        {
+          "word": "es",
+          "start": 32.1916,
+          "end": 32.2718,
+          "alignmentScore": 0.525
+        },
+        {
+          "word": "un",
+          "start": 32.3119,
+          "end": 32.372,
+          "alignmentScore": 0.9755
+        },
+        {
+          "word": "gran",
+          "start": 32.4121,
+          "end": 32.5324,
+          "alignmentScore": 0.9946
+        },
+        {
+          "word": "equipo,",
+          "start": 32.5925,
+          "end": 32.8732,
+          "alignmentScore": 0.9913
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.753,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 4
+      }
+    },
+    {
+      "id": "voice-1XyvT2xi1Vg-4-33.25",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "1XyvT2xi1Vg",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 33.2541,
+      "end": 35.5396,
+      "words": [
+        {
+          "word": "¡No",
+          "start": 33.2541,
+          "end": 33.3343,
+          "alignmentScore": 0.9807
+        },
+        {
+          "word": "perdíamos",
+          "start": 33.3945,
+          "end": 33.8355,
+          "alignmentScore": 0.9786
+        },
+        {
+          "word": "las",
+          "start": 33.8756,
+          "end": 33.9759,
+          "alignmentScore": 0.6169
+        },
+        {
+          "word": "esperanzas!",
+          "start": 34.036,
+          "end": 34.6374,
+          "alignmentScore": 0.9939
+        },
+        {
+          "word": "¡Quiero",
+          "start": 34.9181,
+          "end": 35.0985,
+          "alignmentScore": 0.9259
+        },
+        {
+          "word": "agradecer",
+          "start": 35.1186,
+          "end": 35.5396,
+          "alignmentScore": 0.9803
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.753,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 4
+      }
+    },
+    {
+      "id": "voice-1XyvT2xi1Vg-4-35.72",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "1XyvT2xi1Vg",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 35.72,
+      "end": 36.2212,
+      "words": [
+        {
+          "word": "Dios",
+          "start": 35.72,
+          "end": 36.2212,
+          "alignmentScore": 0.9974
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.753,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 4
+      }
+    },
+    {
+      "id": "voice-1XyvT2xi1Vg-4-36.54",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "1XyvT2xi1Vg",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 36.542,
+      "end": 37.1033,
+      "words": [
+        {
+          "word": "quiero",
+          "start": 36.542,
+          "end": 36.7224,
+          "alignmentScore": 0.9198
+        },
+        {
+          "word": "saludar",
+          "start": 36.7625,
+          "end": 37.1033,
+          "alignmentScore": 0.998
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.753,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 4
+      }
+    },
+    {
+      "id": "voice-1XyvT2xi1Vg-4-37.22",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "1XyvT2xi1Vg",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 37.2236,
+      "end": 38.0255,
+      "words": [
+        {
+          "word": "mi",
+          "start": 37.2236,
+          "end": 37.2838,
+          "alignmentScore": 0.9944
+        },
+        {
+          "word": "amada",
+          "start": 37.3439,
+          "end": 37.6045,
+          "alignmentScore": 0.8309
+        },
+        {
+          "word": "esposa,",
+          "start": 37.6246,
+          "end": 38.0255,
+          "alignmentScore": 0.9396
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.753,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 4
+      }
+    },
+    {
+      "id": "voice-1XyvT2xi1Vg-4-39.11",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "1XyvT2xi1Vg",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 39.1081,
+      "end": 39.87,
+      "words": [
+        {
+          "word": "¡Lo",
+          "start": 39.1081,
+          "end": 39.1883,
+          "alignmentScore": 0.7958
+        },
+        {
+          "word": "hicimos,",
+          "start": 39.2084,
+          "end": 39.6294,
+          "alignmentScore": 0.5356
+        },
+        {
+          "word": "amor!",
+          "start": 39.6895,
+          "end": 39.87,
+          "alignmentScore": 0.6057
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.753,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 4
+      }
+    },
+    {
+      "id": "voice-yeTzjuwacIw-0-149.13",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "yeTzjuwacIw",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 149.1336,
+      "end": 150.2062,
+      "words": [
+        {
+          "word": "que",
+          "start": 149.1336,
+          "end": 149.1943,
+          "alignmentScore": 0.5835
+        },
+        {
+          "word": "eres",
+          "start": 149.2145,
+          "end": 149.4169,
+          "alignmentScore": 0.9546
+        },
+        {
+          "word": "un",
+          "start": 149.4776,
+          "end": 149.5788,
+          "alignmentScore": 0.6099
+        },
+        {
+          "word": "payaso",
+          "start": 149.6395,
+          "end": 150.2062,
+          "alignmentScore": 0.7056
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.637,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 0
+      }
+    },
+    {
+      "id": "voice-Xi-z8VC_fKY-2-432.55",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "Xi-z8VC_fKY",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 432.5529,
+      "end": 434.3601,
+      "words": [
+        {
+          "word": "de",
+          "start": 432.5529,
+          "end": 432.6332,
+          "alignmentScore": 0.7853
+        },
+        {
+          "word": "noche,",
+          "start": 432.7336,
+          "end": 433.0147,
+          "alignmentScore": 0.7298
+        },
+        {
+          "word": "pues",
+          "start": 433.2758,
+          "end": 433.4565,
+          "alignmentScore": 0.7095
+        },
+        {
+          "word": "se",
+          "start": 433.4766,
+          "end": 433.5368,
+          "alignmentScore": 0.6118
+        },
+        {
+          "word": "acabó.",
+          "start": 433.5971,
+          "end": 433.9184,
+          "alignmentScore": 0.8362
+        },
+        {
+          "word": "Voy",
+          "start": 434.1794,
+          "end": 434.3601,
+          "alignmentScore": 0.5895
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.761,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 2
+      }
+    },
+    {
+      "id": "voice-Xi-z8VC_fKY-2-434.88",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "Xi-z8VC_fKY",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 434.8822,
+      "end": 435.4244,
+      "words": [
+        {
+          "word": "este",
+          "start": 434.8822,
+          "end": 435.0629,
+          "alignmentScore": 0.6948
+        },
+        {
+          "word": "pueblo",
+          "start": 435.1433,
+          "end": 435.4244,
+          "alignmentScore": 0.974
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.761,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 2
+      }
+    },
+    {
+      "id": "voice-Xi-z8VC_fKY-2-436.19",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "Xi-z8VC_fKY",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 436.1874,
+      "end": 436.2678,
+      "words": [
+        {
+          "word": "me",
+          "start": 436.1874,
+          "end": 436.2678,
+          "alignmentScore": 0.7574
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.761,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 2
+      }
+    },
+    {
+      "id": "voice-CNQy1zeV0DM-1-27.03",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "CNQy1zeV0DM",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 27.0343,
+      "end": 28.7495,
+      "words": [
+        {
+          "word": "¡Esto",
+          "start": 27.0343,
+          "end": 27.2966,
+          "alignmentScore": 0.9824
+        },
+        {
+          "word": "es",
+          "start": 27.3571,
+          "end": 27.4782,
+          "alignmentScore": 0.988
+        },
+        {
+          "word": "el",
+          "start": 27.5388,
+          "end": 27.6598,
+          "alignmentScore": 0.9682
+        },
+        {
+          "word": "barrio",
+          "start": 27.8616,
+          "end": 28.2248,
+          "alignmentScore": 0.9023
+        },
+        {
+          "word": "chino!",
+          "start": 28.3863,
+          "end": 28.7495,
+          "alignmentScore": 0.7825
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "medium",
+        "similarity": 0.597,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 1
+      }
+    },
+    {
+      "id": "voice-CNQy1zeV0DM-3-33.29",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "CNQy1zeV0DM",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 33.2911,
+      "end": 33.5123,
+      "words": [
+        {
+          "word": "qué",
+          "start": 33.2911,
+          "end": 33.3514,
+          "alignmentScore": 0.997
+        },
+        {
+          "word": "voy",
+          "start": 33.3917,
+          "end": 33.5123,
+          "alignmentScore": 0.6036
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "medium",
+        "similarity": 0.447,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 3
+      }
+    },
+    {
+      "id": "voice-CNQy1zeV0DM-3-33.63",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "CNQy1zeV0DM",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 33.633,
+      "end": 36.6898,
+      "words": [
+        {
+          "word": "morir?",
+          "start": 33.633,
+          "end": 33.9548,
+          "alignmentScore": 0.9924
+        },
+        {
+          "word": "¿De",
+          "start": 34.1156,
+          "end": 34.176,
+          "alignmentScore": 0.9987
+        },
+        {
+          "word": "felicidad?",
+          "start": 34.2162,
+          "end": 34.8597,
+          "alignmentScore": 0.9973
+        },
+        {
+          "word": "¿En",
+          "start": 35.0005,
+          "end": 35.0809,
+          "alignmentScore": 0.9983
+        },
+        {
+          "word": "una",
+          "start": 35.101,
+          "end": 35.2217,
+          "alignmentScore": 0.999
+        },
+        {
+          "word": "avalancha",
+          "start": 35.2418,
+          "end": 35.6038,
+          "alignmentScore": 0.7836
+        },
+        {
+          "word": "de",
+          "start": 35.644,
+          "end": 35.7044,
+          "alignmentScore": 0.9972
+        },
+        {
+          "word": "chicas",
+          "start": 35.7848,
+          "end": 36.1066,
+          "alignmentScore": 0.9915
+        },
+        {
+          "word": "desnudas?",
+          "start": 36.1267,
+          "end": 36.6898,
+          "alignmentScore": 0.9232
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "medium",
+        "similarity": 0.447,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 3
+      }
+    },
+    {
+      "id": "voice-NUfxyY3cxVM-0-106.86",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "NUfxyY3cxVM",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 106.8608,
+      "end": 110.7702,
+      "words": [
+        {
+          "word": "Papá,",
+          "start": 106.8608,
+          "end": 107.1214,
+          "alignmentScore": 0.9861
+        },
+        {
+          "word": "¿qué",
+          "start": 107.2618,
+          "end": 107.362,
+          "alignmentScore": 0.9592
+        },
+        {
+          "word": "quieres?",
+          "start": 107.4623,
+          "end": 107.9635,
+          "alignmentScore": 0.9035
+        },
+        {
+          "word": "Es",
+          "start": 108.3043,
+          "end": 108.4647,
+          "alignmentScore": 0.945
+        },
+        {
+          "word": "día",
+          "start": 108.5048,
+          "end": 108.7854,
+          "alignmentScore": 0.9983
+        },
+        {
+          "word": "de",
+          "start": 108.8857,
+          "end": 108.9458,
+          "alignmentScore": 0.993
+        },
+        {
+          "word": "San",
+          "start": 109.0461,
+          "end": 109.2065,
+          "alignmentScore": 0.9846
+        },
+        {
+          "word": "Valentín.",
+          "start": 109.2466,
+          "end": 109.9482,
+          "alignmentScore": 0.946
+        },
+        {
+          "word": "Estoy",
+          "start": 110.0485,
+          "end": 110.3292,
+          "alignmentScore": 0.9416
+        },
+        {
+          "word": "solo.",
+          "start": 110.4093,
+          "end": 110.7702,
+          "alignmentScore": 0.9981
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "medium",
+        "similarity": 0.448,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 0
+      }
+    },
+    {
+      "id": "voice-NUfxyY3cxVM-0-111.21",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "NUfxyY3cxVM",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 111.2113,
+      "end": 112.6948,
+      "words": [
+        {
+          "word": "ese",
+          "start": 111.2113,
+          "end": 111.4719,
+          "alignmentScore": 0.6584
+        },
+        {
+          "word": "gato",
+          "start": 111.5721,
+          "end": 111.8328,
+          "alignmentScore": 0.8716
+        },
+        {
+          "word": "que",
+          "start": 111.913,
+          "end": 111.9932,
+          "alignmentScore": 0.9098
+        },
+        {
+          "word": "huele",
+          "start": 112.0533,
+          "end": 112.3139,
+          "alignmentScore": 0.9629
+        },
+        {
+          "word": "si",
+          "start": 112.3741,
+          "end": 112.4743,
+          "alignmentScore": 0.5822
+        },
+        {
+          "word": "vas",
+          "start": 112.5144,
+          "end": 112.6948,
+          "alignmentScore": 0.6586
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "medium",
+        "similarity": 0.448,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 0
+      }
+    },
+    {
+      "id": "voice-NUfxyY3cxVM-0-112.82",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "NUfxyY3cxVM",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 112.8151,
+      "end": 113.5569,
+      "words": [
+        {
+          "word": "morir",
+          "start": 112.8151,
+          "end": 113.1159,
+          "alignmentScore": 0.9873
+        },
+        {
+          "word": "me",
+          "start": 113.156,
+          "end": 113.2161,
+          "alignmentScore": 0.9904
+        },
+        {
+          "word": "mira.",
+          "start": 113.2762,
+          "end": 113.5569,
+          "alignmentScore": 0.8361
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "medium",
+        "similarity": 0.448,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 0
+      }
+    },
+    {
+      "id": "voice-NUfxyY3cxVM-0-114.04",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "NUfxyY3cxVM",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 114.0381,
+      "end": 114.7799,
+      "words": [
+        {
+          "word": "estás",
+          "start": 114.0381,
+          "end": 114.3187,
+          "alignmentScore": 0.8797
+        },
+        {
+          "word": "mirando?",
+          "start": 114.3588,
+          "end": 114.7799,
+          "alignmentScore": 0.9915
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "medium",
+        "similarity": 0.448,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 0
+      }
+    },
+    {
+      "id": "voice-NUfxyY3cxVM-1-116.10",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "NUfxyY3cxVM",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 116.1015,
+      "end": 118.8485,
+      "words": [
+        {
+          "word": "Hijo,",
+          "start": 116.1015,
+          "end": 116.3421,
+          "alignmentScore": 0.6837
+        },
+        {
+          "word": "estoy",
+          "start": 116.4424,
+          "end": 116.8033,
+          "alignmentScore": 0.9592
+        },
+        {
+          "word": "asustado.",
+          "start": 116.9035,
+          "end": 117.5051,
+          "alignmentScore": 0.9093
+        },
+        {
+          "word": "Este",
+          "start": 117.7858,
+          "end": 118.0264,
+          "alignmentScore": 0.9807
+        },
+        {
+          "word": "gato",
+          "start": 118.0665,
+          "end": 118.287,
+          "alignmentScore": 0.9889
+        },
+        {
+          "word": "se",
+          "start": 118.3672,
+          "end": 118.4474,
+          "alignmentScore": 0.9126
+        },
+        {
+          "word": "ha",
+          "start": 118.4474,
+          "end": 118.5076,
+          "alignmentScore": 0.8581
+        },
+        {
+          "word": "llevado",
+          "start": 118.5276,
+          "end": 118.8485,
+          "alignmentScore": 0.9955
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "medium",
+        "similarity": 0.456,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 1
+      }
+    },
+    {
+      "id": "voice-NUfxyY3cxVM-1-118.95",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "NUfxyY3cxVM",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 118.9487,
+      "end": 123.2596,
+      "words": [
+        {
+          "word": "cinco",
+          "start": 118.9487,
+          "end": 119.2695,
+          "alignmentScore": 0.8748
+        },
+        {
+          "word": "este",
+          "start": 119.3297,
+          "end": 119.5302,
+          "alignmentScore": 0.986
+        },
+        {
+          "word": "año.",
+          "start": 119.6705,
+          "end": 119.9111,
+          "alignmentScore": 0.976
+        },
+        {
+          "word": "Las",
+          "start": 120.2721,
+          "end": 120.4124,
+          "alignmentScore": 0.9921
+        },
+        {
+          "word": "personas",
+          "start": 120.4525,
+          "end": 120.9538,
+          "alignmentScore": 0.9992
+        },
+        {
+          "word": "en",
+          "start": 121.0139,
+          "end": 121.0741,
+          "alignmentScore": 0.9948
+        },
+        {
+          "word": "sus",
+          "start": 121.1142,
+          "end": 121.2746,
+          "alignmentScore": 0.9918
+        },
+        {
+          "word": "noventas",
+          "start": 121.3147,
+          "end": 121.7959,
+          "alignmentScore": 0.872
+        },
+        {
+          "word": "no",
+          "start": 121.8561,
+          "end": 121.9162,
+          "alignmentScore": 0.9827
+        },
+        {
+          "word": "mueren",
+          "start": 121.9964,
+          "end": 122.237,
+          "alignmentScore": 0.9098
+        },
+        {
+          "word": "de",
+          "start": 122.2771,
+          "end": 122.3373,
+          "alignmentScore": 0.9769
+        },
+        {
+          "word": "repente",
+          "start": 122.3774,
+          "end": 122.7784,
+          "alignmentScore": 0.9599
+        },
+        {
+          "word": "sin",
+          "start": 122.8385,
+          "end": 123.019,
+          "alignmentScore": 0.9227
+        },
+        {
+          "word": "res...",
+          "start": 123.0791,
+          "end": 123.2596,
+          "alignmentScore": 0.818
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "medium",
+        "similarity": 0.456,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 1
+      }
+    },
+    {
+      "id": "voice-O6rTUlyaviw-0-0.78",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "O6rTUlyaviw",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 0.7819,
+      "end": 2.927,
+      "words": [
+        {
+          "word": "mi",
+          "start": 0.7819,
+          "end": 0.8621,
+          "alignmentScore": 0.556
+        },
+        {
+          "word": "horóscopo!",
+          "start": 0.8621,
+          "end": 1.5637,
+          "alignmentScore": 0.6303
+        },
+        {
+          "word": "Tauro,",
+          "start": 1.9046,
+          "end": 2.4058,
+          "alignmentScore": 0.5323
+        },
+        {
+          "word": "vas",
+          "start": 2.6664,
+          "end": 2.927,
+          "alignmentScore": 0.6531
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.663,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 0
+      }
+    },
+    {
+      "id": "voice-O6rTUlyaviw-0-3.07",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "O6rTUlyaviw",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 3.0674,
+      "end": 3.8091,
+      "words": [
+        {
+          "word": "morir",
+          "start": 3.0674,
+          "end": 3.8091,
+          "alignmentScore": 0.5755
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.663,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 0
+      }
+    },
+    {
+      "id": "voice-O6rTUlyaviw-2-5.55",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "O6rTUlyaviw",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 5.5514,
+      "end": 8.0627,
+      "words": [
+        {
+          "word": "recibirás",
+          "start": 5.5514,
+          "end": 6.0134,
+          "alignmentScore": 0.9896
+        },
+        {
+          "word": "el",
+          "start": 6.0536,
+          "end": 6.134,
+          "alignmentScore": 0.9043
+        },
+        {
+          "word": "cumplido",
+          "start": 6.1742,
+          "end": 6.5559,
+          "alignmentScore": 0.9964
+        },
+        {
+          "word": "de",
+          "start": 6.5961,
+          "end": 6.6563,
+          "alignmentScore": 0.9744
+        },
+        {
+          "word": "un",
+          "start": 6.6965,
+          "end": 6.7568,
+          "alignmentScore": 0.9888
+        },
+        {
+          "word": "compañero",
+          "start": 6.797,
+          "end": 7.2791,
+          "alignmentScore": 0.9824
+        },
+        {
+          "word": "atractivo.",
+          "start": 7.3193,
+          "end": 8.0627,
+          "alignmentScore": 0.9319
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.713,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 2
+      }
+    },
+    {
+      "id": "voice-O6rTUlyaviw-2-9.19",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "O6rTUlyaviw",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 9.1877,
+      "end": 9.6096,
+      "words": [
+        {
+          "word": "¿Lenny?",
+          "start": 9.1877,
+          "end": 9.6096,
+          "alignmentScore": 0.5665
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.713,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 2
+      }
+    },
+    {
+      "id": "voice-VC6FEk4n0Wo-1-235.19",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "VC6FEk4n0Wo",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 235.1877,
+      "end": 235.4901,
+      "words": [
+        {
+          "word": "¿Usted",
+          "start": 235.1877,
+          "end": 235.4901,
+          "alignmentScore": 0.8145
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.646,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 1
+      }
+    },
+    {
+      "id": "voice-VC6FEk4n0Wo-1-235.69",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "VC6FEk4n0Wo",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 235.6917,
+      "end": 236.6995,
+      "words": [
+        {
+          "word": "que",
+          "start": 235.6917,
+          "end": 235.7723,
+          "alignmentScore": 0.7408
+        },
+        {
+          "word": "soy",
+          "start": 235.8328,
+          "end": 236.0948,
+          "alignmentScore": 0.9089
+        },
+        {
+          "word": "un",
+          "start": 236.1553,
+          "end": 236.2561,
+          "alignmentScore": 0.9494
+        },
+        {
+          "word": "idiota?",
+          "start": 236.3165,
+          "end": 236.6995,
+          "alignmentScore": 0.6054
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.646,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 1
+      }
+    },
+    {
+      "id": "voice-gWvVRlV7h3Y-1-213.86",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "gWvVRlV7h3Y",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 213.8575,
+      "end": 214.8445,
+      "words": [
+        {
+          "word": "tener",
+          "start": 213.8575,
+          "end": 214.1194,
+          "alignmentScore": 0.5945
+        },
+        {
+          "word": "cuidado",
+          "start": 214.1999,
+          "end": 214.5424,
+          "alignmentScore": 0.6016
+        },
+        {
+          "word": "cuando",
+          "start": 214.6028,
+          "end": 214.8445,
+          "alignmentScore": 0.5742
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "medium",
+        "similarity": 0.597,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 1
+      }
+    },
+    {
+      "id": "voice-60YZRb820xo-1-485.92",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "60YZRb820xo",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 485.9213,
+      "end": 487.1255,
+      "words": [
+        {
+          "word": "de",
+          "start": 485.9213,
+          "end": 485.9815,
+          "alignmentScore": 0.9872
+        },
+        {
+          "word": "las",
+          "start": 486.0417,
+          "end": 486.2223,
+          "alignmentScore": 0.9852
+        },
+        {
+          "word": "glorias",
+          "start": 486.3026,
+          "end": 487.1255,
+          "alignmentScore": 0.9961
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.792,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 1
+      }
+    },
+    {
+      "id": "voice-60YZRb820xo-1-487.51",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "60YZRb820xo",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 487.5068,
+      "end": 491.2198,
+      "words": [
+        {
+          "word": "divino",
+          "start": 487.5068,
+          "end": 487.848,
+          "alignmentScore": 0.9665
+        },
+        {
+          "word": "testamento",
+          "start": 487.9082,
+          "end": 488.5906,
+          "alignmentScore": 0.999
+        },
+        {
+          "word": "de",
+          "start": 488.6508,
+          "end": 488.6909,
+          "alignmentScore": 0.9965
+        },
+        {
+          "word": "la",
+          "start": 488.7311,
+          "end": 488.7913,
+          "alignmentScore": 0.9957
+        },
+        {
+          "word": "eterna",
+          "start": 488.8515,
+          "end": 489.2128,
+          "alignmentScore": 0.9994
+        },
+        {
+          "word": "majestad",
+          "start": 489.2529,
+          "end": 489.7145,
+          "alignmentScore": 0.922
+        },
+        {
+          "word": "de",
+          "start": 489.7547,
+          "end": 489.7948,
+          "alignmentScore": 0.9939
+        },
+        {
+          "word": "la",
+          "start": 489.8349,
+          "end": 489.8952,
+          "alignmentScore": 0.9947
+        },
+        {
+          "word": "creación",
+          "start": 489.9554,
+          "end": 490.3969,
+          "alignmentScore": 0.9985
+        },
+        {
+          "word": "de",
+          "start": 490.4571,
+          "end": 490.5575,
+          "alignmentScore": 0.9965
+        },
+        {
+          "word": "dios",
+          "start": 490.6578,
+          "end": 491.2198,
+          "alignmentScore": 0.9755
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.792,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 1
+      }
+    },
+    {
+      "id": "voice-60YZRb820xo-2-492.43",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "60YZRb820xo",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 492.4303,
+      "end": 493.0197,
+      "words": [
+        {
+          "word": "la",
+          "start": 492.4303,
+          "end": 492.5116,
+          "alignmentScore": 0.7751
+        },
+        {
+          "word": "cacheta",
+          "start": 492.5726,
+          "end": 493.0197,
+          "alignmentScore": 0.7301
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "medium",
+        "similarity": 0.568,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 2
+      }
+    },
+    {
+      "id": "voice-WvKMpe3wlms-3-248.62",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "WvKMpe3wlms",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 248.6249,
+      "end": 250.3567,
+      "words": [
+        {
+          "word": "gloria",
+          "start": 248.6249,
+          "end": 249.1082,
+          "alignmentScore": 0.9988
+        },
+        {
+          "word": "de",
+          "start": 249.1686,
+          "end": 249.2492,
+          "alignmentScore": 0.9974
+        },
+        {
+          "word": "las",
+          "start": 249.2895,
+          "end": 249.4707,
+          "alignmentScore": 0.994
+        },
+        {
+          "word": "glorias!",
+          "start": 249.5512,
+          "end": 250.3567,
+          "alignmentScore": 0.9879
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "medium",
+        "similarity": 0.538,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 3
+      }
+    },
+    {
+      "id": "voice-WvKMpe3wlms-4-250.74",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "WvKMpe3wlms",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 250.741,
+      "end": 254.1998,
+      "words": [
+        {
+          "word": "divino",
+          "start": 250.741,
+          "end": 251.103,
+          "alignmentScore": 0.9669
+        },
+        {
+          "word": "testamento",
+          "start": 251.1432,
+          "end": 251.847,
+          "alignmentScore": 0.9871
+        },
+        {
+          "word": "de",
+          "start": 251.8872,
+          "end": 251.9475,
+          "alignmentScore": 0.9696
+        },
+        {
+          "word": "la",
+          "start": 251.9677,
+          "end": 252.0481,
+          "alignmentScore": 0.9228
+        },
+        {
+          "word": "eterna",
+          "start": 252.0883,
+          "end": 252.4503,
+          "alignmentScore": 0.9922
+        },
+        {
+          "word": "majestad",
+          "start": 252.4905,
+          "end": 252.9731,
+          "alignmentScore": 0.8872
+        },
+        {
+          "word": "de",
+          "start": 252.9932,
+          "end": 253.0334,
+          "alignmentScore": 0.9526
+        },
+        {
+          "word": "la",
+          "start": 253.0737,
+          "end": 253.134,
+          "alignmentScore": 0.9467
+        },
+        {
+          "word": "creación",
+          "start": 253.2144,
+          "end": 253.6367,
+          "alignmentScore": 0.9554
+        },
+        {
+          "word": "de",
+          "start": 253.697,
+          "end": 253.7775,
+          "alignmentScore": 0.7958
+        },
+        {
+          "word": "Dios!",
+          "start": 253.9183,
+          "end": 254.1998,
+          "alignmentScore": 0.5328
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.722,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 4
+      }
+    },
+    {
+      "id": "voice-WvKMpe3wlms-5-255.69",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "WvKMpe3wlms",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 255.6887,
+      "end": 255.7495,
+      "words": [
+        {
+          "word": "la",
+          "start": 255.6887,
+          "end": 255.7495,
+          "alignmentScore": 0.6754
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "medium",
+        "similarity": 0.534,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 5
+      }
+    },
+    {
+      "id": "voice-btfMvd_ts7I-0-302.62",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "btfMvd_ts7I",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 302.6229,
+      "end": 303.8158,
+      "words": [
+        {
+          "word": "de",
+          "start": 302.6229,
+          "end": 302.6835,
+          "alignmentScore": 0.9184
+        },
+        {
+          "word": "las",
+          "start": 302.724,
+          "end": 302.9262,
+          "alignmentScore": 0.9389
+        },
+        {
+          "word": "glorias,",
+          "start": 302.9868,
+          "end": 303.8158,
+          "alignmentScore": 0.8343
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "medium",
+        "similarity": 0.471,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 0
+      }
+    },
+    {
+      "id": "voice-btfMvd_ts7I-1-304.20",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "btfMvd_ts7I",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 304.2016,
+      "end": 307.6398,
+      "words": [
+        {
+          "word": "divino",
+          "start": 304.2016,
+          "end": 304.5434,
+          "alignmentScore": 0.9943
+        },
+        {
+          "word": "testamento",
+          "start": 304.5836,
+          "end": 305.2873,
+          "alignmentScore": 0.9992
+        },
+        {
+          "word": "de",
+          "start": 305.3276,
+          "end": 305.3879,
+          "alignmentScore": 0.9982
+        },
+        {
+          "word": "la",
+          "start": 305.4281,
+          "end": 305.4884,
+          "alignmentScore": 0.998
+        },
+        {
+          "word": "eterna",
+          "start": 305.5487,
+          "end": 305.9106,
+          "alignmentScore": 0.9452
+        },
+        {
+          "word": "majestad",
+          "start": 305.9509,
+          "end": 306.4133,
+          "alignmentScore": 0.9252
+        },
+        {
+          "word": "de",
+          "start": 306.4535,
+          "end": 306.4937,
+          "alignmentScore": 0.9952
+        },
+        {
+          "word": "la",
+          "start": 306.5339,
+          "end": 306.5943,
+          "alignmentScore": 0.996
+        },
+        {
+          "word": "creación",
+          "start": 306.6546,
+          "end": 307.0768,
+          "alignmentScore": 0.9888
+        },
+        {
+          "word": "de",
+          "start": 307.1371,
+          "end": 307.2377,
+          "alignmentScore": 0.9907
+        },
+        {
+          "word": "Dios",
+          "start": 307.3583,
+          "end": 307.6398,
+          "alignmentScore": 0.7602
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.76,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 1
+      }
+    },
+    {
+      "id": "voice-btfMvd_ts7I-2-309.13",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "btfMvd_ts7I",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 309.1287,
+      "end": 310.0,
+      "words": [
+        {
+          "word": "la",
+          "start": 309.1287,
+          "end": 309.1895,
+          "alignmentScore": 0.7
+        },
+        {
+          "word": "cachetada",
+          "start": 309.2503,
+          "end": 310.0,
+          "alignmentScore": 0.5681
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "medium",
+        "similarity": 0.498,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 2
+      }
+    },
+    {
+      "id": "voice-haLk8Ft1qi0-1-61.46",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "haLk8Ft1qi0",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 61.4615,
+      "end": 62.8871,
+      "words": [
+        {
+          "word": "gloria",
+          "start": 61.4615,
+          "end": 61.843,
+          "alignmentScore": 0.9992
+        },
+        {
+          "word": "de",
+          "start": 61.9032,
+          "end": 61.9635,
+          "alignmentScore": 0.9983
+        },
+        {
+          "word": "las",
+          "start": 62.0036,
+          "end": 62.1643,
+          "alignmentScore": 0.9973
+        },
+        {
+          "word": "glorias!",
+          "start": 62.2245,
+          "end": 62.8871,
+          "alignmentScore": 0.9982
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.655,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 1
+      }
+    },
+    {
+      "id": "voice-haLk8Ft1qi0-1-63.23",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "haLk8Ft1qi0",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 63.2284,
+      "end": 66.1198,
+      "words": [
+        {
+          "word": "divino",
+          "start": 63.2284,
+          "end": 63.5296,
+          "alignmentScore": 0.9919
+        },
+        {
+          "word": "testamento",
+          "start": 63.5698,
+          "end": 64.152,
+          "alignmentScore": 0.9993
+        },
+        {
+          "word": "de",
+          "start": 64.1922,
+          "end": 64.2324,
+          "alignmentScore": 0.9963
+        },
+        {
+          "word": "la",
+          "start": 64.2524,
+          "end": 64.3127,
+          "alignmentScore": 0.9947
+        },
+        {
+          "word": "eterna",
+          "start": 64.3528,
+          "end": 64.654,
+          "alignmentScore": 0.9972
+        },
+        {
+          "word": "majestad",
+          "start": 64.6942,
+          "end": 65.0757,
+          "alignmentScore": 0.9235
+        },
+        {
+          "word": "de",
+          "start": 65.0957,
+          "end": 65.156,
+          "alignmentScore": 0.8685
+        },
+        {
+          "word": "la",
+          "start": 65.1761,
+          "end": 65.2363,
+          "alignmentScore": 0.9954
+        },
+        {
+          "word": "creación",
+          "start": 65.2765,
+          "end": 65.6379,
+          "alignmentScore": 0.9976
+        },
+        {
+          "word": "de",
+          "start": 65.678,
+          "end": 65.7583,
+          "alignmentScore": 0.9948
+        },
+        {
+          "word": "Dios!",
+          "start": 65.8587,
+          "end": 66.1198,
+          "alignmentScore": 0.774
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.655,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 1
+      }
+    },
+    {
+      "id": "voice-6oGmsBVA8Z0-4-134.09",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "6oGmsBVA8Z0",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 134.0906,
+      "end": 138.7804,
+      "words": [
+        {
+          "word": "pido",
+          "start": 134.0906,
+          "end": 134.3913,
+          "alignmentScore": 0.9098
+        },
+        {
+          "word": "ante",
+          "start": 134.4514,
+          "end": 134.6518,
+          "alignmentScore": 0.969
+        },
+        {
+          "word": "el",
+          "start": 134.6919,
+          "end": 134.752,
+          "alignmentScore": 0.9162
+        },
+        {
+          "word": "pergamino",
+          "start": 134.8121,
+          "end": 135.3533,
+          "alignmentScore": 0.9733
+        },
+        {
+          "word": "sagrado",
+          "start": 135.4334,
+          "end": 136.0147,
+          "alignmentScore": 0.9958
+        },
+        {
+          "word": "que",
+          "start": 136.1149,
+          "end": 136.2151,
+          "alignmentScore": 0.9711
+        },
+        {
+          "word": "si",
+          "start": 136.2952,
+          "end": 136.3955,
+          "alignmentScore": 0.9948
+        },
+        {
+          "word": "revelo",
+          "start": 136.5157,
+          "end": 136.8163,
+          "alignmentScore": 0.9177
+        },
+        {
+          "word": "los",
+          "start": 136.8765,
+          "end": 136.9566,
+          "alignmentScore": 0.9844
+        },
+        {
+          "word": "secretos",
+          "start": 136.9967,
+          "end": 137.4577,
+          "alignmentScore": 0.9973
+        },
+        {
+          "word": "de",
+          "start": 137.4777,
+          "end": 137.5378,
+          "alignmentScore": 0.997
+        },
+        {
+          "word": "los",
+          "start": 137.5779,
+          "end": 137.7182,
+          "alignmentScore": 0.9952
+        },
+        {
+          "word": "magios",
+          "start": 137.7984,
+          "end": 138.2594,
+          "alignmentScore": 0.9731
+        },
+        {
+          "word": "se",
+          "start": 138.3195,
+          "end": 138.3996,
+          "alignmentScore": 0.9011
+        },
+        {
+          "word": "me",
+          "start": 138.4598,
+          "end": 138.5399,
+          "alignmentScore": 0.9642
+        },
+        {
+          "word": "hinche",
+          "start": 138.56,
+          "end": 138.7804,
+          "alignmentScore": 0.5478
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "medium",
+        "similarity": 0.592,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 4
+      }
+    },
+    {
+      "id": "voice-6oGmsBVA8Z0-4-138.92",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "6oGmsBVA8Z0",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 138.9207,
+      "end": 139.5821,
+      "words": [
+        {
+          "word": "estomago",
+          "start": 138.9207,
+          "end": 139.5821,
+          "alignmentScore": 0.8585
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "medium",
+        "similarity": 0.592,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 4
+      }
+    },
+    {
+      "id": "voice-6oGmsBVA8Z0-4-139.72",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "6oGmsBVA8Z0",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 139.7224,
+      "end": 143.35,
+      "words": [
+        {
+          "word": "se",
+          "start": 139.7224,
+          "end": 139.8026,
+          "alignmentScore": 0.9951
+        },
+        {
+          "word": "me",
+          "start": 139.8427,
+          "end": 139.9228,
+          "alignmentScore": 0.996
+        },
+        {
+          "word": "caiga",
+          "start": 140.003,
+          "end": 140.2435,
+          "alignmentScore": 0.996
+        },
+        {
+          "word": "todo",
+          "start": 140.3638,
+          "end": 141.0853,
+          "alignmentScore": 0.995
+        },
+        {
+          "word": "el",
+          "start": 141.1253,
+          "end": 141.2055,
+          "alignmentScore": 0.9262
+        },
+        {
+          "word": "cabello",
+          "start": 141.2656,
+          "end": 141.7466,
+          "alignmentScore": 0.9918
+        },
+        {
+          "word": "de",
+          "start": 141.7867,
+          "end": 141.8469,
+          "alignmentScore": 0.9944
+        },
+        {
+          "word": "la",
+          "start": 141.8869,
+          "end": 141.9671,
+          "alignmentScore": 0.9933
+        },
+        {
+          "word": "cabeza",
+          "start": 142.0272,
+          "end": 142.7287,
+          "alignmentScore": 0.9976
+        },
+        {
+          "word": "así",
+          "start": 142.8289,
+          "end": 143.0694,
+          "alignmentScore": 0.8132
+        },
+        {
+          "word": "sea",
+          "start": 143.1696,
+          "end": 143.35,
+          "alignmentScore": 0.6161
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "medium",
+        "similarity": 0.592,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 4
+      }
+    },
+    {
+      "id": "voice-eojXHmbirCk-4-134.40",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "eojXHmbirCk",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 134.4005,
+      "end": 138.75,
+      "words": [
+        {
+          "word": "ante",
+          "start": 134.4005,
+          "end": 134.621,
+          "alignmentScore": 0.9938
+        },
+        {
+          "word": "el",
+          "start": 134.6611,
+          "end": 134.7012,
+          "alignmentScore": 0.8331
+        },
+        {
+          "word": "pergamino",
+          "start": 134.7814,
+          "end": 135.3225,
+          "alignmentScore": 0.9978
+        },
+        {
+          "word": "sagrado",
+          "start": 135.4027,
+          "end": 135.984,
+          "alignmentScore": 0.9506
+        },
+        {
+          "word": "Que",
+          "start": 136.0842,
+          "end": 136.1644,
+          "alignmentScore": 0.9963
+        },
+        {
+          "word": "si",
+          "start": 136.2646,
+          "end": 136.3648,
+          "alignmentScore": 0.9973
+        },
+        {
+          "word": "revelo",
+          "start": 136.4851,
+          "end": 136.7657,
+          "alignmentScore": 0.9614
+        },
+        {
+          "word": "los",
+          "start": 136.8258,
+          "end": 136.926,
+          "alignmentScore": 0.9906
+        },
+        {
+          "word": "secretos",
+          "start": 136.9661,
+          "end": 137.4271,
+          "alignmentScore": 0.9988
+        },
+        {
+          "word": "de",
+          "start": 137.4472,
+          "end": 137.5073,
+          "alignmentScore": 0.9978
+        },
+        {
+          "word": "los",
+          "start": 137.5474,
+          "end": 137.6677,
+          "alignmentScore": 0.997
+        },
+        {
+          "word": "magios",
+          "start": 137.7679,
+          "end": 138.2289,
+          "alignmentScore": 0.9732
+        },
+        {
+          "word": "Se",
+          "start": 138.269,
+          "end": 138.3491,
+          "alignmentScore": 0.9854
+        },
+        {
+          "word": "me",
+          "start": 138.4093,
+          "end": 138.5095,
+          "alignmentScore": 0.9691
+        },
+        {
+          "word": "hinche",
+          "start": 138.5095,
+          "end": 138.75,
+          "alignmentScore": 0.6237
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "medium",
+        "similarity": 0.587,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 4
+      }
+    },
+    {
+      "id": "voice-eojXHmbirCk-4-138.89",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "eojXHmbirCk",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 138.8903,
+      "end": 139.5518,
+      "words": [
+        {
+          "word": "estómago",
+          "start": 138.8903,
+          "end": 139.5518,
+          "alignmentScore": 0.8598
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "medium",
+        "similarity": 0.587,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 4
+      }
+    },
+    {
+      "id": "voice-eojXHmbirCk-4-139.69",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "eojXHmbirCk",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 139.6921,
+      "end": 143.32,
+      "words": [
+        {
+          "word": "se",
+          "start": 139.6921,
+          "end": 139.7723,
+          "alignmentScore": 0.9958
+        },
+        {
+          "word": "me",
+          "start": 139.8123,
+          "end": 139.8725,
+          "alignmentScore": 0.9962
+        },
+        {
+          "word": "caiga",
+          "start": 139.9526,
+          "end": 140.2132,
+          "alignmentScore": 0.998
+        },
+        {
+          "word": "todo",
+          "start": 140.3134,
+          "end": 141.0551,
+          "alignmentScore": 0.993
+        },
+        {
+          "word": "el",
+          "start": 141.0951,
+          "end": 141.1553,
+          "alignmentScore": 0.992
+        },
+        {
+          "word": "cabello",
+          "start": 141.2154,
+          "end": 141.6965,
+          "alignmentScore": 0.9975
+        },
+        {
+          "word": "de",
+          "start": 141.7566,
+          "end": 141.7967,
+          "alignmentScore": 0.9942
+        },
+        {
+          "word": "la",
+          "start": 141.8568,
+          "end": 141.937,
+          "alignmentScore": 0.9936
+        },
+        {
+          "word": "cabeza",
+          "start": 141.9971,
+          "end": 142.6986,
+          "alignmentScore": 0.9453
+        },
+        {
+          "word": "Así",
+          "start": 142.7989,
+          "end": 143.0193,
+          "alignmentScore": 0.9348
+        },
+        {
+          "word": "sea",
+          "start": 143.1396,
+          "end": 143.32,
+          "alignmentScore": 0.6251
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "medium",
+        "similarity": 0.587,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 4
+      }
+    },
+    {
+      "id": "voice-Nym8lvh6yZo-0-9.29",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "Nym8lvh6yZo",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 9.2913,
+      "end": 12.9833,
+      "words": [
+        {
+          "word": "¿Pero",
+          "start": 9.2913,
+          "end": 9.492,
+          "alignmentScore": 0.979
+        },
+        {
+          "word": "de",
+          "start": 9.5321,
+          "end": 9.6124,
+          "alignmentScore": 0.9922
+        },
+        {
+          "word": "veras",
+          "start": 9.6725,
+          "end": 9.9334,
+          "alignmentScore": 0.7978
+        },
+        {
+          "word": "no",
+          "start": 9.9936,
+          "end": 10.0538,
+          "alignmentScore": 0.9749
+        },
+        {
+          "word": "vas",
+          "start": 10.0939,
+          "end": 10.2344,
+          "alignmentScore": 0.7804
+        },
+        {
+          "word": "a",
+          "start": 10.2745,
+          "end": 10.3146,
+          "alignmentScore": 0.8768
+        },
+        {
+          "word": "comer",
+          "start": 10.3548,
+          "end": 10.6558,
+          "alignmentScore": 0.9642
+        },
+        {
+          "word": "nada?",
+          "start": 10.7561,
+          "end": 11.0571,
+          "alignmentScore": 0.8007
+        },
+        {
+          "word": "Mi",
+          "start": 11.358,
+          "end": 11.4182,
+          "alignmentScore": 0.9822
+        },
+        {
+          "word": "huelga",
+          "start": 11.4985,
+          "end": 11.7393,
+          "alignmentScore": 0.8281
+        },
+        {
+          "word": "de",
+          "start": 11.7794,
+          "end": 11.8396,
+          "alignmentScore": 0.9596
+        },
+        {
+          "word": "hambre",
+          "start": 11.8396,
+          "end": 12.0403,
+          "alignmentScore": 0.9228
+        },
+        {
+          "word": "no",
+          "start": 12.1005,
+          "end": 12.1607,
+          "alignmentScore": 0.987
+        },
+        {
+          "word": "terminará",
+          "start": 12.2208,
+          "end": 12.6623,
+          "alignmentScore": 0.9514
+        },
+        {
+          "word": "hasta",
+          "start": 12.6623,
+          "end": 12.8429,
+          "alignmentScore": 0.8564
+        },
+        {
+          "word": "que",
+          "start": 12.9031,
+          "end": 12.9833,
+          "alignmentScore": 0.9917
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.688,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 0
+      }
+    },
+    {
+      "id": "voice-Nym8lvh6yZo-0-13.26",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "Nym8lvh6yZo",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 13.2642,
+      "end": 13.9264,
+      "words": [
+        {
+          "word": "admita",
+          "start": 13.2642,
+          "end": 13.5853,
+          "alignmentScore": 0.9961
+        },
+        {
+          "word": "que",
+          "start": 13.6455,
+          "end": 13.7258,
+          "alignmentScore": 0.9622
+        },
+        {
+          "word": "van",
+          "start": 13.7659,
+          "end": 13.9264,
+          "alignmentScore": 0.9647
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.688,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 0
+      }
+    },
+    {
+      "id": "voice-Nym8lvh6yZo-0-14.03",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "Nym8lvh6yZo",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 14.0267,
+      "end": 15.03,
+      "words": [
+        {
+          "word": "cambiar",
+          "start": 14.0267,
+          "end": 14.3879,
+          "alignmentScore": 0.9924
+        },
+        {
+          "word": "al",
+          "start": 14.428,
+          "end": 14.5284,
+          "alignmentScore": 0.9743
+        },
+        {
+          "word": "equipo",
+          "start": 14.6086,
+          "end": 15.03,
+          "alignmentScore": 0.691
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.688,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 0
+      }
+    },
+    {
+      "id": "voice-Nym8lvh6yZo-1-16.32",
+      "kind": "youtube",
+      "origin": "jianglens",
+      "videoId": "Nym8lvh6yZo",
+      "character": "Homero",
+      "atomic": false,
+      "label": "Voz reconocida automáticamente · tiempos alineados",
+      "start": 16.3164,
+      "end": 16.9095,
+      "words": [
+        {
+          "word": "mis",
+          "start": 16.3164,
+          "end": 16.48,
+          "alignmentScore": 0.9472
+        },
+        {
+          "word": "cadenas",
+          "start": 16.5414,
+          "end": 16.9095,
+          "alignmentScore": 0.9771
+        }
+      ],
+      "attribution": {
+        "method": "voice_match",
+        "confidence": "high",
+        "similarity": 0.672,
+        "reviewed": false,
+        "reason": "Closest catalog voice print; no human review.",
+        "turn_index": 1
+      }
     }
   ],
   "visuals": [
@@ -127364,12 +130552,12 @@
     }
   ],
   "summary": {
-    "words": 9790,
+    "words": 10101,
     "curatedWords": 100,
-    "inferredWords": 9690,
-    "segments": 1263,
+    "inferredWords": 10001,
+    "segments": 1325,
     "characters": 65,
-    "sources": 8,
+    "sources": 28,
     "characterNames": [
       "Abuelo",
       "Agnes",

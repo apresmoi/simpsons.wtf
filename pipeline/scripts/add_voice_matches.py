@@ -143,7 +143,7 @@ def main():
     if not args.write:
         return
     catalog['segments'].extend(added)
-    catalog['videos'] = list(dict.fromkeys([*catalog['videos'], *args.videos]))
+    catalog['videos'] = list(dict.fromkeys([*catalog['videos'], *(s['videoId'] for s in added)]))
     summary = catalog['summary']
     summary['segments'] = len(catalog['segments'])
     summary['sources'] = len(catalog['videos'])
