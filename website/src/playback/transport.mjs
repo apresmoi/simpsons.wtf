@@ -5,6 +5,11 @@ import { blendTimes, joinGain, mediaClock } from "./blend.mjs";
 import { monitorClip } from "./playback.mjs";
 
 // YouTube owns its iframe DOM. React owns only the stable host element.
+// The site renders its own subtitles; YouTube's would show the source episode's words instead.
+function hideCaptions(player) {
+  try { player.unloadModule?.("captions"); player.unloadModule?.("cc"); } catch {}
+}
+
 export function createTransport({ host, state: S, changed, message, flush }) {
   const now = () => performance.now();
   const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -117,6 +122,7 @@ export function createTransport({ host, state: S, changed, message, flush }) {
         rel: 0,
         disablekb: 1,
         iv_load_policy: 3,
+        cc_load_policy: 0,
       };
       if (location.origin.startsWith("http"))
         playerVars.origin = location.origin;
@@ -136,8 +142,11 @@ export function createTransport({ host, state: S, changed, message, flush }) {
               if (e.timedOut) return;
               clearTimeout(to);
               e.player.mute();
+              hideCaptions(e.player);
               res(e);
             },
+            // A viewer's "always show captions" setting loads the module later; drop it again.
+            onApiChange: () => hideCaptions(e.player),
             onError: (ev) => {
               if (e.timedOut) return;
               clearTimeout(to);

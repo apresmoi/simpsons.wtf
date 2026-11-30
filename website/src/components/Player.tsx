@@ -1,6 +1,7 @@
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { createTransport } from "../playback/transport.mjs";
 import { Icon } from "./Icons";
+import { subtitleAt } from "../editor/scene.mjs";
 import type { Editor } from "../types";
 export const clock = (t: number) =>
   `${Math.floor(Math.max(0, t) / 60)}:${(Math.max(0, t) % 60).toFixed(1).padStart(4, "0")}`;
@@ -35,6 +36,7 @@ export function Player({ editor }: { editor: Editor }) {
     };
   }, [editor]);
   const play = () => editor.transport?.toggle();
+  const subtitle = s.playing || s.t > 0 ? subtitleAt(comp, s.t) : null;
   return (
     <section className="preview" aria-label="Preview">
       <div className="stage" ref={stage}>
@@ -47,6 +49,11 @@ export function Player({ editor }: { editor: Editor }) {
                 Choose a character and write a line in Latin American Spanish.
               </p>
             </div>
+          )}
+          {subtitle && (
+            <p className="subtitle" aria-live="polite">
+              <span>{subtitle.text}</span>
+            </p>
           )}
           <div id="notice" className="notice" role="status" hidden={!s.message}>
             {s.message}

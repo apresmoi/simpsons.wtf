@@ -175,3 +175,15 @@ test('automatic margins cannot include the neighboring word onset', () => {
   const spaced = composeScene([{ id:'x', character:'Bart', text:'vez' }], { segments, kind:'youtube' }).clips[0];
   assert.ok(Math.abs(spaced.start-1.25)<1e-9); assert.ok(Math.abs(spaced.end-1.65)<1e-9);
 });
+
+test('the subtitle is the whole typed line while any of its clips plays, nothing during a pause', async () => {
+  const { subtitleAt } = await import('../src/editor/scene.mjs');
+  const comp = demo([{ id: 'a', character: DEMO_SEGMENTS[0].character, text: ` ${DEMO_SEGMENTS[0].words.map((w) => w.word).join(' ')}! ` },
+    { id: 'p', type: 'pause', duration: 1 }]);
+  const dialogue = comp.clips.filter((c) => c.type === 'dialogue');
+  assert.ok(dialogue.length);
+  const end = dialogue.reduce((a, c) => a + c.end - c.start, 0);
+  for (const t of [0, end / 2, end - .01]) assert.deepEqual(subtitleAt(comp, t), { character: DEMO_SEGMENTS[0].character, text: `${DEMO_SEGMENTS[0].words.map((w) => w.word).join(' ')}!` });
+  assert.equal(subtitleAt(comp, end + .5), null);
+  assert.equal(subtitleAt(comp, end + 5), null);
+});

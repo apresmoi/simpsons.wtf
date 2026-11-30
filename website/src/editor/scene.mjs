@@ -1,7 +1,7 @@
 // scene.mjs: funciones puras (sin DOM, sin red). Compone una escena con pasos tipados
 // (diálogo / pausa / acción) en una sola línea de tiempo con stepId, claves de recorte y tomas elegidas.
 import {
-  tokenize, normalizeName, normalizeWord, kindOf, timeError, totalDuration, compileSteps, toNum, parseVideoId,
+  tokenize, normalizeName, normalizeWord, kindOf, timeError, totalDuration, locate, compileSteps, toNum, parseVideoId,
 } from './compiler.mjs';
 import { findPlans } from './variants.mjs';
 
@@ -157,7 +157,7 @@ export function composeScene(steps, { segments = [], visuals = [], kind = 'demo'
     const st = normalizeStep(raw);
     const id = st.id || `step${n}`;
     const r = {
-      id, index: n, type: st.type, character: st.character.trim(), tokens: [], blank: false, clips: [], missing: [], error: null,
+      id, index: n, type: st.type, character: st.character.trim(), text: st.text.trim(), tokens: [], blank: false, clips: [], missing: [], error: null,
       plans: [], planId: null, complete: false, takeSelected: false, takeLost: false, label: '',
     };
     out.steps.push(r);
@@ -289,4 +289,13 @@ export function staleTrimKeys(trims, steps, used, { segments = [], kind = 'demo'
     if (j < 0 || !/^\d+$/.test(rest.slice(j + 1)) || !resolvePlan(rest.slice(0, j), st.text, st.character, segments, k)) out.push(key);
   }
   return out;
+}
+
+/** The line to show as a subtitle at scene time t: the whole typed line while any of its words play. */
+export function subtitleAt(comp, t) {
+  const at = locate(comp?.clips || [], t);
+  const clip = at && comp.clips[at.index];
+  if (clip?.type !== 'dialogue') return null;
+  const step = comp.steps?.find((st) => st.id === clip.stepId);
+  return step?.text ? { character: step.character, text: step.text } : null;
 }
