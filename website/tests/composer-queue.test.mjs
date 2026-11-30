@@ -34,7 +34,8 @@ test('every join pairs two real pieces of the phrase, 2+ words each, never a lon
   const { buildComposerQueue } = await import('../src/review/composer-queue.mjs');
   const words = (list, t0) => list.split(' ').map((word, i) => ({ word, start: t0 + i, end: t0 + i + .8 }));
   const seg = (id, text, t0) => ({ id, kind: 'youtube', videoId: 'v', character: 'Moe', start: t0, end: t0 + 9, words: words(text, t0) });
-  const segments = [seg('a', 'que hay del limonero', 0), seg('b', 'por favor', 10), seg('c', 'que', 20), seg('d', 'hay', 30), seg('e', 'le dije', 40)];
+  const said = [0, 1, 2].map((i) => ({ ...seg(`x${i}`, 'hay por ahi que le', 100 + i * 10), character: 'Lisa' }));
+  const segments = [...said, seg('a', 'que hay del limonero', 0), seg('b', 'por favor', 10), seg('c', 'que', 20), seg('d', 'hay', 30), seg('e', 'le dije', 40)];
   const { queue } = buildComposerQueue({ segments, targets: [{ character: 'Moe', text: 'que hay por favor' }, { character: 'Moe', text: 'hay que le dije' }] });
   assert.deepEqual(queue.map((q) => q.targetText), ['que hay por favor']);
   assert.deepEqual([queue[0].left.text, queue[0].right.text], ['que hay', 'por favor']);
