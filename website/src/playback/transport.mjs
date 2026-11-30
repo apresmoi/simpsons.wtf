@@ -6,7 +6,10 @@ import { monitorClip } from "./playback.mjs";
 
 // YouTube owns its iframe DOM. React owns only the stable host element.
 // The site renders its own subtitles; YouTube's would show the source episode's words instead.
+// YouTube turns captions on by itself (account setting, or a video language unlike the viewer's) and loads
+// them lazily once playback starts, so they are switched off again whenever a video starts playing.
 function hideCaptions(player) {
+  try { player.setOption?.("captions", "track", {}); } catch {}
   try { player.unloadModule?.("captions"); player.unloadModule?.("cc"); } catch {}
 }
 
@@ -147,6 +150,7 @@ export function createTransport({ host, state: S, changed, message, flush }) {
             },
             // A viewer's "always show captions" setting loads the module later; drop it again.
             onApiChange: () => hideCaptions(e.player),
+            onStateChange: (ev) => { if (ev.data === 1) hideCaptions(e.player); },
             onError: (ev) => {
               if (e.timedOut) return;
               clearTimeout(to);
