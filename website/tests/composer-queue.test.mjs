@@ -48,3 +48,13 @@ test('a join never crosses the end of a sentence', async () => {
   const { queue } = buildComposerQueue({ segments, targets: [{ character: 'Moe', text: 'sean así. hay un' }] });
   assert.deepEqual(queue, []);
 });
+
+test('only joins whose two meeting words are commonly said together are queued', async () => {
+  const { buildComposerQueue, MIN_BRIDGE } = await import('../src/review/composer-queue.mjs');
+  const words = (list, t0) => list.split(' ').map((word, i) => ({ word, start: t0 + i, end: t0 + i + .8 }));
+  const seg = (id, text, t0, character = 'Moe') => ({ id, kind: 'youtube', videoId: 'v', character, start: t0, end: t0 + 9, words: words(text, t0) });
+  const corpus = Array.from({ length: MIN_BRIDGE }, (_, i) => seg(`x${i}`, 'que hay de nuevo', 100 + i * 10, 'Lisa'));
+  const segments = [...corpus, seg('a', 'dime que hay', 0), seg('b', 'de nuevo', 10), seg('c', 'el limonero', 20), seg('d', 'tengo frio', 30)];
+  const { queue } = buildComposerQueue({ segments, targets: [{ character: 'Moe', text: 'que hay de nuevo' }, { character: 'Moe', text: 'el limonero tengo frio' }] });
+  assert.deepEqual(queue.map((q) => q.targetText), ['que hay de nuevo']);
+});

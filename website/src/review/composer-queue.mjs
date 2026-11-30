@@ -11,6 +11,22 @@ const KEEP = ['type', 'videoId', 'sourceId', 'character', 'text', 'start', 'end'
 const pick = (clip) => Object.fromEntries(KEEP.filter((k) => clip[k] !== undefined).map((k) => [k, clip[k]]));
 // Labels hold for every cut meeting at the same two edge words, so queue items are keyed by those.
 const edgeOf = (left, right) => `${left.sourceId}#${left.srcTo - 1}>${right.sourceId}#${right.srcFrom}`;
+/** A join is only worth labeling when the two words meeting at it are said together this often in the catalog. */
+export const MIN_BRIDGE = 3;
+const normOf = (word) => tokenize(word)[0]?.norm;
+/** How often each adjacent word pair is said, across every character's lines. */
+export function bridgeCounts(segments) {
+  const counts = new Map();
+  for (const seg of segments) {
+    const words = (seg.words || []).map((w) => normOf(w.word));
+    for (let i = 1; i < words.length; i++) if (words[i - 1] && words[i]) {
+      const key = `${words[i - 1]} ${words[i]}`;
+      counts.set(key, (counts.get(key) || 0) + 1);
+    }
+  }
+  return counts;
+}
+
 /** Phrases are labeled as 4 to 6 word windows: short enough to plan in pieces of 2+ words each. */
 const windows = (run) => run.split(/(?<=[.!?…])\s+/).flatMap((sentence) => {
   // Windows stay inside one sentence, so the two sides always read as one phrase.
@@ -86,6 +102,8 @@ export function buildComposerQueue({ segments, targets, reviews = [], limit = 40
     if (!vocab.has(key)) vocab.set(key, new Set());
     for (const w of seg.words || []) vocab.get(key).add(tokenize(w.word)[0]?.norm);
   }
+  const bridges = bridgeCounts(segments);
+  const bridgeOf = (left, right) => bridges.get(`${normOf(left.text.split(/\s+/).at(-1))} ${normOf(right.text.split(/\s+/)[0])}`) || 0;
   const phrases = [], items = new Map(), seen = new Set();
   for (const { character, text } of targets) {
     const known = vocab.get(normalizeName(character || ''));
@@ -103,12 +121,13 @@ export function buildComposerQueue({ segments, targets, reviews = [], limit = 40
         if (Object.values(labels.pairVerdicts(left, right)).some((v) => v === 'good' || v === 'bad')) continue;
         const key = edgeOf(left, right);
         joins.add(key);
-        if (!items.has(key)) items.set(key, { id: pairId(left, right), character, targetText: `${left.text} ${right.text}`,
-          left: { ...left, type: 'dialogue' }, right: { ...right, type: 'dialogue' } });
+        // A bridge nobody says ("limonero tengo") is not worth a label; the phrase just waits.
+        if (!items.has(key)) items.set(key, bridgeOf(left, right) < MIN_BRIDGE ? null : { id: pairId(left, right), character,
+          targetText: `${left.text} ${right.text}`, bridge: bridgeOf(left, right), left: { ...left, type: 'dialogue' }, right: { ...right, type: 'dialogue' } });
       }
       phrases.push({ joins });
     }
   }
-  const queue = rankJoins(phrases).slice(0, limit).map(({ key, uses, completes }) => ({ ...items.get(key), uses, completes }));
+  const queue = rankJoins(phrases).filter(({ key }) => items.get(key)).slice(0, limit).map(({ key, uses, completes }) => ({ ...items.get(key), uses, completes }));
   return { queue, phrases: { total: phrases.length, ready: phrases.filter((p) => !p.joins.size).length } };
 }
