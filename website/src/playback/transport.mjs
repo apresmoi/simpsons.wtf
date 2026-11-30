@@ -403,7 +403,7 @@ export function createTransport({ host, state: S, changed, message, flush }) {
       notice(
         p
           ? `Review line ${p.index + 1} before playing.`
-          : "Write a line to play.",
+          : c?.errors?.[0] || "Write a line to play.",
         "warn",
       );
       return;

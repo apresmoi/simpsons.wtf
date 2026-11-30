@@ -123,3 +123,13 @@ test('a label covers every cut meeting at the same edge words; a bad side stays 
   const joinBad = applyLabels(segments, [review(...wide, 'bad', { problemSide: 'join' })]);
   assert.equal(joinBad.pairVerdicts(span('c', 1, 2), span('d', 1, 2)).audio, 'bad');
 });
+
+test('a saved take whose join was later labeled bad falls back to an allowed take and still plays', () => {
+  const saved = findPlans('hola mundo', 'Homer', segments, 'youtube', { limit: 12 }).find((p) => sources(p) === 'a+b');
+  const labels = applyLabels(segments, [review(cut('a'), cut('b'), 'bad', { problemSide: 'join' })]);
+  const scene = composeScene([{ id: 's', character: 'Homer', text: 'hola mundo', take: saved.id }],
+    { segments: labels.segments, kind: 'youtube', joinPolicy: createJoinPolicy({ labels }) });
+  assert.equal(scene.steps[0].takeLost, true);
+  assert.equal(scene.playable, true, scene.errors.join());
+  assert.notEqual(scene.clips.map((c) => c.sourceId).join('+'), 'a+b');
+});

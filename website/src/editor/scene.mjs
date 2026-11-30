@@ -185,6 +185,8 @@ export function composeScene(steps, { segments = [], visuals = [], kind = 'demo'
       let plan = null;
       if (st.take) {
         plan = r.plans.find((p) => p.id === st.take) || resolvePlan(st.take, st.text, st.character, pool, k);
+        // A take whose join was later labeled bad or wrong-voice is lost too: the best allowed take plays instead.
+        if (plan && joinPolicy && plan.clips.some((c, i) => i > 0 && !joinPolicy(plan.clips[i - 1], c).allowed)) plan = null;
         if (plan) r.takeSelected = true; else r.takeLost = true;
       }
       let partial = null;
@@ -266,7 +268,9 @@ export function composeScene(steps, { segments = [], visuals = [], kind = 'demo'
     // A labeled join plays as it was approved (a plain cut if no blend was set); unlabeled joins get the default.
     const blend = result.status === 'approved' ? result.blend : DEFAULT_BLEND;
     if (blend) out.clips[i].blend = blend;
-    if (!result.allowed) out.errors.push(`Line ${right.line}: audio join is ${result.status}. Choose another take.`);
+    if (!result.allowed) out.errors.push(result.status === 'wrong-character'
+      ? `Line ${right.line}: “${left.text}” or “${right.text}” was labeled as another voice, and no other take has these words. Try other words.`
+      : `Line ${right.line}: audio join is ${result.status}. Choose another take.`);
   }
   out.playable = !out.errors.length && !out.missing.length && out.clips.length > 0;
   out.duration = totalDuration(out.clips);
