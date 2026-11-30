@@ -109,3 +109,17 @@ test('a cut marked bad everywhere blocks clips cut on its edges, not words insid
   assert.equal(labels.clipAllowed({ sourceId: 'a', srcFrom: 0, srcTo: 3 }), true);
   assert.ok(plan([bad]).every((p) => !p.clips.some((c) => c.sourceId === 'a')));
 });
+
+test('a label covers every cut meeting at the same edge words; a bad side stays with its exact pieces', () => {
+  const span = (id, from, to) => ({ sourceId: id, srcFrom: from, srcTo: to });
+  const wide = [cut('c', { srcFrom: 0, srcTo: 2, start: 0, srcStart: 0 }), cut('d', { srcFrom: 1, srcTo: 3, end: 3.12, srcEnd: 3 })];
+  const good = applyLabels(segments, [review(...wide, 'good', { blend: { overlap: .04, fade: .1 } })]);
+  assert.equal(good.pairVerdicts(span('c', 1, 2), span('d', 1, 2)).audio, 'good');
+  assert.deepEqual(good.pairBlend(span('c', 1, 2), span('d', 1, 2)), { overlap: .04, fade: .1 });
+  assert.equal(good.pairVerdicts(span('c', 1, 2), span('d', 2, 3)).audio, 'unknown');
+  const sideBad = applyLabels(segments, [review(...wide, 'bad', { problemSide: 'left' })]);
+  assert.equal(sideBad.pairVerdicts(span('c', 1, 2), span('d', 1, 2)).audio, 'unknown');
+  assert.equal(sideBad.pairVerdicts(span('c', 0, 2), span('d', 1, 3)).audio, 'bad');
+  const joinBad = applyLabels(segments, [review(...wide, 'bad', { problemSide: 'join' })]);
+  assert.equal(joinBad.pairVerdicts(span('c', 1, 2), span('d', 1, 2)).audio, 'bad');
+});

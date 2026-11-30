@@ -9,7 +9,22 @@ import { pairId } from './pairs.mjs';
 
 const KEEP = ['type', 'videoId', 'sourceId', 'character', 'text', 'start', 'end', 'srcStart', 'srcEnd', 'srcFrom', 'srcTo', 'words', 'kind'];
 const pick = (clip) => Object.fromEntries(KEEP.filter((k) => clip[k] !== undefined).map((k) => [k, clip[k]]));
-const spanKey = (c) => `${c.sourceId}#${c.srcFrom}-${c.srcTo}`;
+// Labels hold for every cut meeting at the same two edge words, so queue items are keyed by those.
+const edgeOf = (left, right) => `${left.sourceId}#${left.srcTo - 1}>${right.sourceId}#${right.srcFrom}`;
+export const SIDE_WORDS = 3;
+
+/** Show a join with up to 3 words per side from the same source, so it is judged in context. Padding is kept. */
+export function widen(clip, seg, side) {
+  const words = seg?.words;
+  if (!Array.isArray(words) || clip.srcTo - clip.srcFrom >= SIDE_WORDS) return clip;
+  const from = side === 'left' ? Math.max(0, clip.srcTo - SIDE_WORDS) : clip.srcFrom;
+  const to = side === 'left' ? clip.srcTo : Math.min(words.length, clip.srcFrom + SIDE_WORDS);
+  const shiftStart = words[from].start - words[clip.srcFrom].start, shiftEnd = words[to - 1].end - words[clip.srcTo - 1].end;
+  const span = words.slice(from, to).map(({ word, start, end }) => ({ word, start, end }));
+  return { ...clip, srcFrom: from, srcTo: to, words: span, text: span.map((w) => w.word).join(' '),
+    start: clip.start + shiftStart, end: clip.end + shiftEnd,
+    ...(clip.srcStart != null && { srcStart: clip.srcStart + shiftStart }), ...(clip.srcEnd != null && { srcEnd: clip.srcEnd + shiftEnd }) };
+}
 /** Until a voice has this many good labels, its queue only joins pieces of 2+ words: each label then
  * checks more of that voice at once, and short words like "por" or "que" wait until the voice is known. */
 export const WARMUP_LABELS = 30;
@@ -77,6 +92,7 @@ export function rankJoins(phrases) {
  */
 export function buildComposerQueue({ segments, targets, reviews = [], limit = 400 }) {
   const labels = applyLabels(segments, reviews), joinPolicy = createJoinPolicy({ labels });
+  const byId = new Map(labels.segments.map((seg) => [seg.id, seg]));
   const vocab = new Map();
   for (const seg of labels.segments) {
     if (seg.kind !== 'youtube') continue;
@@ -109,13 +125,18 @@ export function buildComposerQueue({ segments, targets, reviews = [], limit = 40
       for (let i = 1; i < clips.length; i++) {
         const left = pick(clips[i - 1]), right = pick(clips[i]);
         if (Object.values(labels.pairVerdicts(left, right)).some((v) => v === 'good' || v === 'bad')) continue;
-        const key = `${spanKey(left)}|${spanKey(right)}`;
+        const key = edgeOf(left, right);
         joins.add(key);
-        if (!items.has(key)) items.set(key, { id: pairId(left, right), character, targetText: run, left: { ...left, type: 'dialogue' }, right: { ...right, type: 'dialogue' } });
+        if (items.has(key)) continue;
+        const l = widen(left, byId.get(left.sourceId), 'left'), r = widen(right, byId.get(right.sourceId), 'right');
+        // One-word sides ("que", "le") are too short to judge; such joins wait for a longer source.
+        items.set(key, l.srcTo - l.srcFrom < 2 || r.srcTo - r.srcFrom < 2 ? null
+          : { id: pairId(l, r), character, targetText: run, left: { ...l, type: 'dialogue' }, right: { ...r, type: 'dialogue' } });
       }
       phrases.push({ joins });
     }
   }
-  const queue = rankJoins(phrases).slice(0, limit).map(({ key, uses, completes }) => ({ ...items.get(key), uses, completes }));
+  const queue = rankJoins(phrases).filter(({ key }) => items.get(key)).slice(0, limit)
+    .map(({ key, uses, completes }) => ({ ...items.get(key), uses, completes }));
   return { queue, phrases: { total: phrases.length, ready: phrases.filter((p) => !p.joins.size).length } };
 }

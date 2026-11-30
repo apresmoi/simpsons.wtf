@@ -39,3 +39,17 @@ test('a voice with few good labels only gets joins between pieces of 2+ words', 
   assert.ok(queue.length > 0);
   for (const item of queue) for (const c of [item.left, item.right]) assert.ok(c.srcTo - c.srcFrom >= 2, JSON.stringify(item));
 });
+
+test('every queued side has 2 or 3 words, widened from its source with the padding kept', async () => {
+  const { buildComposerQueue, widen } = await import('../src/review/composer-queue.mjs');
+  const words = (list, t0) => list.split(' ').map((word, i) => ({ word, start: t0 + i, end: t0 + i + .8 }));
+  const seg = (id, text, t0) => ({ id, kind: 'youtube', videoId: 'v', character: 'Moe', start: t0, end: t0 + 9, words: words(text, t0) });
+  const a = seg('a', 'yo digo que', 0);
+  const w = widen({ sourceId: 'a', srcFrom: 2, srcTo: 3, start: 1.9, end: 2.9, srcStart: 2, srcEnd: 2.8, text: 'que' }, a, 'left');
+  assert.deepEqual([w.srcFrom, w.srcTo, w.text, +w.start.toFixed(3), w.end, w.srcStart], [0, 3, 'yo digo que', -.1, 2.9, 0]);
+  const segments = [a, seg('b', 'le dije', 20), seg('c', 'que', 40), seg('d', 'le', 50)];
+  const { queue } = buildComposerQueue({ segments, reviews: Array.from({ length: 40 }, () => ({ verdict: 'good', left: { character: 'Moe' } })),
+    targets: [{ character: 'Moe', text: 'que le dije yo' }, { character: 'Moe', text: 'le que' }] });
+  assert.ok(queue.length > 0);
+  for (const item of queue) for (const c of [item.left, item.right]) assert.ok(c.srcTo - c.srcFrom >= 2, JSON.stringify(item));
+});

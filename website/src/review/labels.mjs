@@ -18,18 +18,21 @@ export function spanOf(clip, byId) {
   return from >= 0 && last >= from ? { seg, from, to: last + 1 } : null;
 }
 const spanKey = (span) => `${span.seg.id}#${span.from}-${span.to}`;
+/** A join is heard at its two edge words: the last word on the left and the first on the right. */
+export const edgeKey = (a, b) => `${a.seg.id}#${a.to - 1}>${b.seg.id}#${b.from}`;
 
 /**
  * applyLabels(segments, reviews) -> { segments, pairVerdicts(left, right), clipAllowed(clip), stats }
  * - Proposed start/end become corrected word boundaries (latest review wins) and are marked so no padding is added.
- * - Pair verdicts (latest per mode, completed auditions only) are keyed by word spans.
+ * - Pair verdicts (latest per mode, completed auditions only) are keyed by word spans, and also by the
+ *   join's edge words so one label covers every cut meeting there (except bad verdicts blamed on one side).
  * - A clip overlapping words heard as the wrong character is never used for that character.
  * - When the reviewer named who actually speaks, those words become a new take for that character.
  */
 export function applyLabels(segments = [], reviews = []) {
   const byId = new Map(segments.map((s) => [s.id, s]));
   const ordered = reviews.filter(validateAnnotation).sort((a, b) => Date.parse(a.createdAt) - Date.parse(b.createdAt));
-  const starts = new Map(), ends = new Map(), verdicts = new Map(), blends = new Map(), wrong = new Map(), moved = new Map(), badStarts = new Set(), badEnds = new Set();
+  const starts = new Map(), ends = new Map(), verdicts = new Map(), blends = new Map(), edgeVerdicts = new Map(), edgeBlends = new Map(), wrong = new Map(), moved = new Map(), badStarts = new Set(), badEnds = new Set();
   const stats = { reviews: ordered.length, located: 0, fixes: 0, wrongCharacter: 0, reassigned: 0 };
   const deferred = [];
   const addVerdict = (review, spans) => {
@@ -38,6 +41,13 @@ export function applyLabels(segments = [], reviews = []) {
     verdicts.set(key, { audio: 'unknown', audiovisual: 'unknown', ...verdicts.get(key), [review.mode]: review.verdict });
     // The overlap and fade heard on the latest good audio label is how this join should play.
     if (review.mode === 'audio') blends.set(key, review.verdict === 'good' ? normalizeBlend(review.blend) : null);
+    // Good joins and joins heard as bad at the cut hold for any piece lengths meeting at the same edges;
+    // a bad verdict blamed on one side stays with those exact pieces.
+    if (review.verdict !== 'bad' || review.problemSide === 'join') {
+      const edge = edgeKey(spans[0], spans[1]);
+      edgeVerdicts.set(edge, { audio: 'unknown', audiovisual: 'unknown', ...edgeVerdicts.get(edge), [review.mode]: review.verdict });
+      if (review.mode === 'audio') edgeBlends.set(edge, review.verdict === 'good' ? normalizeBlend(review.blend) : null);
+    }
   };
   for (const review of ordered) {
     const spans = clipsOf(review).map((clip) => spanOf(clip, byId));
@@ -96,11 +106,17 @@ export function applyLabels(segments = [], reviews = []) {
     stats,
     pairVerdicts(left, right) {
       const a = spanOf(left, byId), b = spanOf(right, byId);
-      return (a && b && verdicts.get(pairKey(spanKey(a), spanKey(b)))) || unknown;
+      if (!a || !b) return unknown;
+      const exact = verdicts.get(pairKey(spanKey(a), spanKey(b))), edge = edgeVerdicts.get(edgeKey(a, b));
+      const out = { ...unknown, ...edge };
+      for (const mode in exact) if (exact[mode] !== 'unknown') out[mode] = exact[mode];
+      return out;
     },
     pairBlend(left, right) {
       const a = spanOf(left, byId), b = spanOf(right, byId);
-      return (a && b && blends.get(pairKey(spanKey(a), spanKey(b)))) || null;
+      if (!a || !b) return null;
+      const key = pairKey(spanKey(a), spanKey(b));
+      return blends.has(key) ? blends.get(key) : edgeBlends.get(edgeKey(a, b)) ?? null;
     },
     clipAllowed(clip) {
       const span = spanOf(clip, byId);
