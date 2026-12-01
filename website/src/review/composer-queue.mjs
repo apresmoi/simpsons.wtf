@@ -37,9 +37,11 @@ const windows = (run) => run.split(/(?<=[.!?…])\s+/).flatMap((sentence) => {
   for (let n = 4; n <= 6; n++) for (let i = 0; i + n <= w.length; i++) out.push(w.slice(i, i + n).join(' '));
   return out;
 });
-// Every piece has 2+ words, so both sides of a join are real parts of the phrase ("que" or "le" alone never
-// are). Words lifted from one place need no label, so a phrase must join at least two pieces.
-const chunky = (plan) => plan.clips.length > 1 && plan.clips.every((c) => c.srcTo - c.srcFrom >= 2);
+// Every piece has 2+ words and enough duration for YouTube to seek and crossfade reliably
+// (sub-350ms micro-clips like fast "el que" fall below YouTube's clock/buffering floor).
+export const MIN_CLIP_DURATION = 0.35;
+const chunky = (plan) => plan.clips.length > 1
+  && plan.clips.every((c) => c.srcTo - c.srcFrom >= 2 && (c.end - c.start) >= MIN_CLIP_DURATION);
 
 /** The parts of a line a character can already say: runs of 2+ known words between missing ones. */
 export function sayableRuns(text, known) {

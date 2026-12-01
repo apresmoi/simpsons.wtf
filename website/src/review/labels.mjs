@@ -32,7 +32,7 @@ export const edgeKey = (a, b) => `${a.seg.id}#${a.to - 1}>${b.seg.id}#${b.from}`
 export function applyLabels(segments = [], reviews = []) {
   const byId = new Map(segments.map((s) => [s.id, s]));
   const ordered = reviews.filter(validateAnnotation).sort((a, b) => Date.parse(a.createdAt) - Date.parse(b.createdAt));
-  const starts = new Map(), ends = new Map(), verdicts = new Map(), blends = new Map(), edgeVerdicts = new Map(), edgeBlends = new Map(), wrong = new Map(), moved = new Map(), badStarts = new Set(), badEnds = new Set();
+  const starts = new Map(), ends = new Map(), verdicts = new Map(), blends = new Map(), edgeVerdicts = new Map(), edgeBlends = new Map(), outBlends = new Map(), inBlends = new Map(), wrong = new Map(), moved = new Map(), badStarts = new Set(), badEnds = new Set();
   const voiceConfirmed = new Map(), visualReviews = new Map();
   const confirmVoice = (segId, count = 1) => voiceConfirmed.set(segId, (voiceConfirmed.get(segId) || 0) + count);
   const stats = { reviews: ordered.length, located: 0, fixes: 0, wrongCharacter: 0, reassigned: 0, visualVerified: 0 };
@@ -69,7 +69,14 @@ export function applyLabels(segments = [], reviews = []) {
     const key = pairKey(spanKey(spans[0]), spanKey(spans[1]));
     verdicts.set(key, { audio: 'unknown', audiovisual: 'unknown', ...verdicts.get(key), [review.mode]: review.verdict });
     // The overlap and fade heard on the latest good audio label is how this join should play.
-    if (review.mode === 'audio') blends.set(key, review.verdict === 'good' ? normalizeBlend(review.blend) : null);
+    if (review.mode === 'audio') {
+      const b = review.verdict === 'good' ? normalizeBlend(review.blend) : null;
+      blends.set(key, b);
+      if (review.verdict === 'good' && b) {
+        outBlends.set(`${spans[0].seg.id}#${spans[0].to - 1}`, b);
+        inBlends.set(`${spans[1].seg.id}#${spans[1].from}`, b);
+      }
+    }
     // Good joins and joins heard as bad at the cut hold for any piece lengths meeting at the same edges;
     // a bad verdict blamed on one side stays with those exact pieces.
     if (review.verdict !== 'bad' || review.problemSide === 'join') {
@@ -163,6 +170,13 @@ export function applyLabels(segments = [], reviews = []) {
       if (!a || !b) return null;
       const key = pairKey(spanKey(a), spanKey(b));
       return blends.has(key) ? blends.get(key) : edgeBlends.get(edgeKey(a, b)) ?? null;
+    },
+    suggestedBlend(left, right) {
+      const a = spanOf(left, byId), b = spanOf(right, byId);
+      if (!a || !b) return null;
+      const out = outBlends.get(`${a.seg.id}#${a.to - 1}`), inn = inBlends.get(`${b.seg.id}#${b.from}`);
+      if (out && inn) return normalizeBlend({ overlap: (out.overlap + inn.overlap) / 2, fade: (out.fade + inn.fade) / 2 });
+      return out || inn || null;
     },
     clipAllowed(clip) {
       const span = spanOf(clip, byId);

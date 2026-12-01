@@ -5,11 +5,8 @@ import { clipMemory, ruledOut } from '../review/clip-memory.mjs';
 import { BLEND_MAX, DEFAULT_BLEND, normalizeBlend } from '../playback/blend.mjs';
 
 type Blend = {overlap: number; fade: number};
-const BLEND_KEY = 'simpsons.wtf:label-blend';
 const NO_BLEND: Blend = {overlap: 0, fade: 0};
 const PRESETS: [string, Blend][] = [['Hard cut', NO_BLEND], ['Soft edges', {overlap: 0, fade: .02}], ['Default', DEFAULT_BLEND], ['Crossfade', {overlap: .05, fade: .05}], ['Long blend', {overlap: .1, fade: .1}]];
-// Unlabeled joins play with the editor's default blend, so that is what a new pair starts from.
-const lastBlend = (): Blend => { try { const saved = localStorage.getItem(BLEND_KEY); return saved ? normalizeBlend(JSON.parse(saved)) ?? NO_BLEND : {...DEFAULT_BLEND}; } catch { return {...DEFAULT_BLEND}; } };
 const ms = (s: number) => Math.round(s * 1000);
 type Mode = 'audio' | 'audiovisual';
 type Part = 'pair' | 'left' | 'middle' | 'right';
@@ -30,9 +27,11 @@ export function PairReview({allReviews=[],characters=[],wordTrials,queueKey,queu
   const [wrongCharacter,setWrongCharacter] = useState({left:false,middle:false,right:false});
   const [actual,setActual] = useState<Record<string,string>>({});
   const [localError,setLocalError] = useState('');
-  const [blend,setBlendState] = useState<Blend>(lastBlend);
+  const [blend,setBlendState] = useState<Blend>({...DEFAULT_BLEND});
+  const [blendSource,setBlendSource] = useState<string>('');
+  const [blendDirty,setBlendDirty] = useState(false);
   const [played,setPlayed] = useState<Part>('pair');
-  const setBlend = (next: Blend) => { onStop(); setBlendState(next); try { localStorage.setItem(BLEND_KEY, JSON.stringify(next)); } catch { /* Only the default is lost. */ } };
+  const setBlend = (next: Blend) => { onStop(); setBlendDirty(true); setBlendSource(''); setBlendState(next); };
   const pair = queue[index];
   const parts = pair?.middle ? trialSides : sides;
   const remembered = (part:string) => (pair && memory.get(pair[part])) || null;
@@ -47,11 +46,21 @@ export function PairReview({allReviews=[],characters=[],wordTrials,queueKey,queu
       if (fix.characterCorrect === false) { w[part] = true; if (fix.actualCharacter) a[part] = fix.actualCharacter; }
     }
     setBounds(b); setTexts(t); setWrongCharacter(w); setActual(a); setLocalError('');
-    // A join labeled before plays the way it was heard; otherwise keep the last setting used.
-    const before = pair && allReviews.filter(r=>r.pairId===pair.id && r.mode==='audio').at(-1);
-    setBlendState(before ? normalizeBlend(before.blend) ?? NO_BLEND : lastBlend());
+    setBlendDirty(false);
+    // Load exact/edge/cut-memory crossfade if known, otherwise clean default (never stuck on the previous pair).
+    const known = pair && !pair.middle ? memory.blendFor(pair.left, pair.right) : null;
+    setBlendState(known ? known.blend ?? NO_BLEND : {...DEFAULT_BLEND});
+    setBlendSource(known ? known.source : '');
   // eslint-disable-next-line react-hooks/exhaustive-deps
   },[pair?.id,mode]);
+  // If labels finish syncing from the server after this pair mounts, load its saved crossfade unless edited.
+  useEffect(()=>{
+    if (!pair || pair.middle || blendDirty) return;
+    const known = memory.blendFor(pair.left, pair.right);
+    setBlendState(known ? known.blend ?? NO_BLEND : {...DEFAULT_BLEND});
+    setBlendSource(known ? known.source : '');
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  },[memory]);
   const move=(n:number,forward=true,known=memory)=>{onStop();if(forward)n=skipFrom(n,known);setIndex(n);try {localStorage.setItem(progressKey,String(n));} catch { /* Reviews still report storage errors when saved. */ }};
   const adjusted=()=>({...pair,blend:normalizeBlend(blend),...Object.fromEntries(parts.map(part=>[part,{
     ...pair[part],start:bounds[part+'Start']??pair[part].start,end:bounds[part+'End']??pair[part].end,
@@ -82,7 +91,7 @@ export function PairReview({allReviews=[],characters=[],wordTrials,queueKey,queu
         onChange={(edge,value)=>{onStop();setLocalError('');setBounds(old=>({...old,[part+(edge==='start'?'Start':'End')]:value}));}}
         />)}</div>
       {mode==='audio' && <div className="pr-blend" role="group" aria-label="How the clips meet">
-        <div className="pr-blend-presets"><span>How the clips meet</span>{PRESETS.map(([name,value])=><button key={name} className="btn" aria-pressed={blend.overlap===value.overlap&&blend.fade===value.fade} onClick={()=>setBlend(value)}>{name}</button>)}</div>
+        <div className="pr-blend-presets"><span>How the clips meet{blendSource==='pair'||blendSource==='edge'?' · saved':blendSource==='cut'?' · from cut memory':''}</span>{PRESETS.map(([name,value])=><button key={name} className="btn" aria-pressed={blend.overlap===value.overlap&&blend.fade===value.fade} onClick={()=>setBlend(value)}>{name}</button>)}</div>
         {(['overlap','fade'] as const).map(key=><label key={key} className="pr-blend-slider">
           <span>{key==='overlap'?'Overlap':'Fade'}<small>{key==='overlap'?'next clip starts this early':'how long the volume hands over'}</small></span>
           <input type="range" min={0} max={ms(BLEND_MAX)} step={5} value={ms(blend[key])} onChange={e=>setBlend({...blend,[key]:Number(e.target.value)/1000})}/>

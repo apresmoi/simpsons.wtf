@@ -265,8 +265,8 @@ export function composeScene(steps, { segments = [], visuals = [], kind = 'demo'
     const original=joinPolicy(left.padded ? {...left,start:left.srcStart,end:left.srcEnd} : left, right.padded ? {...right,start:right.srcStart,end:right.srcEnd} : right);
     const result=original.allowed ? joinPolicy(left,right) : original;
     out.joins.push({left:i-1,right:i,...result});
-    // A labeled join plays as it was approved (a plain cut if no blend was set); unlabeled joins get the default.
-    const blend = result.status === 'approved' ? result.blend : DEFAULT_BLEND;
+    // Approved joins play exactly as labeled (null = plain cut); unlabeled joins reuse learned cut memory or default.
+    const blend = result.status === 'approved' ? result.blend : (result.blend ?? DEFAULT_BLEND);
     if (blend) out.clips[i].blend = blend;
     if (!result.allowed) out.errors.push(result.status === 'wrong-character'
       ? `Line ${right.line}: “${left.text}” or “${right.text}” was labeled as another voice, and no other take has these words. Try other words.`

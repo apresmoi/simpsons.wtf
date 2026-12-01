@@ -19,10 +19,32 @@ const cutId = c => JSON.stringify([c.videoId,c.sourceId,c.character,c.start,c.en
  * Pass `labels` from applyLabels to match by catalog words; bare `reviews` match exact cuts only.
  */
 export const APPROVED_BONUS = -1;
+const phonetic = (word) => String(word || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zñ]/g, '')
+  .replace(/h/g, '').replace(/v/g, 'b').replace(/ll/g, 'y').replace(/qu/g, 'k').replace(/c([ei])/g, 's$1').replace(/c/g, 'k');
+const sharedPrefix = (a, b) => { let n = 0; while (n < 3 && n < a.length && n < b.length && a[n] === b[n]) n++; return n; };
+const sharedSuffix = (a, b) => { let n = 0; while (n < 3 && n < a.length && n < b.length && a[a.length - 1 - n] === b[b.length - 1 - n]) n++; return n; };
+
+/** Coarticulation match: rewards left cuts whose next source word starts like right's first word (e.g. "no [eleonora]" + "elena"), and vice versa. */
+export function coarticulationMatch(left, right, segById) {
+  const sl = segById?.get(left?.sourceId), sr = segById?.get(right?.sourceId);
+  if (!sl?.words || !sr?.words) return 0;
+  let score = 0;
+  if (Number.isInteger(left.srcTo) && Number.isInteger(right.srcFrom)) {
+    const nextSrc = phonetic(sl.words[left.srcTo]?.word);
+    const rightFirst = phonetic(sr.words[right.srcFrom]?.word);
+    score += sharedPrefix(nextSrc, rightFirst);
+    const prevSrc = phonetic(sr.words[right.srcFrom - 1]?.word);
+    const leftLast = phonetic(sl.words[left.srcTo - 1]?.word);
+    score += sharedSuffix(prevSrc, leftLast);
+  }
+  return score;
+}
+
 export function createJoinPolicy({reviews=[], labels=null, profiles={}, thresholds=null, strict=false}={}) {
   const wrong = labels ? null : new Set(reviews.filter(validateAnnotation).flatMap(r=>[r.left,r.right]).filter(c=>c.characterCorrect===false).map(cutId));
   const clipAllowed = labels ? labels.clipAllowed : clip => !wrong.has(cutId(clip));
   const verdictsOf = labels ? labels.pairVerdicts : (left,right) => pairPreference(left,right,reviews);
+  const segById = labels?.segments ? new Map(labels.segments.map((s) => [s.id, s])) : null;
   // Uncalibrated measurements rank candidates only. Unknown never means approved.
   const policy = (left,right) => {
     if (!clipAllowed(left) || !clipAllowed(right)) return {allowed:false,status:'wrong-character',penalty:0};
@@ -30,13 +52,15 @@ export function createJoinPolicy({reviews=[], labels=null, profiles={}, threshol
     const verdicts=Object.values(verdictsOf(left,right));
     if (verdicts.includes('bad')) return {allowed:false,status:'rejected',penalty:0};
     if (verdicts.includes('good')) return {allowed:true,status:'approved',penalty:APPROVED_BONUS,blend:labels?.pairBlend?.(left,right) ?? null};
+    const coart = Math.min(0.45, coarticulationMatch(left, right, segById) * 0.15);
+    const suggested = labels?.suggestedBlend?.(left, right) ?? null;
     const distance=acousticDistance(profiles[cutKey(left)]?.end, profiles[cutKey(right)]?.start);
     const calibrated=thresholds?.validated === true && ['loudness','pitch','spectrum'].every(k=>Number.isFinite(thresholds[k]) && thresholds[k]>0);
-    if (!distance) return {allowed:!strict,status:'unknown',penalty:1};
-    const penalty=distance.loudness/6+distance.pitch/4+distance.spectrum;
-    if (!calibrated) return {allowed:!strict,status:'unvalidated',penalty};
+    if (!distance) return {allowed:!strict,status:'unknown',penalty:1 - coart,blend:suggested};
+    const penalty=Math.max(0, distance.loudness/6+distance.pitch/4+distance.spectrum - coart);
+    if (!calibrated) return {allowed:!strict,status:'unvalidated',penalty,blend:suggested};
     const allowed=Object.keys(distance).every(k=>distance[k]<=thresholds[k]);
-    return {allowed,status:allowed?'compatible':'incompatible',penalty,distance};
+    return {allowed,status:allowed?'compatible':'incompatible',penalty,distance,blend:suggested};
   };
   policy.clipAllowed = clipAllowed;
   return policy;

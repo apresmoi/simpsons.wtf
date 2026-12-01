@@ -540,7 +540,8 @@ export function createTransport({ host, state: S, changed, message, flush }) {
     let fader = null, faderStop = false;
     const startFader = () => {
       const activatedAt = now(), limit = activatedAt + (c.end - startAt + 1) * 1000;
-      let volume = fadeIn ? 0 : 100;
+      // Avoid YouTube's silent-unmute quirk: start fade-in at 1% instead of 0% right after unMute.
+      let volume = fadeIn ? 1 : 100;
       e.player.setVolume(volume);
       fader = (async () => {
         while (gen === S.gen && !faderStop && now() < limit) {
@@ -581,9 +582,14 @@ export function createTransport({ host, state: S, changed, message, flush }) {
           }
           else { stopPicture(); yt.show(key); }
           if (audible) {
-            if (blended) startFader();
-            else e.player.setVolume(100);
-            e.player.unMute();
+            if (blended) {
+              e.player.setVolume(fadeIn ? 1 : 100);
+              e.player.unMute();
+              startFader();
+            } else {
+              e.player.setVolume(100);
+              e.player.unMute();
+            }
           }
           warmAhead(i, () => gen === S.gen && S.playing);
         },
