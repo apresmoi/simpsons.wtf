@@ -16,6 +16,8 @@ import { clipMemory } from '../review/clip-memory.mjs';
 import { LabelProgress } from './LabelProgress';
 import { stories } from '../editor/store.mjs';
 import fixedTargets from '../../review/targets.json';
+import joinScores from '../../review/join-scores.json';
+import { catalogTargets, mainVoices } from '../review/composer-queue.mjs';
 import type { Clip } from '../types';
 import '../review/workspace.css';
 
@@ -48,14 +50,8 @@ export function ReviewWorkspace({ mode = 'audio', onClose }: { mode?: Mode; onCl
   return <ReviewQueues dataset={dataset} mode={mode} onClose={onClose}/>;
 }
 const CHOSEN_KEY = 'simpsons.wtf:label-characters';
-// "Everyone" ranks the voices with enough material to build phrases from.
-const MAIN_VOICE_WORDS = 150;
-/** Your own lines first, then every catalog line re-voiced for each chosen character. */
 function targetsFor(dataset:any, chosen:string[]) {
-  const voices = chosen.length ? chosen : dataset.characters.filter((c:string) => dataset.words.get(c) >= MAIN_VOICE_WORDS);
-  const lines = [...new Set(dataset.segments.map((s:any) => (s.words || []).map((w:any) => w.word).join(' ')))]
-    .filter((text:any) => text.split(/\s+/).length >= 3);
-  return [...dataset.targets.filter((t:any) => voices.includes(t.character)), ...lines.flatMap((text:any) => voices.map((character:string) => ({character, text})))];
+  return catalogTargets(dataset.segments, dataset.targets, chosen.length ? chosen : mainVoices(dataset.segments));
 }
 function ReviewQueues({dataset,mode,onClose}: {dataset:any;mode:Mode;onClose:()=>void}) {
   const [wordTrials,setWordTrials] = useState(false);
@@ -72,7 +68,7 @@ function ReviewQueues({dataset,mode,onClose}: {dataset:any;mode:Mode;onClose:()=
     const worker = new Worker(new URL('../review/queue-worker.mjs', import.meta.url), {type: 'module'});
     worker.onmessage = (e) => setRanked(e.data);
     let reviews = dataset.reviews; try { reviews = loadReviews(localStorage); } catch {}
-    worker.postMessage({segments: dataset.segments, targets: targetsFor(dataset, chosen), reviews});
+    worker.postMessage({segments: dataset.segments, targets: targetsFor(dataset, chosen), reviews, goodChance: joinScores});
     return () => worker.terminate();
   }, [dataset, chosen]);
   const active = mode === 'audio' && wordTrials;

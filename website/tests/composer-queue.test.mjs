@@ -59,3 +59,14 @@ test('only joins whose two meeting words are commonly said together are queued',
   const { queue } = buildComposerQueue({ segments, targets: [{ character: 'Moe', text: 'que hay de nuevo' }, { character: 'Moe', text: 'el limonero tengo frio' }] });
   assert.deepEqual(queue.map((q) => q.targetText), ['que hay de nuevo']);
 });
+
+test('a join likely heard as good comes before an equally useful one likely heard as bad', () => {
+  const phrases = [{ joins: ['risky'] }, { joins: ['safe'] }];
+  assert.deepEqual(rankJoins(phrases).map((o) => o.key), ['risky', 'safe']);
+  const chance = { risky: .2, safe: .9 };
+  assert.deepEqual(rankJoins(phrases, (k) => chance[k]).map((o) => o.key), ['safe', 'risky']);
+  // Usefulness still counts: a join three phrases need beats a safer one only one phrase needs.
+  const shared = [{ joins: ['risky'] }, { joins: ['risky'] }, { joins: ['risky'] }, { joins: ['safe'] }];
+  assert.equal(rankJoins(shared, (k) => chance[k])[0].key, 'safe');
+  assert.equal(rankJoins(shared, (k) => ({ risky: .5, safe: .9 })[k])[0].key, 'risky');
+});

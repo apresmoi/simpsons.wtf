@@ -57,9 +57,10 @@ export function sayableRuns(text, known) {
 /**
  * Greedy set cover: a join's value is the sum, over phrases that need it, of 1 / (that phrase's joins
  * still unlabeled). Labeling the best join first finishes shared and nearly-done phrases soonest.
- * phrases: [{joins: Set<key>}]. Returns [{key, uses, completes}] in labeling order.
+ * phrases: [{joins: Set<key>}]. weight(key) scales a join's value, e.g. the chance it is heard as good:
+ * a bad label unlocks nothing. Returns [{key, uses, completes}] in labeling order.
  */
-export function rankJoins(phrases) {
+export function rankJoins(phrases, weight = () => 1) {
   const left = phrases.map((p) => new Set(p.joins)), byJoin = new Map(), score = new Map();
   left.forEach((set, i) => {
     for (const j of set) {
@@ -71,7 +72,7 @@ export function rankJoins(phrases) {
   const order = [];
   while (score.size) {
     let best = null, bestScore = -1;
-    for (const [j, v] of score) if (v > bestScore + 1e-12 || (Math.abs(v - bestScore) <= 1e-12 && j < best)) { best = j; bestScore = v; }
+    for (const [j, raw] of score) { const v = raw * weight(j); if (v > bestScore + 1e-12 || (Math.abs(v - bestScore) <= 1e-12 && j < best)) { best = j; bestScore = v; } }
     const users = byJoin.get(best);
     score.delete(best);
     let completes = 0;
@@ -87,13 +88,26 @@ export function rankJoins(phrases) {
   return order;
 }
 
+/** Voices with enough material to build phrases from; "Everyone" in the labeler. */
+export const MAIN_VOICE_WORDS = 150;
+export function mainVoices(segments) {
+  const words = new Map();
+  for (const seg of segments) words.set(seg.character, (words.get(seg.character) || 0) + (seg.words?.length || 0));
+  return [...words].filter(([, n]) => n >= MAIN_VOICE_WORDS).map(([c]) => c);
+}
+/** Your own lines first, then every catalog line of 3+ words re-voiced for each voice. */
+export function catalogTargets(segments, fixed, voices) {
+  const lines = [...new Set(segments.map((s) => (s.words || []).map((w) => w.word).join(' ')))].filter((text) => text.split(/\s+/).length >= 3);
+  return [...fixed.filter((t) => voices.includes(t.character)), ...lines.flatMap((text) => voices.map((character) => ({ character, text })))];
+}
+
 /**
  * targets: [{character, text}]. Every line is cut into the runs each character can say, then the
  * editor's best take made of 2+ word pieces decides which joins need a label.
  * Returns {queue: [{id, character, targetText, left, right, uses, completes}], phrases: {total, ready}}.
- * @param {{segments: any[], targets: any[], reviews?: any[], limit?: number}} options
+ * @param {{segments: any[], targets: any[], reviews?: any[], limit?: number, goodChance?: {scores: Record<string, number>, average: number} | null}} options
  */
-export function buildComposerQueue({ segments, targets, reviews = [], limit = 400 }) {
+export function buildComposerQueue({ segments, targets, reviews = [], limit = 400, goodChance = null }) {
   const labels = applyLabels(segments, reviews), joinPolicy = createJoinPolicy({ labels });
   const vocab = new Map();
   for (const seg of labels.segments) {
@@ -128,6 +142,8 @@ export function buildComposerQueue({ segments, targets, reviews = [], limit = 40
       phrases.push({ joins });
     }
   }
-  const queue = rankJoins(phrases).filter(({ key }) => items.get(key)).slice(0, limit).map(({ key, uses, completes }) => ({ ...items.get(key), uses, completes }));
+  // Predicted chance each join is heard as good (scored offline from the audio); unscored joins get the average.
+  const chances = goodChance?.scores || {}, average = goodChance?.average ?? 1;
+  const queue = rankJoins(phrases, (key) => chances[key] ?? average).filter(({ key }) => items.get(key)).slice(0, limit).map(({ key, uses, completes }) => ({ ...items.get(key), key, uses, completes }));
   return { queue, phrases: { total: phrases.length, ready: phrases.filter((p) => !p.joins.size).length } };
 }
