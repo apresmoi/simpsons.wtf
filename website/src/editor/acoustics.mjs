@@ -52,12 +52,15 @@ export function createJoinPolicy({reviews=[], labels=null, profiles={}, threshol
     const verdicts=Object.values(verdictsOf(left,right));
     if (verdicts.includes('bad')) return {allowed:false,status:'rejected',penalty:0};
     if (verdicts.includes('good')) return {allowed:true,status:'approved',penalty:APPROVED_BONUS,blend:labels?.pairBlend?.(left,right) ?? null};
-    const coart = Math.min(0.45, coarticulationMatch(left, right, segById) * 0.15);
+    const coart = Math.min(0.35, coarticulationMatch(left, right, segById) * 0.12);
+    const tierPenalty = { proven: 0.25, strong: 0.4, partial: 0.75, unknown: 1, noisy: 1.35 };
+    const health = labels?.edgeHealth?.(left, right);
+    const basePenalty = tierPenalty[health?.tier || 'unknown'] ?? 1;
     const suggested = labels?.suggestedBlend?.(left, right) ?? null;
     const distance=acousticDistance(profiles[cutKey(left)]?.end, profiles[cutKey(right)]?.start);
     const calibrated=thresholds?.validated === true && ['loudness','pitch','spectrum'].every(k=>Number.isFinite(thresholds[k]) && thresholds[k]>0);
-    if (!distance) return {allowed:!strict,status:'unknown',penalty:1 - coart,blend:suggested};
-    const penalty=Math.max(0, distance.loudness/6+distance.pitch/4+distance.spectrum - coart);
+    if (!distance) return {allowed:!strict,status:'unknown',penalty:Math.max(0, basePenalty - coart),blend:suggested};
+    const penalty=Math.max(0, distance.loudness/6+distance.pitch/4+distance.spectrum + (basePenalty - 1) - coart);
     if (!calibrated) return {allowed:!strict,status:'unvalidated',penalty,blend:suggested};
     const allowed=Object.keys(distance).every(k=>distance[k]<=thresholds[k]);
     return {allowed,status:allowed?'compatible':'incompatible',penalty,distance,blend:suggested};

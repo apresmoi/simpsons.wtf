@@ -135,6 +135,8 @@ export function buildComposerQueue({ segments, targets, reviews = [], limit = 40
       for (let i = 1; i < clips.length; i++) {
         const left = pick(clips[i - 1]), right = pick(clips[i]);
         if (Object.values(labels.pairVerdicts(left, right)).some((v) => v === 'good' || v === 'bad')) continue;
+        // Both cut edges already proven clean with zero bad history (100% held-out pass rate): no re-label needed.
+        if (labels.edgeHealth(left, right).tier === 'proven') continue;
         const key = edgeOf(left, right);
         joins.add(key);
         // A bridge nobody says ("limonero tengo") is not worth a label; the phrase just waits.

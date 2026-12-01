@@ -32,7 +32,8 @@ export const edgeKey = (a, b) => `${a.seg.id}#${a.to - 1}>${b.seg.id}#${b.from}`
 export function applyLabels(segments = [], reviews = []) {
   const byId = new Map(segments.map((s) => [s.id, s]));
   const ordered = reviews.filter(validateAnnotation).sort((a, b) => Date.parse(a.createdAt) - Date.parse(b.createdAt));
-  const starts = new Map(), ends = new Map(), verdicts = new Map(), blends = new Map(), edgeVerdicts = new Map(), edgeBlends = new Map(), outBlends = new Map(), inBlends = new Map(), wrong = new Map(), moved = new Map(), badStarts = new Set(), badEnds = new Set();
+  const starts = new Map(), ends = new Map(), verdicts = new Map(), blends = new Map(), edgeVerdicts = new Map(), edgeBlends = new Map(), outBlends = new Map(), inBlends = new Map(), exitStats = new Map(), entryStats = new Map(), wrong = new Map(), moved = new Map(), badStarts = new Set(), badEnds = new Set();
+  const bump = (map, k, field) => { const cur = map.get(k) || { good: 0, bad: 0 }; cur[field]++; map.set(k, cur); };
   const voiceConfirmed = new Map(), visualReviews = new Map();
   const confirmVoice = (segId, count = 1) => voiceConfirmed.set(segId, (voiceConfirmed.get(segId) || 0) + count);
   const stats = { reviews: ordered.length, located: 0, fixes: 0, wrongCharacter: 0, reassigned: 0, visualVerified: 0 };
@@ -72,9 +73,14 @@ export function applyLabels(segments = [], reviews = []) {
     if (review.mode === 'audio') {
       const b = review.verdict === 'good' ? normalizeBlend(review.blend) : null;
       blends.set(key, b);
-      if (review.verdict === 'good' && b) {
-        outBlends.set(`${spans[0].seg.id}#${spans[0].to - 1}`, b);
-        inBlends.set(`${spans[1].seg.id}#${spans[1].from}`, b);
+      const outKey = `${spans[0].seg.id}#${spans[0].to - 1}`, inKey = `${spans[1].seg.id}#${spans[1].from}`;
+      if (review.verdict === 'good') {
+        bump(exitStats, outKey, 'good');
+        bump(entryStats, inKey, 'good');
+        if (b) { outBlends.set(outKey, b); inBlends.set(inKey, b); }
+      } else if (review.verdict === 'bad' && review.problemSide === 'join') {
+        bump(exitStats, outKey, 'bad');
+        bump(entryStats, inKey, 'bad');
       }
     }
     // Good joins and joins heard as bad at the cut hold for any piece lengths meeting at the same edges;
@@ -177,6 +183,20 @@ export function applyLabels(segments = [], reviews = []) {
       const out = outBlends.get(`${a.seg.id}#${a.to - 1}`), inn = inBlends.get(`${b.seg.id}#${b.from}`);
       if (out && inn) return normalizeBlend({ overlap: (out.overlap + inn.overlap) / 2, fade: (out.fade + inn.fade) / 2 });
       return out || inn || null;
+    },
+    /** Per-edge recombination health learned from prior audio labels (O(N) edges instead of O(N^2) pairs). */
+    edgeHealth(left, right) {
+      const a = spanOf(left, byId), b = spanOf(right, byId);
+      const zero = { good: 0, bad: 0 };
+      if (!a || !b) return { left: zero, right: zero, tier: 'unknown' };
+      const l = exitStats.get(`${a.seg.id}#${a.to - 1}`) || zero;
+      const r = entryStats.get(`${b.seg.id}#${b.from}`) || zero;
+      const tier = (l.good > 0 && l.bad === 0 && r.good > 0 && r.bad === 0) ? 'proven'
+        : (l.good > l.bad && r.good > r.bad) ? 'strong'
+        : ((l.bad >= l.good && l.bad > 0) || (r.bad >= r.good && r.bad > 0)) ? 'noisy'
+        : (l.good > 0 || r.good > 0) ? 'partial'
+        : 'unknown';
+      return { left: l, right: r, tier };
     },
     clipAllowed(clip) {
       const span = spanOf(clip, byId);

@@ -81,3 +81,34 @@ test('composer queue filters out sub-350ms micro-clips that YouTube cannot relia
   });
   assert.deepEqual(queue, []);
 });
+
+test('proven-clean edge recombination ranks ahead of unreviewed takes and needs no re-label', () => {
+  const aGood = makeSeg('a1', 'Homero', ['yo', 'quiero'], 0);
+  const aUnknown = makeSeg('a2', 'Homero', ['yo', 'quiero'], 10);
+  const bHelper = makeSeg('b1', 'Homero', ['una', 'duff'], 20);
+  const dHelper = makeSeg('d1', 'Homero', ['vamos', 'todos'], 30);
+  const cGood = makeSeg('c1', 'Homero', ['ir', 'ahora'], 40);
+  const cUnknown = makeSeg('c2', 'Homero', ['ir', 'ahora'], 50);
+  const segments = [aUnknown, aGood, bHelper, dHelper, cUnknown, cGood];
+  const reviews = [
+    audioReview(clipOf(aGood, 0, 2), clipOf(bHelper, 0, 2), { blend: { overlap: 0.05, fade: 0.06 } }),
+    audioReview(clipOf(dHelper, 0, 2), clipOf(cGood, 0, 2), { blend: { overlap: 0.03, fade: 0.04 } }),
+  ];
+  const labels = applyLabels(segments, reviews);
+  assert.equal(labels.edgeHealth(clipOf(aGood, 0, 2), clipOf(cGood, 0, 2)).tier, 'proven');
+  assert.equal(labels.edgeHealth(clipOf(aUnknown, 0, 2), clipOf(cUnknown, 0, 2)).tier, 'unknown');
+
+  const joinPolicy = createJoinPolicy({ labels });
+  const plans = findPlans('yo quiero ir ahora', 'Homero', labels.segments, 'youtube', { limit: 6, joinPolicy });
+  assert.equal(plans[0].clips[0].sourceId, 'a1');
+  assert.equal(plans[0].clips[1].sourceId, 'c1');
+
+  const corpus = Array.from({ length: MIN_BRIDGE }, (_, i) => makeSeg(`k${i}`, 'Lisa', ['quiero', 'ir'], 100 + i * 10));
+  const { queue, phrases } = buildComposerQueue({
+    segments: [...corpus, ...segments],
+    targets: [{ character: 'Homero', text: 'yo quiero ir ahora' }],
+    reviews,
+  });
+  assert.equal(queue.length, 0);
+  assert.equal(phrases.ready, 1);
+});
