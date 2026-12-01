@@ -1,6 +1,6 @@
 /** Exact, directional cut reviews. Suggested trims never modify the originals. */
 export const REVIEW_STORAGE_KEY = 'simpsons.wtf:pair-reviews:v1';
-const MODES = ['audio', 'audiovisual'];
+const MODES = ['audio', 'audiovisual', 'visual'];
 const VERDICTS = ['good', 'bad', 'unsure'];
 const SIDES = ['left', 'right', 'both', 'join', 'none'];
 const clone = (value) => JSON.parse(JSON.stringify(value));
@@ -32,6 +32,10 @@ export function wordTrialId({targetText, left, middle, right}) {
   return `word-trial-v1:${JSON.stringify([targetText, ...[left, middle, right].map(cutIdentity)])}`;
 }
 
+export function shotId(clip) {
+  return `shot-v1:${JSON.stringify(cutIdentity(clip))}`;
+}
+
 export function buildPairQueue(clips, limit = 20) {
   if (!Array.isArray(clips) || !Number.isFinite(limit) || limit <= 0) return [];
   const queue = [], seen = new Set();
@@ -49,19 +53,22 @@ export function buildPairQueue(clips, limit = 20) {
 }
 
 export function validateAnnotation(record) {
-  return Boolean(record && validClip(record.left) && validClip(record.right)
+  if (!record || !MODES.includes(record.mode) || !VERDICTS.includes(record.verdict)
+    || !Array.isArray(record.issues) || !record.issues.every(text)
+    || !text(record.notes) || !text(record.createdAt)
+    || !/^\d{4}-\d{2}-\d{2}T/.test(record.createdAt) || !Number.isFinite(Date.parse(record.createdAt))) return false;
+  if (record.mode === 'visual') {
+    return Boolean(validClip(record.shot) && record.pairId === shotId(record.shot));
+  }
+  return Boolean(validClip(record.left) && validClip(record.right)
     && record.left.character === record.right.character
     && (record.middle
       ? validClip(record.middle) && record.middle.character === record.left.character
         && typeof record.targetText === 'string' && Boolean(record.targetText.trim())
         && record.pairId === wordTrialId(record)
       : record.pairId === pairId(record.left, record.right))
-    && MODES.includes(record.mode) && VERDICTS.includes(record.verdict)
     && SIDES.includes(record.problemSide)
-    && Array.isArray(record.issues) && record.issues.every(text)
-    && text(record.heardBefore) && text(record.heardAfter) && text(record.notes)
-    && text(record.createdAt) && /^\d{4}-\d{2}-\d{2}T/.test(record.createdAt)
-    && Number.isFinite(Date.parse(record.createdAt)));
+    && text(record.heardBefore) && text(record.heardAfter));
 }
 
 function readRecords(storage) {
@@ -96,6 +103,17 @@ function effectiveCut(clip) {
 
 export function completedAudition(review) {
   const audition = review.audition;
+  if (review.mode === 'visual') {
+    const effective = effectiveCut(review.shot);
+    if (!audition || audition.completed !== true || audition.failed !== false
+      || audition.part !== 'shot' || audition.mode !== 'visual' || audition.pairId !== review.pairId
+      || review.issues.includes('buffering')
+      || !Array.isArray(audition.requested) || audition.requested.length !== 1) return false;
+    if (audition.cuts != null && (!Array.isArray(audition.cuts) || audition.cuts.length !== 1
+      || audition.cuts.some(cut => !cut || cut.overshoot))) return false;
+    const requested = audition.requested[0];
+    return requested?.videoId === effective.videoId && requested.start === effective.start && requested.end === effective.end;
+  }
   const effective = [effectiveCut(review.left), effectiveCut(review.right)];
   if (!audition || audition.completed !== true || audition.failed !== false
     || audition.part !== 'pair' || audition.mode !== review.mode || audition.pairId !== review.pairId
@@ -116,7 +134,7 @@ export function pairPreference(left, right, reviews) {
   if (!validClip(left) || !validClip(right) || !Array.isArray(reviews)) return result;
   const id = pairId(effectiveCut(left), effectiveCut(right)), latest = {};
   for (const review of reviews) {
-    if (review.middle || !validateAnnotation(review) || pairId(effectiveCut(review.left), effectiveCut(review.right)) !== id) continue;
+    if (review.middle || review.mode === 'visual' || !validateAnnotation(review) || pairId(effectiveCut(review.left), effectiveCut(review.right)) !== id) continue;
     const stamp = Date.parse(review.createdAt);
     if (latest[review.mode] == null || stamp >= latest[review.mode]) {
       latest[review.mode] = stamp;
@@ -142,6 +160,11 @@ const keep = (obj, fields) => Object.fromEntries(fields.filter((k) => obj[k] !==
 /** What the editor needs from a label; notes and playback telemetry stay in the committed file only. */
 export function compactReview(review) {
   const clip = (c) => c && keep(c, CLIP_FIELDS);
+  if (review.mode === 'visual') {
+    return { ...keep(review, ['pairId', 'mode', 'verdict', 'createdAt']),
+      shot: clip(review.shot), issues: review.issues, notes: '',
+      audition: keep(review.audition || {}, ['pairId', 'mode', 'part', 'completed', 'failed', 'requested']) };
+  }
   return { ...keep(review, ['pairId', 'targetText', 'mode', 'verdict', 'problemSide', 'createdAt', 'blend']),
     left: clip(review.left), ...(review.middle && { middle: clip(review.middle) }), right: clip(review.right),
     issues: review.issues, heardBefore: '', heardAfter: '', notes: '',

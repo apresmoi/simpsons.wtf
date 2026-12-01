@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { PairReview } from './PairReview';
+import { ShotReview } from './ShotReview';
 import { createTransport } from '../playback/transport.mjs';
 import { normalizeBlend } from '../playback/blend.mjs';
 import { loadReviews, mergeReviews, REVIEW_STORAGE_KEY, saveReview } from '../review/pairs.mjs';
+import { buildShotQueue } from '../review/shots.mjs';
 
 /** Sends this browser's labels to the dev server and takes back the merged, committed set. */
 async function syncLabels(): Promise<any[]> {
@@ -55,23 +57,26 @@ function targetsFor(dataset:any, chosen:string[]) {
 }
 function ReviewQueues({dataset,mode,onClose}: {dataset:any;mode:Mode;onClose:()=>void}) {
   const [wordTrials,setWordTrials] = useState(false);
+  const [shotMode,setShotMode] = useState(mode === 'audiovisual');
   const [chosen,setChosen] = useState<string[]>(() => { try { return JSON.parse(localStorage.getItem(CHOSEN_KEY) || '[]').filter((c:string) => dataset.characters.includes(c)); } catch { return []; } });
   const choose = (character:string) => setChosen(old => {
     const next = character === '' ? [] : old.includes(character) ? old.filter(c => c !== character) : [...old, character];
     try { localStorage.setItem(CHOSEN_KEY, JSON.stringify(next)); } catch {}
     return next;
   });
+  const active = mode === 'audio' && wordTrials;
+  const shotsActive = mode === 'audiovisual' && shotMode;
   // Labels that finish the most phrases come first; ranked in a worker since it plans thousands of phrases.
   const [ranked,setRanked] = useState<any>(null);
   useEffect(() => {
+    if (shotsActive) return;
     setRanked(null);
     const worker = new Worker(new URL('../review/queue-worker.mjs', import.meta.url), {type: 'module'});
     worker.onmessage = (e) => setRanked(e.data);
     let reviews = dataset.reviews; try { reviews = loadReviews(localStorage); } catch {}
     worker.postMessage({segments: dataset.segments, targets: targetsFor(dataset, chosen), reviews, goodChance: joinScores});
     return () => worker.terminate();
-  }, [dataset, chosen]);
-  const active = mode === 'audio' && wordTrials;
+  }, [dataset, chosen, shotsActive]);
   const [filter,setFilter] = useState('');
   const visible = dataset.characters.filter((c:string) => c.toLowerCase().includes(filter.trim().toLowerCase()));
   return <div className={active ? '' : 'label-layout'}>
@@ -85,12 +90,12 @@ function ReviewQueues({dataset,mode,onClose}: {dataset:any;mode:Mode;onClose:()=
         </button>)}
       </div>
     </aside>}
-    {ranked || active ? <LoadedReview key={`${dataset.id}:${mode}:${active}:${chosen.join(',')}`} dataset={{...dataset, id: `${dataset.id}:${chosen.join(',')}`, pairs: ranked?.queue ?? [], phrases: ranked?.phrases, chosen}} mode={mode} onClose={onClose}
-      wordTrials={active} onToggle={() => setWordTrials(value=>!value)}/>
+    {ranked || active || shotsActive ? <LoadedReview key={`${dataset.id}:${mode}:${active}:${shotsActive}:${chosen.join(',')}`} dataset={{...dataset, id: `${dataset.id}:${chosen.join(',')}`, pairs: ranked?.queue ?? [], phrases: ranked?.phrases, chosen}} mode={mode} onClose={onClose}
+      wordTrials={active} shotMode={shotsActive} onToggle={() => mode === 'audio' ? setWordTrials(value=>!value) : setShotMode(value=>!value)}/>
       : <main className="review-workspace"><p className="review-status" role="status">Finding the labels that unlock the most phrases…</p></main>}
   </div>;
 }
-function LoadedReview({dataset,mode,onClose,wordTrials,onToggle}: {dataset:any;mode:Mode;onClose:()=>void;wordTrials:boolean;onToggle:()=>void}) {
+function LoadedReview({dataset,mode,onClose,wordTrials,shotMode,onToggle}: {dataset:any;mode:Mode;onClose:()=>void;wordTrials:boolean;shotMode:boolean;onToggle:()=>void}) {
   const queue = useMemo(() => wordTrials ? dataset.wordTrials ?? [] : dataset.pairs, [dataset,wordTrials]);
   const host = useRef<HTMLDivElement>(null);
   const transport = useRef<ReturnType<typeof createTransport> | null>(null);
@@ -166,6 +171,35 @@ function LoadedReview({dataset,mode,onClose,wordTrials,onToggle}: {dataset:any;m
     syncLabels().catch(e => setError(e.message));
     transport.current?.pause(); audition.current = null;
   }
+  function playShot(item: any) {
+    transport.current?.pause();
+    setError(''); setStatus('Preparing YouTube clip…');
+    const shot = item.shot;
+    const start = shot.proposedStart ?? shot.start, end = shot.proposedEnd ?? shot.end;
+    if (!Number.isFinite(start) || !Number.isFinite(end) || start < 0 || end <= start)
+      throw new Error('Shot needs a valid start and end.');
+    const cut: any = { ...shot, start, end, key: 'review-shot-0', stepId: 'review', type: 'dialogue' };
+    state.t = 0; state.cuts = []; state.heads = {};
+    state.comp = { clips: [cut], duration: end - start, playable: true, kind: 'youtube', steps: [] };
+    audition.current = {
+      pairId: item.id, mode: 'visual', part: 'shot', completed: false, failed: false,
+      requested: [{ videoId: cut.videoId, start, end }], startedAt: new Date().toISOString(),
+    };
+    void transport.current?.play();
+  }
+  function saveShot(record: any) {
+    const heard = audition.current;
+    const s = record.shot;
+    const requested = [{ videoId: s.videoId, start: s.proposedStart ?? s.start, end: s.proposedEnd ?? s.end }];
+    if (record.verdict === 'good' && (!heard || heard.pairId !== record.pairId || heard.mode !== 'visual'
+        || heard.part !== 'shot' || !heard.completed || heard.failed
+        || JSON.stringify(heard.requested) !== JSON.stringify(requested)))
+      throw new Error('Watch the shot to the end before approving it.');
+    saveReview(localStorage, { ...record, ...(heard && { audition: structuredClone(heard) }) });
+    setReviews(loadReviews(localStorage));
+    syncLabels().catch(e => setError(e.message));
+    transport.current?.pause(); audition.current = null;
+  }
   function download() {
     const blob = new Blob([JSON.stringify({format:'simpsons-pair-reviews',version:1,reviews},null,2)],{type:'application/json'});
     const url = URL.createObjectURL(blob), link = document.createElement('a');
@@ -173,28 +207,39 @@ function LoadedReview({dataset,mode,onClose,wordTrials,onToggle}: {dataset:any;m
     setTimeout(() => URL.revokeObjectURL(url), 0);
   }
   const memory = useMemo(() => clipMemory(reviews), [reviews]);
+  const shotData = useMemo(() => shotMode
+    ? buildShotQueue({ segments: dataset.segments, reviews, characters: dataset.chosen?.length ? dataset.chosen : mainVoices(dataset.segments) })
+    : null, [dataset, shotMode, reviews]);
+  const verifiedShots = useMemo(() => Object.values(shotData?.stats.verifiedByChar || {}).reduce((a: number, b: number) => a + b, 0), [shotData]);
   // Where clip `index` of the last audition is now, read straight from the transport (no rerenders).
   const head = (index: number) => {
     const h = state.heads[index], clip = state.comp.clips[index];
     if (!h || !clip || !state.playing) return null;
     return Math.min(clip.end, h.ct + (performance.now() - h.at) / 1000);
   };
+  const previewEl = <><div className="review-preview" data-mode={mode}>
+    <div className="yt-stack" ref={host} />
+    {mode === 'audio' && <div className="review-audio-cover" aria-hidden="true">♪</div>}
+  </div><p className="review-status" role="status">{status}</p></>;
   return <><main className="review-workspace">
     <div className="review-workspace-inner">
       {mode === 'audio' && <button className="btn" onClick={onToggle}>{wordTrials?'Back to audio pairs':'Build a word'}</button>}
-      <PairReview allReviews={reviews} characters={dataset.characters} wordTrials={wordTrials} queueKey={wordTrials ? 'word-trials-v1' : dataset.id} queue={queue} reviews={reviews.filter(r => r.mode === mode)} playing={playing} error={error} mode={mode} head={head}
-        preview={<><div className="review-preview" data-mode={mode}>
-          <div className="yt-stack" ref={host} />
-          {mode === 'audio' && <div className="review-audio-cover" aria-hidden="true">♪</div>}
-        </div><p className="review-status" role="status">{status}</p></>}
+      {mode === 'audiovisual' && <button className="btn" onClick={onToggle}>{shotMode?'Switch to video + audio pairs':'Back to speaking shots'}</button>}
+      {shotMode && shotData ? <ShotReview queue={shotData.queue} characters={dataset.characters} verifiedCount={verifiedShots}
+        preview={previewEl} playing={playing} error={error} head={head}
+        onPlay={(item) => { try { playShot(item); } catch (e) { setError((e as Error).message); } }}
+        onStop={() => { transport.current?.pause(); setError(''); setStatus('Ready when you are.'); }}
+        onSave={saveShot} onClose={onClose} />
+      : <PairReview allReviews={reviews} characters={dataset.characters} wordTrials={wordTrials} queueKey={wordTrials ? 'word-trials-v1' : dataset.id} queue={queue} reviews={reviews.filter(r => r.mode === mode)} playing={playing} error={error} mode={mode} head={head}
+        preview={previewEl}
         onPlay={(pair,part,m) => { try { play(pair,part,m); } catch(e) {setError((e as Error).message);} }}
-        onStop={() => {transport.current?.pause();setError('');setStatus('Ready when you are.');}} onSave={save} onClose={onClose} />
+        onStop={() => {transport.current?.pause();setError('');setStatus('Ready when you are.');}} onSave={save} onClose={onClose} />}
       <footer><span>Saved to the project (labels/reviews.json).</span>
         <button className="btn" disabled={!reviews.length} onClick={download}>Export labels ({reviews.length})</button>
       </footer>
     </div>
   </main>
-  {!wordTrials && <LabelProgress segments={dataset.segments} reviews={reviews} queue={queue} memory={memory} mode={mode} phrases={dataset.phrases}
+  {!wordTrials && !shotMode && <LabelProgress segments={dataset.segments} reviews={reviews} queue={queue} memory={memory} mode={mode} phrases={dataset.phrases}
     characters={dataset.chosen?.length ? dataset.chosen : dataset.characters.slice(0, 8)} />}
   </>;
 }

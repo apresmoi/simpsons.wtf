@@ -10,7 +10,7 @@ export const clipKey = (clip) => { const s = spanOf(clip); return s ? `${s.sourc
 export function clipMemory(reviews) {
   const starts = new Map(), ends = new Map(), texts = new Map(), speakers = [], badStarts = new Set(), badEnds = new Set();
   const ordered = reviews.filter(validateAnnotation).sort((a, b) => Date.parse(a.createdAt) - Date.parse(b.createdAt));
-  for (const review of ordered) for (const clip of [review.left, review.middle, review.right]) {
+  for (const review of ordered) for (const clip of [review.left, review.middle, review.right, review.shot]) {
     const span = spanOf(clip);
     if (!span) continue;
     if (clip.proposedStart != null) starts.set(`${span.source}#${span.from}`, clip.proposedStart);

@@ -5,7 +5,7 @@ import { completedAudition, validateAnnotation } from './pairs.mjs';
 
 const EPS = 1e-6;
 const near = (a, b) => Math.abs(a - b) < EPS;
-const clipsOf = (review) => [review.left, review.middle, review.right].filter(Boolean);
+const clipsOf = (review) => [review.left, review.middle, review.right, review.shot].filter(Boolean);
 const pairKey = (a, b) => `${a}|${b}`;
 
 /** Word range [from, to) of a clip in its source segment, or null when it cannot be located. */
@@ -33,10 +33,39 @@ export function applyLabels(segments = [], reviews = []) {
   const byId = new Map(segments.map((s) => [s.id, s]));
   const ordered = reviews.filter(validateAnnotation).sort((a, b) => Date.parse(a.createdAt) - Date.parse(b.createdAt));
   const starts = new Map(), ends = new Map(), verdicts = new Map(), blends = new Map(), edgeVerdicts = new Map(), edgeBlends = new Map(), wrong = new Map(), moved = new Map(), badStarts = new Set(), badEnds = new Set();
-  const stats = { reviews: ordered.length, located: 0, fixes: 0, wrongCharacter: 0, reassigned: 0 };
+  const voiceConfirmed = new Map(), visualReviews = new Map();
+  const confirmVoice = (segId, count = 1) => voiceConfirmed.set(segId, (voiceConfirmed.get(segId) || 0) + count);
+  const stats = { reviews: ordered.length, located: 0, fixes: 0, wrongCharacter: 0, reassigned: 0, visualVerified: 0 };
   const deferred = [];
+  const addVisual = (review, span) => {
+    if (!completedAudition(review)) return;
+    const shot = review.shot;
+    const start = shot.proposedStart ?? shot.start, end = shot.proposedEnd ?? shot.end;
+    if (review.verdict === 'good') {
+      if (shot.characterCorrect === false) {
+        visualReviews.set(span.seg.id, { status: 'rejected' });
+        const actual = shot.actualCharacter?.trim();
+        if (actual && actual !== span.seg.character) {
+          const movedId = `${span.seg.id}~${span.from}-${span.to}`;
+          visualReviews.set(movedId, { status: 'verified', speakingCharacter: actual, start, end });
+          confirmVoice(movedId, span.to - span.from);
+        }
+      } else {
+        visualReviews.set(span.seg.id, { status: 'verified', speakingCharacter: span.seg.character, start, end });
+        confirmVoice(span.seg.id, span.to - span.from);
+      }
+    } else if (review.verdict === 'bad') {
+      visualReviews.set(span.seg.id, { status: 'rejected' });
+    }
+  };
   const addVerdict = (review, spans) => {
+    if (review.mode === 'visual') { addVisual(review, spans[0]); return; }
     if (review.middle || !completedAudition(review)) return;
+    if (review.verdict === 'good') {
+      clipsOf(review).forEach((clip, i) => {
+        if (clip.characterCorrect !== false) confirmVoice(spans[i].seg.id, spans[i].to - spans[i].from);
+      });
+    }
     const key = pairKey(spanKey(spans[0]), spanKey(spans[1]));
     verdicts.set(key, { audio: 'unknown', audiovisual: 'unknown', ...verdicts.get(key), [review.mode]: review.verdict });
     // The overlap and fade heard on the latest good audio label is how this join should play.
@@ -89,7 +118,9 @@ export function applyLabels(segments = [], reviews = []) {
   const fixedById = new Map(corrected.map((s) => [s.id, s]));
   const reassigned = [...moved.values()].map(({ seg, from, to, character }) => {
     const words = fixedById.get(seg.id).words.slice(from, to);
-    return { ...seg, id: `${seg.id}~${from}-${to}`, character, speaker: null, words, start: words[0].start, end: words.at(-1).end, reassignedFrom: seg.id };
+    const id = `${seg.id}~${from}-${to}`;
+    confirmVoice(id, words.length);
+    return { ...seg, id, character, speaker: null, words, start: words[0].start, end: words.at(-1).end, reassignedFrom: seg.id };
   });
   stats.reassigned = reassigned.length;
   // Joins rated on a reassigned take can only be located once that take exists; they count as verdicts only.
@@ -108,8 +139,16 @@ export function applyLabels(segments = [], reviews = []) {
     if (!ranges) return seg;
     return { ...seg, words: seg.words.map((w, i) => ranges.some(([from, to]) => i >= from && i < to) ? { ...w, norm: null, ruledOut: true } : w) };
   });
+  const attachVisual = (seg) => {
+    const vr = visualReviews.get(seg.id);
+    return vr ? { ...seg, visualReview: vr } : seg;
+  };
+  const baseSegments = reassigned.length ? [...marked, ...reassigned] : marked;
+  const allSegments = visualReviews.size ? baseSegments.map(attachVisual) : baseSegments;
+  stats.visualVerified = allSegments.filter((s) => s.visualReview?.status === 'verified').length;
   return {
-    segments: reassigned.length ? [...marked, ...reassigned] : marked,
+    segments: allSegments,
+    voiceConfirmed,
     stats,
     pairVerdicts(left, right) {
       const a = spanOf(left, byId), b = spanOf(right, byId);

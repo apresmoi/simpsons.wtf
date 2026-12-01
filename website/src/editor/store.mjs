@@ -137,6 +137,7 @@ export function createEditor() {
       composeTimer = null;
       editor.transport?.pause();
       const labels = applyLabels(state.real.segments, currentReviews()), segments = labels.segments;
+      state.labeledSegments = segments;
       state.comp = composeScene(state.steps.real, {
         kind: "youtube",
         segments,

@@ -51,7 +51,7 @@ const assert = require('node:assert/strict');
     await page.waitForFunction(() => __builderApi.playbackSnapshot().players.some(p => p.role === 'sound' && p.visible && !p.muted));
     await page.waitForFunction(() => !__builder.playing && __builder.t >= __builder.comp.duration - .02, {}, { timeout: 35000 });
     const checks = await page.evaluate(() => transportChecks);
-    assert.equal(checks.created, 5, 'Keep three sound players and two picture players');
+    assert.equal(checks.created, 4, 'Keep two speech players and two picture players');
     assert.ok(checks.reused > 0);
     assert.ok(checks.audible > 10);
     assert.equal(checks.silent, 0, 'Recover a persisted zero YouTube volume');

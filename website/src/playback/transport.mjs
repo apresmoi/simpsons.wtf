@@ -192,10 +192,10 @@ export function createTransport({ host, state: S, changed, message, flush }) {
       this.players.clear();
     },
   };
-  // Keep the current clip and two upcoming slots. Eight concurrent embeds stalled
-  // the real multi-source scene while the three-slot run completed.
-  const PRELOAD_SLOTS = 3;
+  // Two alternating speech decks (current + next queued) paired with two picture decks.
+  const PRELOAD_SLOTS = 2;
   let playbackIndex = -1;
+  let tailKey = null, tailDone = null;
   const slotKey = (index) => `slot-${index % PRELOAD_SLOTS}`;
   const visualFor = (clip) => (clip?.type === "pause" ? clip.visual : clip);
   async function warmClip(index, offset, isCurrent) {
@@ -208,6 +208,10 @@ export function createTransport({ host, state: S, changed, message, flush }) {
     return warmMedia(key, visual.videoId, target, `${clip.key}:${target}`, isCurrent);
   }
   async function warmMedia(key, videoId, target, signature, isCurrent) {
+    if (tailKey === key && tailDone) {
+      await tailDone;
+      if (!isCurrent()) return null;
+    }
     await yt.ensure([{ key, videoId }], isCurrent);
     if (!isCurrent()) return null;
     const e = playerFor(key);
@@ -291,7 +295,7 @@ export function createTransport({ host, state: S, changed, message, flush }) {
   function refreshPictures() {
     if (pictureComp === S.comp) return;
     pictureComp = S.comp;
-    picturePlan = buildVisualPlan(S.comp?.clips || [], S.real?.segments || []);
+    picturePlan = buildVisualPlan(S.comp?.clips || [], S.labeledSegments || S.real?.segments || []);
     pictureIndex = -1;
     ++pictureRequest;
   }
@@ -512,8 +516,6 @@ export function createTransport({ host, state: S, changed, message, flush }) {
       );
     return e;
   }
-  // The previous clip, still fading out under this one during an overlap.
-  let tailKey = null;
   async function playVideoItem(gen, c, i, base, off, next) {
     const key = slotKey(i),
       e = playerFor(key);
@@ -624,16 +626,17 @@ export function createTransport({ host, state: S, changed, message, flush }) {
           },
     );
     if (overlap && audible) {
-      // Keep this clip sounding under the next one until its real end.
+      // Keep this clip sounding under the next one until its real end; wait before reusing its deck.
       tailKey = key;
-      void (async () => {
+      const done = (async () => {
         await fader;
-        if (tailKey === key) tailKey = null;
+        if (tailKey === key) { tailKey = null; tailDone = null; }
         if (gen !== S.gen) return;
         e.player.mute();
         e.player.pauseVideo();
         e.warmed = null;
       })();
+      tailDone = done;
       return "done";
     }
     e.player.mute();
